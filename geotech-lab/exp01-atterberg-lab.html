@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="S.Jayaprakash Narayana, Department of Civil Engineering, MGIT, Hyderabad">
+<title>Exp 1 · Atterberg Limits – Virtual lab · Geotechnical Engineering Lab</title>
+<style>
+/* Civil Simulations – Geotechnical Lab shared look (inlined into every page) */
+:root{
+  --bg:#f4efe6; --paper:#fffdf8; --ink:#2a241e; --muted:#6d6257; --line:#e2d8c9;
+  --clay:#b5651d; --clay-d:#8a4a12; --clay-l:#f3dcc4;
+  --water:#2c7a86; --water-l:#d6eef1; --ok:#2f7d3a; --ok-l:#dff1e1;
+  --warn:#b7791f; --warn-l:#fbefd6; --stop:#b3261e; --stop-l:#fbe0dd;
+  --steel:#55606b; --steel-d:#2f3740;
+  --r:12px; --shadow:0 2px 10px rgba(60,40,20,.10);
+  --f: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --mono: ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.4}
+a{color:var(--water)}
+button{font:inherit;cursor:pointer}
+canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--steel-d);color:#fff;flex-wrap:wrap}
+.topbar .brand{font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.topbar .brand small{font-weight:400;opacity:.75;margin-left:6px}
+.topbar a.home{color:#fff;text-decoration:none;opacity:.85;font-size:13px;border:1px solid rgba(255,255,255,.3);padding:3px 9px;border-radius:20px}
+.topbar .sp{flex:1}
+.tg{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:20px;padding:4px 10px;font-size:13px}
+.tg[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:20px;font-size:14px}
+.tab[aria-selected="true"]{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:600}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px;min-width:0}
+.panel h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+.panel h3 .sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;touch-action:none;user-select:none;-webkit-user-select:none}
+.btn:hover{border-color:var(--clay)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.main{background:var(--clay);border-color:var(--clay-d);color:#fff;font-size:16px;min-height:54px;width:100%;box-shadow:0 3px 0 var(--clay-d);position:relative;overflow:hidden}
+.btn.main.holding{transform:translateY(2px);box-shadow:0 1px 0 var(--clay-d);background:var(--clay-d)}
+.btn.main .fill{position:absolute;left:0;bottom:0;height:4px;background:#ffd9a8;width:0;transition:width .1s}
+.btn.water{background:var(--water);border-color:#1d5961;color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:32px;padding:4px 9px;font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row > .btn{flex:1 1 auto}
+.reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.read{background:#faf6ef;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.read b{display:block;font-family:var(--mono);font-size:18px;color:var(--ink)}
+.read span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.read.hi{background:var(--clay-l);border-color:var(--clay)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;font-size:13px}
+.steps li{counter-increment:s;padding:4px 6px 4px 30px;position:relative;border-radius:6px;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:4px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);font-size:11px;display:grid;place-items:center;font-weight:700}
+.steps li.done{color:var(--ok)}
+.steps li.done::before{content:"✓";background:var(--ok);color:#fff}
+.steps li.now{background:var(--clay-l);color:var(--ink);font-weight:600}
+.steps li.now::before{background:var(--clay);color:#fff}
+.note{border-radius:8px;padding:7px 10px;font-size:13.5px;border-left:4px solid var(--water);background:var(--water-l);margin-top:6px}
+.note.warn{border-color:var(--warn);background:var(--warn-l)}
+.note.stop{border-color:var(--stop);background:var(--stop-l)}
+.note.ok{border-color:var(--ok);background:var(--ok-l)}
+.note:empty{display:none}
+.err-banner{position:fixed;left:0;right:0;top:0;z-index:9999;background:#b3261e;color:#fff;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.err-banner button{float:right;background:transparent;border:1px solid #fff;color:#fff;border-radius:6px}
+.credit{font-size:12px;color:var(--muted);text-align:center;padding:10px 12px 14px;line-height:1.5}
+.credit b{color:var(--ink);font-weight:600}
+.chip{display:inline-block;padding:1px 8px;border-radius:12px;background:var(--clay-l);color:var(--clay-d);font-size:12px;font-weight:600}
+.cv{width:100%;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.modal{position:fixed;inset:0;background:rgba(20,15,10,.55);display:none;align-items:center;justify-content:center;z-index:500;padding:14px}
+.modal.on{display:flex}
+.modal .box{background:var(--paper);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 8px;font-size:19px}
+.kbd{font-family:var(--mono);background:#eee;border-radius:4px;padding:0 4px;font-size:12px}
+.only-phone{display:none}
+@media (max-width:760px){
+  body{font-size:14px}
+  .only-phone{display:initial}
+  .only-desk{display:none!important}
+  .topbar{padding:6px 10px;gap:6px}
+  .topbar .brand small{display:none}
+  .btn{min-height:38px;padding:6px 9px}
+  .btn.main{min-height:50px;font-size:15px}
+  .read b{font-size:16px}
+}
+@media print{.topbar,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+
+.wrap{max-width:1100px;margin:0 auto;padding:12px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav.toc a{font-size:13px;padding:4px 10px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:12px 0;scroll-margin-top:52px}
+section.card h2{margin:0 0 8px;font-size:19px;color:var(--clay-d)}
+section.card h3{margin:14px 0 6px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table.obs{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
+table.obs th,table.obs td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.obs th{background:#f3ece0;font-weight:600;font-size:12.5px}
+table.obs td.calc{background:#f9f5ee;font-family:var(--mono)}
+table.obs td.hi{background:var(--clay-l);font-weight:700}
+table.obs input{width:100%;min-width:56px;border:1px solid transparent;background:#fffef9;font:inherit;font-family:var(--mono);text-align:center;padding:3px;border-radius:4px}
+table.obs input:focus{border-color:var(--clay);outline:none}
+.tw{overflow-x:auto}
+.calcbox{background:#faf6ef;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre-wrap}
+.result{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.result .read b{font-size:22px}
+.gwrap{height:320px}
+.gwrap canvas{width:100%;height:100%}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600}
+.app-list{columns:2;font-size:14px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btnrow .btn{flex:0 0 auto}
+.small{font-size:12.5px;color:var(--muted)}
+.eq{font-family:var(--mono);background:#f3ece0;padding:1px 6px;border-radius:4px}
+@media (max-width:760px){ .grid2{grid-template-columns:1fr} .app-list{columns:1} .gwrap{height:260px} section.card{padding:12px} }
+@media print{ nav.toc,.btnrow{display:none} section.card{break-inside:avoid;box-shadow:none} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html">← Lab home</a>
+  <span class="brand">Exp 1 · Atterberg limits <small>Virtual lab · CE552PC</small></span>
+  <span class="sp"></span>
+  <a class="tg" href="exp01-atterberg-touch.html" style="text-decoration:none">✋ Touch lab</a>
+  <a class="tg" href="exp01-atterberg-camera.html" style="text-decoration:none">📷 Camera</a>
+</header>
+<nav class="toc">
+  <a href="#aim">Aim</a><a href="#app">Apparatus</a><a href="#theory">Theory</a><a href="#proc">Procedure</a><a href="#obsLL">LL table</a><a href="#obsPL">PL table</a><a href="#obsSL">SL table</a><a href="#res">Result</a><a href="#inf">Inference</a><a href="#viva">Viva</a>
+</nav>
+<div class="wrap">
+<section class="card" id="aim"><h2>Aim</h2>
+<p>To determine the <b>liquid limit</b>, <b>plastic limit</b> and <b>shrinkage limit</b> of the given soil, and to find its plasticity index, flow index, toughness index and IS soil group.</p>
+<p class="small">References: IS 2720 (Part 5) : 1985 – liquid and plastic limits · IS 2720 (Part 6) : 1972 – shrinkage factors · IS 2720 (Part 2) : 1973 – water content · IS 1498 : 1970 – classification and identification of soils · IS 9259 – liquid limit apparatus.</p>
+<div class="btnrow"><button class="btn main" id="newSoil" style="width:auto" type="button">🔄 Restart with a new soil sample</button><button class="btn" id="printBtn" type="button">🖨 Print / save report</button></div>
+<p class="small" id="soilLine"></p>
+</section>
+
+<section class="card" id="app"><h2>Apparatus</h2>
+<ul class="app-list">
+<li>Casagrande liquid limit device (IS 9259) with hard rubber base and drop counter</li><li>Grooving tool (Type A: 11 mm top, 2 mm bottom, 8 mm deep)</li><li>425 µm IS sieve</li><li>Porcelain evaporating dish, 12–15 cm</li><li>Flat glass plate for mixing; ground-glass plate 20 × 15 cm for rolling</li><li>Spatula, palette knives, wash bottle (distilled water)</li><li>3 mm diameter rod, about 10 cm long</li><li>Moisture containers, balance (0.01 g), oven 105–110 °C, desiccator</li><li>Shrinkage dish 45 mm Ø × 15 mm, glass cup 50 mm Ø × 25 mm</li><li>Prong plate (glass/perspex with 3 prongs), mercury, evaporating dish</li>
+</ul></section>
+
+<section class="card" id="theory"><h2>Theory</h2>
+<p>A fine-grained soil passes through four states as its water content falls – <b>liquid → plastic → semi-solid → solid</b>. The water contents at the boundaries are the <b>Atterberg limits</b>.</p>
+<div class="grid2"><div>
+<p><b>Liquid limit (w<sub>L</sub>)</b> – the water content at which a groove cut in the soil pat in the standard cup closes for 12 mm under <b>25 drops</b> of 10 mm at 2 drops per second. The soil then has a small but definite shear strength (about 2 kPa).</p>
+<p><b>Plastic limit (w<sub>P</sub>)</b> – the water content at which the soil just begins to crumble when rolled into a thread of <b>3 mm</b> diameter.</p>
+<p><b>Shrinkage limit (w<sub>S</sub>)</b> – the water content below which a further loss of water causes <b>no further reduction in volume</b>; the soil is still just saturated.</p>
+</div><div>
+<p><span class="eq">I<sub>P</sub> = w<sub>L</sub> − w<sub>P</sub></span> plasticity index</p>
+<p><span class="eq">I<sub>f</sub> = (w₁ − w₂) / log₁₀(N₂/N₁)</span> flow index (slope of the flow curve)</p>
+<p><span class="eq">I<sub>T</sub> = I<sub>P</sub> / I<sub>f</sub></span> toughness index</p>
+<p><span class="eq">w<sub>S</sub> = w₁ − (V₁ − V₂) ρ<sub>w</sub> / M<sub>d</sub> × 100</span></p>
+<p><span class="eq">SR = M<sub>d</sub> / (V₂ ρ<sub>w</sub>)</span> shrinkage ratio</p>
+<p><span class="eq">VS = (w₁ − w<sub>S</sub>) · SR</span> volumetric shrinkage (%)</p>
+<p><span class="eq">LS = 100 [1 − (100/(VS + 100))<sup>1/3</sup>]</span> linear shrinkage (%)</p>
+</div></div></section>
+
+<section class="card" id="proc"><h2>Procedure</h2>
+<h3>A. Liquid limit – IS 2720 (Part 5)</h3>
+<ol>
+<li>Take about 120 g of air-dried soil passing the 425 µm sieve. Mix it with distilled water on the glass plate to a uniform paste needing about <b>30–35 drops</b> to close the groove. (Clayey soils: leave the paste for 24 h so the water spreads evenly.)</li>
+<li>Check that the cup falls exactly <b>10 mm</b> (adjust with the gauge on the grooving tool).</li>
+<li>Place a portion of the paste in the cup, level it with the spatula to a maximum depth of <b>12 mm</b>, without trapping air.</li>
+<li>Cut a clean, sharp groove along the diameter with the grooving tool held normal to the cup surface.</li>
+<li>Turn the crank at <b>2 revolutions per second</b> until the two halves meet along a length of about <b>12 mm</b> at the bottom of the groove. Record the number of drops N.</li>
+<li>Take about 10 g of soil from near the closed groove for the water content (oven-dry at 105–110 °C).</li>
+<li>Return the rest to the dish, add a little more water, mix and repeat. Get at least <b>4 points</b> with N between <b>15 and 35</b>. (The test may also go from wetter to drier, but dry the paste only by kneading – never by adding dry soil.)</li>
+<li>Plot w against log N (the flow curve). The water content at <b>25 drops</b> is the liquid limit, reported to the nearest whole number.</li>
+</ol>
+<h3>B. Plastic limit – IS 2720 (Part 5)</h3>
+<ol>
+<li>Take about 20 g of soil passing 425 µm and mix with distilled water until it is plastic enough to be shaped into a ball.</li>
+<li>Take about 8 g, roll it on the ground-glass plate with the fingers into a thread of uniform diameter (80–90 strokes a minute).</li>
+<li>When the diameter reaches <b>3 mm</b> (compare with the rod), knead the soil into a ball and roll again. Repeat until the thread <b>just crumbles at 3 mm</b>.</li>
+<li>Collect the crumbled pieces and find their water content. Repeat for at least 3 determinations; the average, to the nearest whole number, is the plastic limit.</li>
+</ol>
+<h3>C. Shrinkage limit – IS 2720 (Part 6)</h3>
+<ol>
+<li>Mix about 30 g of soil passing 425 µm with distilled water to a creamy paste, a little wetter than the liquid limit, that fills the dish without air bubbles.</li>
+<li>Find the volume of the shrinkage dish V₁ by filling it with mercury, pressing the glass plate on it and weighing the mercury (V₁ = mass ÷ 13.6).</li>
+<li>Grease the inside of the dish. Fill it in three layers, tapping it on a firm base after each to drive out air. Strike off level and weigh → mass of wet soil M₁.</li>
+<li>Let the pat dry in air until its colour turns light, then in the oven at 105–110 °C to constant mass. Weigh → M<sub>d</sub>.</li>
+<li>Fill the glass cup with mercury, remove the excess with the prong plate, and place it in the evaporating dish. Put the dry pat on the mercury and press it under with the prong plate. Weigh the displaced mercury → V₂ = mass ÷ 13.6.</li>
+<li>Work out w₁, w<sub>S</sub>, SR, VS and LS. <i>Safety:</i> mercury is toxic – handle it over a tray, with gloves, and never touch or heat it.</li>
+</ol></section>
+
+<section class="card" id="obsLL"><h2>Observations – Liquid limit</h2>
+<p class="small">Readings come from the simulated test. You may overwrite any white cell with your own lab readings – the calculations update at once.</p>
+<div class="btnrow"><button class="btn" id="perfLL" type="button">🧪 Perform the 4 trials (simulate)</button></div>
+<div class="tw"><table class="obs" id="tLL"></table></div>
+<div class="grid2"><div class="gwrap"><canvas id="gLL"></canvas></div><div class="calcbox" id="cLL"></div></div>
+</section>
+
+<section class="card" id="obsPL"><h2>Observations – Plastic limit</h2>
+<div class="btnrow"><button class="btn" id="perfPL" type="button">🧪 Perform the 3 determinations (simulate)</button></div>
+<div class="tw"><table class="obs" id="tPL"></table></div>
+<div class="calcbox" id="cPL"></div>
+</section>
+
+<section class="card" id="obsSL"><h2>Observations – Shrinkage limit</h2>
+<div class="btnrow"><button class="btn" id="perfSL" type="button">🧪 Perform the test (simulate)</button></div>
+<div class="tw"><table class="obs" id="tSL"></table></div>
+<div class="calcbox" id="cSL"></div>
+</section>
+
+<section class="card" id="res"><h2>Result</h2>
+<div class="result" id="resBox"></div>
+<div class="grid2" style="margin-top:10px"><div class="gwrap"><canvas id="gCH"></canvas></div><div id="resText"></div></div>
+</section>
+
+<section class="card" id="inf"><h2>Inference</h2><div id="infText"></div>
+<h3>Typical values for comparison</h3>
+<div class="tw"><table class="obs" id="tTyp"></table></div>
+<p class="small">Sources: IS 1498 : 1970 (plasticity chart, expansive-soil guidance); standard textbook ranges (e.g. Punmia, Arora, Murthy). Values vary with mineralogy and locality.</p>
+</section>
+
+<section class="card" id="viva"><h2>Viva questions</h2><div id="vivaBox"></div></section>
+</div>
+<script>
+/* Civil Simulations – Geotechnical Lab shared helpers (inlined into every page) */
+(function(){
+"use strict";
+var GL = window.GL = {};
+GL.settings = {sound:true, vibe:true};
+try{ var s=JSON.parse(localStorage.getItem('gl-settings')||'{}'); if(typeof s.sound==='boolean')GL.settings.sound=s.sound; if(typeof s.vibe==='boolean')GL.settings.vibe=s.vibe; }catch(e){}
+function saveSettings(){ try{localStorage.setItem('gl-settings',JSON.stringify(GL.settings));}catch(e){} }
+
+/* ---------- red banner on any failure ---------- */
+GL.banner = function(msg){
+  if(!document.body){ document.addEventListener('DOMContentLoaded',function(){GL.banner(msg);}); return; }
+  var b=document.querySelector('.err-banner');
+  if(!b){ b=document.createElement('div'); b.className='err-banner'; b.setAttribute('role','alert'); document.body.appendChild(b); }
+  b.innerHTML='⚠ '+String(msg).replace(/</g,'&lt;')+' — please reload the page. <button type="button">×</button>';
+  b.querySelector('button').onclick=function(){b.remove();};
+};
+GL.errors=[];
+window.addEventListener('error',function(e){
+  var t=e.target;
+  if(t && t!==window && (t.src||t.href)){ GL.errors.push('missing '+(t.src||t.href)); GL.banner('A file is missing: '+(t.src||t.href).split('/').pop()); return; }
+  if(e.message){ GL.errors.push(e.message); GL.banner('Script problem: '+e.message+(e.lineno?' (line '+e.lineno+')':'')); }
+},true);
+window.addEventListener('unhandledrejection',function(e){ var m=(e.reason&&e.reason.message)||String(e.reason); GL.errors.push(m); GL.banner('Script problem: '+m); });
+
+/* ---------- credit + terms ---------- */
+GL.CREDIT='© 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad';
+GL.TERMS="Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.";
+GL.footer=function(parent){
+  var f=document.createElement('footer'); f.className='credit';
+  f.innerHTML='<b>'+GL.CREDIT+'</b><br>'+GL.TERMS;
+  (parent||document.body).appendChild(f); return f;
+};
+
+/* ---------- small utils ---------- */
+GL.$=function(s,r){return (r||document).querySelector(s);};
+GL.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+GL.clamp=function(v,a,b){return v<a?a:v>b?b:v;};
+GL.lerp=function(a,b,t){return a+(b-a)*t;};
+GL.fmt=function(v,d){ if(v==null||!isFinite(v))return '–'; return Number(v).toFixed(d==null?2:d); };
+GL.rng=function(seed){ var s=(seed>>>0)||1; return function(){ s^=s<<13; s>>>=0; s^=s>>17; s^=s<<5; s>>>=0; return s/4294967296; }; };
+GL.isPhone=function(){ return window.matchMedia('(max-width:760px)').matches; };
+
+/* canvas sized to its CSS box and device pixel ratio */
+GL.fit=function(cv){
+  var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2.5);
+  var w=Math.max(10,Math.round(r.width)), h=Math.max(10,Math.round(r.height));
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); }
+  var c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); return {ctx:c,w:w,h:h};
+};
+
+/* ---------- vibration ---------- */
+GL.vibe=function(p){ if(!GL.settings.vibe||!navigator.vibrate)return; try{navigator.vibrate(p);}catch(e){} };
+
+/* ---------- sound (Web Audio, no files) ---------- */
+var AC=null, master=null, noiseBuf=null;
+GL.audio=function(){
+  if(!GL.settings.sound)return null;
+  try{
+    if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C)return null; AC=new C(); master=AC.createGain(); master.gain.value=.7; master.connect(AC.destination); }
+    if(AC.state==='suspended')AC.resume();
+  }catch(e){ return null; }
+  return AC;
+};
+function getNoise(){ if(noiseBuf)return noiseBuf; var n=AC.sampleRate*1.5; noiseBuf=AC.createBuffer(1,n,AC.sampleRate); var d=noiseBuf.getChannelData(0); for(var i=0;i<n;i++)d[i]=Math.random()*2-1; return noiseBuf; }
+function env(g,t,a,peak,dec){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec); }
+GL.tone=function(freq,dur,type,vol){ var a=GL.audio(); if(!a)return; var t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.type=type||'sine'; o.frequency.value=freq; env(g,t,.005,vol||.2,dur||.12); o.connect(g); g.connect(master); o.start(t); o.stop(t+(dur||.12)+.05); };
+GL.noise=function(dur,freq,vol,q){ var a=GL.audio(); if(!a)return; var t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(); s.buffer=getNoise(); f.type='bandpass'; f.frequency.value=freq||1200; f.Q.value=q||1; env(g,t,.01,vol||.2,dur||.2); s.connect(f); f.connect(g); g.connect(master); s.start(t,Math.random()); s.stop(t+(dur||.2)+.05); };
+/* metal tick of a cam / blow; k = 0..1 intensity */
+GL.tick=function(k){ k=GL.clamp(k==null?.5:k,0,1); GL.tone(1800+600*k,.05,'square',.04+.08*k); GL.noise(.04,3000,.05+.1*k,3); };
+/* dull thud (soil, weights) */
+GL.thud=function(k){ k=GL.clamp(k==null?.6:k,0,1); var a=GL.audio(); if(!a)return; var t=a.currentTime,o=a.createOscillator(),g=a.createGain(); o.type='sine'; o.frequency.setValueAtTime(120+60*k,t); o.frequency.exponentialRampToValueAtTime(45,t+.18); env(g,t,.004,.25+.45*k,.22); o.connect(g); g.connect(master); o.start(t); o.stop(t+.3); GL.noise(.08,400,.12+.2*k,.8); };
+/* crumble / crack */
+GL.crack=function(k){ k=GL.clamp(k==null?.7:k,0,1); for(var i=0;i<3+Math.round(4*k);i++){ (function(j){ setTimeout(function(){ GL.noise(.03+.03*Math.random(),1500+2500*Math.random(),.12+.2*k,4); }, j*(25+Math.random()*40)); })(i); } };
+/* wet squish */
+GL.squish=function(k){ k=GL.clamp(k==null?.5:k,0,1); GL.noise(.12,500+400*k,.08+.12*k,2); };
+GL.ding=function(){ GL.tone(880,.15,'sine',.15); setTimeout(function(){GL.tone(1320,.25,'sine',.13);},110); };
+GL.buzz=function(){ GL.tone(140,.25,'sawtooth',.12); };
+
+/* ---------- sound / vibration toggles in top bar ---------- */
+GL.toggles=function(host){
+  var sb=document.createElement('button'); sb.className='tg'; sb.type='button';
+  var vb=document.createElement('button'); vb.className='tg'; vb.type='button';
+  function upd(){ sb.textContent='🔊 Sound'; vb.textContent='📳 Vibrate'; sb.setAttribute('aria-pressed',GL.settings.sound); vb.setAttribute('aria-pressed',GL.settings.vibe); }
+  sb.onclick=function(){ GL.settings.sound=!GL.settings.sound; saveSettings(); upd(); if(GL.settings.sound)GL.ding(); };
+  vb.onclick=function(){ GL.settings.vibe=!GL.settings.vibe; saveSettings(); upd(); GL.vibe(40); };
+  upd(); host.appendChild(sb); host.appendChild(vb);
+};
+
+/* ---------- hold-to-act helper (mouse, touch, pen, keyboard) ---------- */
+GL.hold=function(el,o){
+  var on=false, last=0, raf=0, t0=0;
+  function loop(ts){ if(!on)return; var dt=Math.min(.1,(ts-last)/1000); last=ts; if(o.tick)o.tick(dt,(ts-t0)/1000); raf=requestAnimationFrame(loop); }
+  function start(e){
+    if(el.disabled||on)return; if(e&&e.preventDefault)e.preventDefault();
+    GL.audio();
+    if(o.canStart && o.canStart()===false)return;
+    on=true; el.classList.add('holding'); t0=last=performance.now();
+    if(e&&e.pointerId!=null&&el.setPointerCapture){ try{el.setPointerCapture(e.pointerId);}catch(_){} }
+    if(o.start)o.start(); raf=requestAnimationFrame(loop);
+  }
+  function stop(){ if(!on)return; on=false; el.classList.remove('holding'); cancelAnimationFrame(raf); if(o.end)o.end(); }
+  el.addEventListener('pointerdown',start);
+  el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop); el.addEventListener('lostpointercapture',stop);
+  el.addEventListener('contextmenu',function(e){e.preventDefault();});
+  el.addEventListener('keydown',function(e){ if((e.key===' '||e.key==='Enter')&&!e.repeat){ start(e); } });
+  el.addEventListener('keyup',function(e){ if(e.key===' '||e.key==='Enter')stop(); });
+  el.addEventListener('blur',stop);
+  return {stop:stop, active:function(){return on;}};
+};
+
+/* ---------- explanation note ---------- */
+GL.say=function(el,html,kind){ if(!el)return; el.className='note'+(kind?' '+kind:''); el.innerHTML=html||''; if(kind==='stop'){GL.buzz();GL.vibe([60,40,60]);} };
+
+/* ---------- step tracker ---------- */
+GL.Steps=function(ol,items){ this.ol=ol; this.items=items; this.i=0; this.render(); };
+GL.Steps.prototype.render=function(){ var self=this; this.ol.innerHTML=''; this.items.forEach(function(t,k){ var li=document.createElement('li'); li.textContent=t; if(k<self.i)li.className='done'; else if(k===self.i)li.className='now'; self.ol.appendChild(li); }); };
+GL.Steps.prototype.go=function(i){ this.i=i; this.render(); var n=this.ol.querySelector('.now'); if(n&&n.scrollIntoView&&this.ol.scrollHeight>this.ol.clientHeight){ n.scrollIntoView({block:'nearest'}); } };
+
+/* ---------- live graph ---------- */
+GL.Graph=function(cv,o){ this.cv=cv; this.o=o||{}; this.series=[]; this.marks=[]; this.lines=[]; this.zones=[]; };
+GL.Graph.prototype.clear=function(){ this.series=[]; this.marks=[]; this.lines=[]; this.zones=[]; };
+GL.Graph.prototype.draw=function(){
+  var f=GL.fit(this.cv), c=f.ctx, W=f.w, H=f.h, o=this.o, self=this;
+  var L=o.padL||46, R=o.padR||12, T=o.padT||14, B=o.padB||34;
+  c.clearRect(0,0,W,H); c.fillStyle='#fff'; c.fillRect(0,0,W,H);
+  var xl=o.xLog, x0=o.xMin, x1=o.xMax, y0=o.yMin, y1=o.yMax;
+  function X(v){ return xl? L+(Math.log10(v)-Math.log10(x0))/(Math.log10(x1)-Math.log10(x0))*(W-L-R) : L+(v-x0)/(x1-x0)*(W-L-R); }
+  function Y(v){ return H-B-(v-y0)/(y1-y0)*(H-T-B); }
+  this.X=X; this.Y=Y; this.box={L:L,R:W-R,T:T,B:H-B};
+  // zones (polygons in data coords)
+  this.zones.forEach(function(z){ c.beginPath(); z.pts.forEach(function(p,i){ var px=X(p[0]),py=Y(p[1]); i?c.lineTo(px,py):c.moveTo(px,py); }); c.closePath(); c.fillStyle=z.color; c.fill(); if(z.label){ c.fillStyle=z.labelColor||'#7a6a5a'; c.font='600 11px system-ui'; c.fillText(z.label,X(z.lx),Y(z.ly)); } });
+  // grid
+  c.strokeStyle='#eee5d8'; c.lineWidth=1; c.fillStyle='#6d6257'; c.font='11px system-ui'; c.textAlign='center';
+  var xt=o.xTicks||(xl?[1,2,5,10,20,50,100]:niceTicks(x0,x1,6));
+  xt.forEach(function(v){ if(v<x0||v>x1)return; var px=X(v); c.beginPath(); c.moveTo(px,T); c.lineTo(px,H-B); c.stroke(); c.fillText(fmtTick(v),px,H-B+14); });
+  if(xl){ c.strokeStyle='#f4efe6'; for(var d=Math.pow(10,Math.floor(Math.log10(x0)));d<x1;d*=10){ for(var m=2;m<10;m++){ var v=d*m; if(v>x0&&v<x1&&xt.indexOf(v)<0){ c.beginPath(); c.moveTo(X(v),T); c.lineTo(X(v),H-B); c.stroke(); } } } c.strokeStyle='#eee5d8'; }
+  c.textAlign='right';
+  var yt=o.yTicks||niceTicks(y0,y1,5);
+  yt.forEach(function(v){ var py=Y(v); c.beginPath(); c.moveTo(L,py); c.lineTo(W-R,py); c.stroke(); c.fillText(fmtTick(v),L-5,py+4); });
+  c.strokeStyle='#8a7f73'; c.beginPath(); c.moveTo(L,T); c.lineTo(L,H-B); c.lineTo(W-R,H-B); c.stroke();
+  c.fillStyle='#4a4036'; c.font='600 11.5px system-ui'; c.textAlign='center'; c.fillText(o.xLabel||'',(L+W-R)/2,H-5);
+  c.save(); c.translate(12,(T+H-B)/2); c.rotate(-Math.PI/2); c.fillText(o.yLabel||'',0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W-L-R,H-T-B); c.clip();
+  // reference lines {x?|y?|pts, color, dash, label}
+  this.lines.forEach(function(l){ c.strokeStyle=l.color||'#999'; c.lineWidth=l.w||1.5; c.setLineDash(l.dash||[]); c.beginPath();
+    if(l.pts){ l.pts.forEach(function(p,i){ i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])); }); }
+    else if(l.x!=null){ c.moveTo(X(l.x),T); c.lineTo(X(l.x),H-B); } else { c.moveTo(L,Y(l.y)); c.lineTo(W-R,Y(l.y)); }
+    c.stroke(); c.setLineDash([]);
+    if(l.label){ c.fillStyle=l.color||'#666'; c.font='600 11px system-ui'; c.textAlign='left'; var lp=l.lpos||(l.pts?l.pts[l.pts.length-1]:null); var lx=lp?X(lp[0]):(l.x!=null?X(l.x)+4:L+6), ly=lp?Y(lp[1]):(l.y!=null?Y(l.y)-4:T+12); c.fillText(l.label,lx+(l.dx||0),ly+(l.dy||0)); }
+  });
+  // series {pts, color, line, dots, w}
+  this.series.forEach(function(s){
+    if(s.line!==false && s.pts.length>1){ c.strokeStyle=s.color; c.lineWidth=s.w||2.2; c.setLineDash(s.dash||[]); c.beginPath(); s.pts.forEach(function(p,i){ i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])); }); c.stroke(); c.setLineDash([]); }
+    if(s.dots){ s.pts.forEach(function(p){ c.beginPath(); c.arc(X(p[0]),Y(p[1]),s.r||4.5,0,7); c.fillStyle='#fff'; c.fill(); c.lineWidth=2; c.strokeStyle=s.color; c.stroke(); }); }
+  });
+  // marks {x,y,color,label}
+  this.marks.forEach(function(m){ var px=X(m.x),py=Y(m.y); c.beginPath(); c.arc(px,py,m.r||6,0,7); c.fillStyle=m.color||'#b5651d'; c.fill(); c.strokeStyle='#fff'; c.lineWidth=2; c.stroke(); if(m.label){ c.font='700 12px system-ui'; c.textAlign=px>W*.7?'right':'left'; c.fillStyle='#2a241e'; c.fillText(m.label,px+(px>W*.7?-9:9),py-8); } });
+  c.restore();
+  if(o.title){ c.fillStyle='#2a241e'; c.font='700 12px system-ui'; c.textAlign='left'; c.fillText(o.title,L+4,T+11); }
+};
+function niceTicks(a,b,n){ var span=b-a, step=Math.pow(10,Math.floor(Math.log10(span/n))), err=span/n/step; if(err>=7.5)step*=10; else if(err>=3.5)step*=5; else if(err>=1.5)step*=2; var out=[]; for(var v=Math.ceil(a/step)*step; v<=b+1e-9; v+=step)out.push(+v.toFixed(10)); return out; }
+function fmtTick(v){ return Math.abs(v)>=100||Number.isInteger(v)?String(Math.round(v*100)/100):String(+v.toFixed(2)); }
+GL.niceTicks=niceTicks;
+
+/* ---------- least squares ---------- */
+GL.linfit=function(pts){ var n=pts.length,sx=0,sy=0,sxx=0,sxy=0; pts.forEach(function(p){sx+=p[0];sy+=p[1];sxx+=p[0]*p[0];sxy+=p[0]*p[1];}); var d=n*sxx-sx*sx; if(n<2||Math.abs(d)<1e-12)return null; var m=(n*sxy-sx*sy)/d; return {m:m,b:(sy-m*sx)/n}; };
+
+/* ---------- Hide / More panels on phone ---------- */
+GL.collapsible=function(btn,target){ btn.addEventListener('click',function(){ var h=target.hasAttribute('hidden'); if(h)target.removeAttribute('hidden'); else target.setAttribute('hidden',''); btn.textContent=h?'Hide':'More'; window.dispatchEvent(new Event('resize')); }); };
+
+/* ---------- modal ---------- */
+GL.modal=function(html,buttons){
+  var m=document.createElement('div'); m.className='modal on'; var b=document.createElement('div'); b.className='box'; b.innerHTML=html; m.appendChild(b);
+  var row=document.createElement('div'); row.className='row'; row.style.marginTop='12px';
+  (buttons||[{label:'OK'}]).forEach(function(x){ var k=document.createElement('button'); k.className='btn'+(x.main?' main':''); k.style.width='auto'; k.textContent=x.label; k.onclick=function(){ m.remove(); if(x.fn)x.fn(); }; row.appendChild(k); });
+  b.appendChild(row); document.body.appendChild(m); return m;
+};
+})();
+
+</script>
+<script>
+/* Experiment 1 – Atterberg limits: soil models shared by the Touch lab and the Virtual lab */
+(function(){
+"use strict";
+var A = window.ATT = {};
+/* demo soil used in the guided lab; values typical of a Hyderabad red clayey soil (CI) */
+A.DEMO = {id:'S1', name:'Sample S1 – red clayey soil', LL:46, PL:23, If:14, SL:14, Gs:2.68};
+/* mystery soils for the challenge – one of each IS 1498 fine-grained group */
+A.MYSTERY = [
+  {id:'M1', name:'Mystery soil A', LL:31, PL:18, If:9,  SL:13, Gs:2.66}, /* CL */
+  {id:'M2', name:'Mystery soil B', LL:44, PL:21, If:13, SL:12, Gs:2.69}, /* CI */
+  {id:'M3', name:'Mystery soil C', LL:68, PL:27, If:22, SL:10, Gs:2.72}, /* CH (black cotton type) */
+  {id:'M4', name:'Mystery soil D', LL:29, PL:24, If:8,  SL:20, Gs:2.65}, /* ML */
+  {id:'M5', name:'Mystery soil E', LL:41, PL:30, If:11, SL:24, Gs:2.67}, /* MI */
+  {id:'M6', name:'Mystery soil F', LL:58, PL:36, If:17, SL:27, Gs:2.62}  /* MH */
+];
+A.aLine = function(LL){ return 0.73*(LL-20); };
+/* IS 1498 : 1970 classification of fine-grained soil from LL and PI */
+A.classify = function(LL,PI){
+  if(!(PI>0)) return {code:'NP', name:'Non-plastic silt (ML)', why:'PI is zero – the soil has no plastic range.'};
+  var comp = LL<35?'L':LL<=50?'I':'H', compName = comp==='L'?'low':comp==='I'?'intermediate':'high';
+  var A0 = A.aLine(LL), above = PI>=A0;
+  if(above && PI>=4 && PI<=7 && LL<35) return {code:'CL-ML', name:'Silty clay of low plasticity (CL-ML)', why:'Above the A-line with PI between 4 and 7 – the hatched CL-ML band.'};
+  if(above && PI>7) return {code:'C'+comp, name:'Inorganic clay of '+compName+' compressibility (C'+comp+')', why:'Point lies above the A-line (PI ≥ 0.73(LL − 20) = '+A0.toFixed(1)+'), so clay; LL = '+LL.toFixed(0)+' gives '+compName+' compressibility.'};
+  return {code:'M'+comp, name:'Inorganic silt of '+compName+' compressibility (M'+comp+')', why:'Point lies below the A-line (PI < 0.73(LL − 20) = '+A0.toFixed(1)+'), so silt (or organic soil); LL = '+LL.toFixed(0)+' gives '+compName+' compressibility.'};
+};
+A.plasticity = function(PI){ return PI<=0?'non-plastic':PI<7?'low plasticity':PI<=17?'medium plasticity':'high plasticity'; };
+/* number of drops to close the groove 12 mm at water content w (%) */
+A.blows = function(s,w){ return 25*Math.pow(10,(s.LL-w)/s.If); };
+/* water content that needs N drops */
+A.wForBlows = function(s,N){ return s.LL - s.If*Math.log10(N/25); };
+/* undrained strength estimate (kPa): ~2 kPa at LL, ~100x at PL (log-linear in liquidity index) */
+A.su = function(s,w){ var LI=(w-s.PL)/(s.LL-s.PL); return 2*Math.pow(100,1-LI); };
+/* saturated pat volume during drying: V = Md(1/Gs + w) above SL, constant below (cm3, Md in g) */
+A.volume = function(s,Md,w){ var ww=Math.max(w,s.SL)/100; return Md*(1/s.Gs+ww); };
+/* Gaussian noise */
+A.randn = function(r){ var u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+/* typical ranges used in the inference */
+A.TYPICAL = [
+  ['Sand', 'NP', 'NP', '0'],
+  ['Silt (ML/MI)', '25 – 45', '20 – 35', '0 – 10'],
+  ['Lean clay (CL/CI)', '30 – 50', '15 – 25', '10 – 25'],
+  ['Fat / black cotton clay (CH)', '50 – 100+', '20 – 40', '25 – 65'],
+  ['Kaolinite', '40 – 60', '25 – 40', '10 – 25'],
+  ['Montmorillonite', '100 – 900', '50 – 100', '50 – 800']
+];
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var $=GL.$, fmt=GL.fmt;
+GL.footer();
+var R, soil, D;
+var POOL=[ATT.DEMO].concat(ATT.MYSTERY.map(function(s,i){ return Object.assign({},s,{name:['Sample S2 – silty clay','Sample S3 – clay of medium plasticity','Sample S4 – black cotton soil','Sample S5 – silt','Sample S6 – silt of intermediate compressibility','Sample S7 – elastic silt'][i]}); }));
+var pick=0;
+function r2(x){ return Math.round(x*100)/100; }
+function cont(){ return r2(16+R()*10); }
+function newData(){ R=GL.rng(Date.now()%1e6+pick*977); soil=POOL[pick%POOL.length];
+  D={LL:[1,2,3,4].map(function(i){ return {no:'C'+(10+i),W1:'',W2:'',W3:'',N:''}; }),
+     PL:[1,2,3].map(function(i){ return {no:'P'+(20+i),W1:'',W2:'',W3:''}; }),
+     SL:{Wd:'',Wdw:'',Wdd:'',Mhg1:'',Mhg2:''}};
+  $('#soilLine').innerHTML='Soil under test: <b>'+soil.name+'</b>, air-dried and passed through the 425 µm sieve.'; render(); }
+function simLL(){ var targets=[33,27,21,16]; D.LL.forEach(function(row,i){ var N=Math.round(targets[i]+(R()-.5)*2), w=ATT.wForBlows(soil,N)+ATT.randn(R)*.35, W1=cont(), wet=12+R()*8, dry=wet/(1+w/100); row.W1=W1; row.W2=r2(W1+wet); row.W3=r2(W1+dry); row.N=N; }); render(); }
+function simPL(){ D.PL.forEach(function(row){ var w=soil.PL+ATT.randn(R)*.45, W1=cont(), wet=5+R()*3, dry=wet/(1+w/100); row.W1=W1; row.W2=r2(W1+wet); row.W3=r2(W1+dry); }); render(); }
+function simSL(){ var w1=soil.LL+5+R()*4, V1=21.6+R()*.8, Md=V1/(1/soil.Gs+w1/100), V2=Md*(1/soil.Gs+soil.SL/100)*(1+ATT.randn(R)*.004), Wd=r2(28+R()*6);
+  D.SL={Wd:Wd, Wdw:r2(Wd+Md*(1+w1/100)), Wdd:r2(Wd+Md), Mhg1:r2(V1*13.6), Mhg2:r2(V2*13.6)}; render(); }
+function num(v){ var x=parseFloat(v); return isFinite(x)?x:null; }
+function inp(tab,i,k,v){ return '<input inputmode="decimal" data-t="'+tab+'" data-i="'+i+'" data-k="'+k+'" value="'+(v===''?'':v)+'" aria-label="'+k+'">'; }
+
+function calc(){ var o={};
+  o.LL=D.LL.map(function(r){ var W1=num(r.W1),W2=num(r.W2),W3=num(r.W3),N=num(r.N); var ww=W2!=null&&W3!=null?W2-W3:null, ws=W3!=null&&W1!=null?W3-W1:null; return {ww:ww,ws:ws,w:ww!=null&&ws>0?ww/ws*100:null,N:N}; });
+  var pts=o.LL.filter(function(p){return p.w!=null&&p.N>0;}).map(function(p){return [Math.log10(p.N),p.w];});
+  o.fit=pts.length>=2?GL.linfit(pts):null; if(o.fit){ o.wL=o.fit.b+o.fit.m*Math.log10(25); o.If=-o.fit.m; }
+  o.PL=D.PL.map(function(r){ var W1=num(r.W1),W2=num(r.W2),W3=num(r.W3); var ww=W2!=null&&W3!=null?W2-W3:null, ws=W3!=null&&W1!=null?W3-W1:null; return {ww:ww,ws:ws,w:ww!=null&&ws>0?ww/ws*100:null}; });
+  var pw=o.PL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}); o.wP=pw.length?pw.reduce(function(a,b){return a+b;},0)/pw.length:null;
+  var s=D.SL, Wd=num(s.Wd),Wdw=num(s.Wdw),Wdd=num(s.Wdd),H1=num(s.Mhg1),H2=num(s.Mhg2);
+  if(Wd!=null&&Wdw!=null&&Wdd!=null&&H1!=null&&H2!=null){ o.M1=Wdw-Wd; o.Md=Wdd-Wd; o.V1=H1/13.6; o.V2=H2/13.6; o.w1=(o.M1-o.Md)/o.Md*100; o.wS=o.w1-(o.V1-o.V2)/o.Md*100; o.SR=o.Md/o.V2; o.VS=(o.w1-o.wS)*o.SR; o.LS=100*(1-Math.pow(100/(o.VS+100),1/3)); }
+  if(o.wL!=null)o.LLr=Math.round(o.wL); if(o.wP!=null)o.PLr=Math.round(o.wP); if(o.LLr!=null&&o.PLr!=null){ o.PI=o.LLr-o.PLr; o.cls=ATT.classify(o.LLr,o.PI); if(o.If)o.IT=o.PI/o.If; }
+  return o; }
+
+function render(){ var o=calc();
+  /* LL table */
+  var h='<tr><th>Trial</th><th>Container no.</th><th>Container W₁ (g)</th><th>Container + wet soil W₂ (g)</th><th>Container + dry soil W₃ (g)</th><th>Water W₂−W₃ (g)</th><th>Dry soil W₃−W₁ (g)</th><th>Water content w (%)</th><th>No. of drops N</th></tr>';
+  D.LL.forEach(function(r,i){ var c=o.LL[i]; h+='<tr><td>'+(i+1)+'</td><td>'+r.no+'</td><td>'+inp('LL',i,'W1',r.W1)+'</td><td>'+inp('LL',i,'W2',r.W2)+'</td><td>'+inp('LL',i,'W3',r.W3)+'</td><td class="calc">'+fmt(c.ww)+'</td><td class="calc">'+fmt(c.ws)+'</td><td class="calc hi">'+fmt(c.w)+'</td><td>'+inp('LL',i,'N',r.N)+'</td></tr>'; });
+  $('#tLL').innerHTML=h;
+  var t='';
+  if(o.LL[0].w!=null){ var c0=o.LL[0], r0=D.LL[0]; t+='Trial 1: w = (W₂ − W₃)/(W₃ − W₁) × 100\n       = ('+r0.W2+' − '+r0.W3+') / ('+r0.W3+' − '+r0.W1+') × 100 = '+fmt(c0.w)+' %\n'; }
+  if(o.fit){ var bad=o.LL.filter(function(p){ return p.N!=null&&(p.N<15||p.N>35); }).length; t+='\nFlow curve (least squares, w vs log₁₀N):\n  w = '+fmt(o.fit.b)+' '+(o.fit.m<0?'−':'+')+' '+fmt(Math.abs(o.fit.m))+' log₁₀N\nLiquid limit (N = 25): w_L = '+fmt(o.wL)+' %  →  reported '+o.LLr+' %\nFlow index I_f = slope per log cycle = '+fmt(o.If)+' %'+(bad?'\n⚠ '+bad+' trial(s) outside 15–35 drops – IS 2720-5 prefers 15–35.':''); }
+  else t+='Enter at least two complete trials (or press “Perform”) to draw the flow curve.';
+  $('#cLL').textContent=t;
+  var g=new GL.Graph($('#gLL'),{xLog:true,xMin:10,xMax:50,xTicks:[10,15,20,25,30,40,50],yMin:o.fit?Math.floor(Math.min.apply(null,o.LL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}))-3):30,yMax:o.fit?Math.ceil(Math.max.apply(null,o.LL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}))+3):60,xLabel:'Number of drops N (log scale)',yLabel:'Water content w (%)',title:'Flow curve'});
+  g.lines.push({x:25,color:'#b5651d',dash:[5,4]});
+  g.series.push({pts:o.LL.filter(function(p){return p.w!=null&&p.N>0;}).map(function(p){return [p.N,p.w];}),color:'#2c7a86',line:false,dots:true});
+  if(o.fit){ g.lines.push({pts:[[10,o.fit.b+o.fit.m],[50,o.fit.b+o.fit.m*Math.log10(50)]],color:'#2c7a86',w:2}); g.lines.push({y:o.wL,color:'#b5651d',dash:[3,3]}); g.marks.push({x:25,y:o.wL,label:'w_L = '+fmt(o.wL,1)+' %'}); }
+  g.draw();
+  /* PL table */
+  h='<tr><th>Trial</th><th>Container no.</th><th>W₁ (g)</th><th>W₂ (g)</th><th>W₃ (g)</th><th>Water (g)</th><th>Dry soil (g)</th><th>Water content (%)</th></tr>';
+  D.PL.forEach(function(r,i){ var c=o.PL[i]; h+='<tr><td>'+(i+1)+'</td><td>'+r.no+'</td><td>'+inp('PL',i,'W1',r.W1)+'</td><td>'+inp('PL',i,'W2',r.W2)+'</td><td>'+inp('PL',i,'W3',r.W3)+'</td><td class="calc">'+fmt(c.ww)+'</td><td class="calc">'+fmt(c.ws)+'</td><td class="calc hi">'+fmt(c.w)+'</td></tr>'; });
+  $('#tPL').innerHTML=h;
+  $('#cPL').textContent=o.wP!=null?'Plastic limit w_P = average of the determinations\n  = ('+o.PL.filter(function(p){return p.w!=null;}).map(function(p){return fmt(p.w);}).join(' + ')+') / '+o.PL.filter(function(p){return p.w!=null;}).length+' = '+fmt(o.wP)+' %  →  reported '+o.PLr+' %'+(o.LLr!=null?'\nPlasticity index I_P = w_L − w_P = '+o.LLr+' − '+o.PLr+' = '+o.PI+' %':''):'Perform the test or enter readings.';
+  /* SL table */
+  var s=D.SL; h='<tr><th style="text-align:left">Observation</th><th>Value</th></tr>'+
+   '<tr><td style="text-align:left">Mass of shrinkage dish, empty (g)</td><td>'+inp('SL',0,'Wd',s.Wd)+'</td></tr>'+
+   '<tr><td style="text-align:left">Mass of dish + wet soil pat (g)</td><td>'+inp('SL',0,'Wdw',s.Wdw)+'</td></tr>'+
+   '<tr><td style="text-align:left">Mass of dish + dry soil pat (g)</td><td>'+inp('SL',0,'Wdd',s.Wdd)+'</td></tr>'+
+   '<tr><td style="text-align:left">Mass of mercury filling the dish (g)</td><td>'+inp('SL',0,'Mhg1',s.Mhg1)+'</td></tr>'+
+   '<tr><td style="text-align:left">Mass of mercury displaced by the dry pat (g)</td><td>'+inp('SL',0,'Mhg2',s.Mhg2)+'</td></tr>'+
+   '<tr><td style="text-align:left">Mass of wet soil M₁ (g)</td><td class="calc">'+fmt(o.M1)+'</td></tr><tr><td style="text-align:left">Mass of dry soil M_d (g)</td><td class="calc">'+fmt(o.Md)+'</td></tr><tr><td style="text-align:left">Volume of wet pat V₁ (cm³)</td><td class="calc">'+fmt(o.V1)+'</td></tr><tr><td style="text-align:left">Volume of dry pat V₂ (cm³)</td><td class="calc">'+fmt(o.V2)+'</td></tr><tr><td style="text-align:left"><b>Shrinkage limit w_S (%)</b></td><td class="calc hi">'+fmt(o.wS)+'</td></tr>';
+  $('#tSL').innerHTML=h;
+  $('#cSL').textContent=o.wS!=null?'M₁ = '+fmt(o.M1)+' g ;  M_d = '+fmt(o.Md)+' g\nV₁ = '+s.Mhg1+' / 13.6 = '+fmt(o.V1)+' cm³ ;  V₂ = '+s.Mhg2+' / 13.6 = '+fmt(o.V2)+' cm³\nw₁ = (M₁ − M_d)/M_d × 100 = '+fmt(o.w1)+' %\nw_S = w₁ − (V₁ − V₂)ρ_w/M_d × 100 = '+fmt(o.w1)+' − ('+fmt(o.V1)+' − '+fmt(o.V2)+')/'+fmt(o.Md)+' × 100 = '+fmt(o.wS)+' %\nShrinkage ratio SR = M_d/(V₂ρ_w) = '+fmt(o.SR)+'\nVolumetric shrinkage VS = (w₁ − w_S)·SR = '+fmt(o.VS,1)+' %\nLinear shrinkage LS = 100[1 − (100/(VS+100))^(1/3)] = '+fmt(o.LS,1)+' %':'Perform the test or enter readings.';
+  /* result */
+  function rd(l,v,u,hi){ return '<div class="read'+(hi?' hi':'')+'"><span>'+l+'</span><b>'+(v==null?'–':v)+(v==null?'':u||'')+'</b></div>'; }
+  $('#resBox').innerHTML=rd('Liquid limit w_L',o.LLr,' %',1)+rd('Plastic limit w_P',o.PLr,' %',1)+rd('Plasticity index I_P',o.PI,' %',1)+rd('Shrinkage limit w_S',o.wS!=null?fmt(o.wS,1):null,' %',1)+rd('Flow index I_f',o.If!=null?fmt(o.If,1):null,'')+rd('Toughness index I_T',o.IT!=null?fmt(o.IT,2):null,'')+rd('Shrinkage ratio SR',o.SR!=null?fmt(o.SR,2):null,'')+rd('IS 1498 group',o.cls?o.cls.code:null,'',1);
+  $('#resText').innerHTML=o.cls?'<p><b>Result.</b> For the given soil, <b>w<sub>L</sub> = '+o.LLr+' %</b>, <b>w<sub>P</sub> = '+o.PLr+' %</b>, <b>I<sub>P</sub> = '+o.PI+' %</b>'+(o.wS!=null?', <b>w<sub>S</sub> = '+fmt(o.wS,1)+' %</b>':'')+', determined as per <b>IS 2720 (Part 5) : 1985</b>'+(o.wS!=null?' and <b>IS 2720 (Part 6) : 1972</b>':'')+'.</p><p>Classification (IS 1498 : 1970): <b>'+o.cls.name+'</b>.</p><p class="small">'+o.cls.why+'</p>':'<p class="small">Complete the LL and PL tables to see the result.</p>';
+  var gc=new GL.Graph($('#gCH'),{xMin:0,xMax:100,yMin:0,yMax:60,xLabel:'Liquid limit w_L (%)',yLabel:'Plasticity index I_P (%)',title:'Plasticity chart (IS 1498)',xTicks:[0,20,35,50,70,100]});
+  gc.zones=[{pts:[[10,4],[25.48,4],[29.59,7],[10,7]],color:'rgba(181,101,29,.22)'}];
+  gc.lines=[{pts:[[20,0],[100,58.4]],color:'#b3261e',w:2,label:'A-line',lpos:[90,51],dx:-40,dy:4},{x:35,color:'#8a7f73',dash:[4,4]},{x:50,color:'#8a7f73',dash:[4,4]}];
+  if(o.PI!=null)gc.marks.push({x:o.LLr,y:Math.max(0,o.PI),label:'('+o.LLr+', '+o.PI+')'});
+  gc.draw(); var cc=$('#gCH').getContext('2d'); cc.font='700 12px system-ui'; cc.fillStyle='rgba(42,36,30,.5)'; cc.textAlign='center'; [['CL',28,11],['CI',43,23],['CH',68,44],['ML',29,2],['MI',43,8],['MH',75,20]].forEach(function(l){ cc.fillText(l[0],gc.X(l[1]),gc.Y(l[2])); });
+  /* inference */
+  var inf='';
+  if(o.cls){ var tl=soil;
+    inf+='<p><b>1. Liquid limit.</b> w<sub>L</sub> = '+o.LLr+' % – '+(o.LLr<35?'low (< 35 %): low compressibility.':o.LLr<=50?'between 35 and 50 %: intermediate compressibility, typical of lean / red clayey soils.':'above 50 %: high compressibility, typical of fat clays such as black cotton soil.')+'</p>';
+    inf+='<p><b>2. Plasticity.</b> I<sub>P</sub> = '+o.PI+' % → <b>'+ATT.plasticity(o.PI)+'</b> (non-plastic 0, low < 7, medium 7–17, high > 17). On the plasticity chart the point lies <b>'+(o.PI>=ATT.aLine(o.LLr)?'above':'below')+'</b> the A-line (I<sub>P</sub> = 0.73(w<sub>L</sub> − 20) = '+fmt(ATT.aLine(o.LLr),1)+'), so the soil is <b>'+o.cls.code+'</b>.</p>';
+    if(o.IT!=null)inf+='<p><b>3. Toughness.</b> I<sub>T</sub> = I<sub>P</sub>/I<sub>f</sub> = '+fmt(o.IT,2)+' – '+(o.IT<1?'less than 1: the soil is friable (crumbles easily) at the plastic limit.':o.IT<=3?'between 1 and 3, the usual range for clays: the soil has reasonable strength at the plastic limit.':'above 3: unusually tough at the plastic limit.')+'</p>';
+    if(o.wS!=null){ var exp=o.LLr>=70||o.PI>32||o.wS<10?'very high':o.LLr>=50||o.PI>23||o.wS<12?'high':o.LLr>=35||o.PI>=12||o.wS<=16?'medium':'low';
+      inf+='<p><b>4. Shrinkage.</b> w<sub>S</sub> = '+fmt(o.wS,1)+' % lies below w<sub>P</sub> as expected. Drying from w<sub>P</sub> to w<sub>S</sub> still shrinks the soil; below w<sub>S</sub> it only loses water. SR = '+fmt(o.SR,2)+' is the dry density in g/cm³ at the shrinkage limit.</p>';
+      inf+='<p><b>5. Swell–shrink potential.</b> Using the IS 1498 guidance (w<sub>L</sub>: 20–35 low, 35–50 medium, 50–70 high, 70–90 very high; I<sub>P</sub>: < 12, 12–23, 23–32, > 32; w<sub>S</sub>: > 15, 10–16, 7–12, < 10), the degree of expansiveness is about <b>'+exp+'</b>. '+(exp==='high'||exp==='very high'?'Foundations on this soil need special treatment (under-reamed piles, CNS layer, moisture control); confirm with the free-swell test (Exp 10).':'It is not a problem soil for swelling; confirm with the free-swell test (Exp 10).')+'</p>'; }
+    inf+='<p><b>6. Use.</b> '+(o.cls.code.charAt(0)==='C'&&o.LLr>50?'Fat clay – poor as a subgrade or embankment fill; high settlement and swelling.':o.cls.code.charAt(0)==='C'?'Clay of '+(o.LLr<35?'low':'intermediate')+' plasticity – fair as an impervious core or a compacted fill, with moisture control.':'Silty soil – sensitive to water, poor frost and erosion resistance; good drainage needed.')+'</p>';
+  } else inf='<p class="small">Complete the tables to see the inference.</p>';
+  $('#infText').innerHTML=inf;
+  $('#tTyp').innerHTML='<tr><th>Soil</th><th>w_L (%)</th><th>w_P (%)</th><th>I_P (%)</th></tr>'+ATT.TYPICAL.map(function(r){ return '<tr><td style="text-align:left">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'; }).join('')+(o.cls?'<tr><td style="text-align:left"><b>This soil</b></td><td class="hi">'+o.LLr+'</td><td class="hi">'+o.PLr+'</td><td class="hi">'+o.PI+'</td></tr>':'');
+}
+document.addEventListener('input',function(e){ var t=e.target; if(!t.dataset||!t.dataset.t)return; var tab=t.dataset.t,i=+t.dataset.i,k=t.dataset.k; if(tab==='SL')D.SL[k]=t.value; else D[tab][i][k]=t.value;
+  var pos=t.selectionStart, id=[tab,i,k].join('|'); render(); var n=document.querySelector('input[data-t="'+tab+'"][data-i="'+i+'"][data-k="'+k+'"]'); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } });
+$('#perfLL').onclick=simLL; $('#perfPL').onclick=simPL; $('#perfSL').onclick=simSL;
+$('#newSoil').onclick=function(){ pick++; newData(); simLL(); simPL(); simSL(); window.scrollTo({top:0,behavior:'smooth'}); };
+$('#printBtn').onclick=function(){ window.print(); };
+var V=[['Define the liquid limit as per IS 2720 (Part 5).','The water content at which a groove of standard dimensions in the soil pat closes for 12 mm under 25 drops of the cup from 10 mm, at 2 drops per second.'],
+['Why is soil passing the 425 µm sieve used?','Consistency is governed by the fine fraction (silt and clay); coarser particles do not take part in the plastic behaviour and would disturb the groove.'],
+['Why is the flow curve plotted on a semi-log scale?','Water content varies nearly linearly with the logarithm of the number of drops, so a straight line fits the points and LL can be read at N = 25.'],
+['Why is the base of the device made of hard rubber of a specified hardness?','The energy given to the soil at each drop depends on the base. A softer base gives more drops (lower apparent LL); a harder one fewer.'],
+['What is the flow index and what does it show?','The slope of the flow curve per log cycle. A steep flow curve (high I_f) means the strength of the soil changes rapidly with water content.'],
+['Why should the paste be dried only by kneading, not by adding dry soil?','Added dry soil is not wetted uniformly and has not had time to absorb water, so the water content would not be uniform.'],
+['What is the significance of the 3 mm thread?','It is an arbitrary but standard size. At the plastic limit the soil just cannot be rolled thinner without crumbling – it changes from plastic to semi-solid.'],
+['Why is the shrinkage limit lower than the plastic limit?','Between w_P and w_S the soil is semi-solid but still shrinks as it loses water; shrinkage stops only when particles are in contact at w_S.'],
+['Why is mercury used to find the volume of the dry pat?','Mercury does not wet the soil or enter its pores, so the volume it displaces is the true outer volume of the pat.'],
+['What does the A-line separate on the plasticity chart?','Inorganic clays (above) from silts and organic soils (below). Its equation is I_P = 0.73(w_L − 20).'],
+['A soil has w_L = 60 % and w_P = 25 %. Classify it.','I_P = 35 %; A-line value = 0.73 × 40 = 29.2, point above → C; w_L > 50 → H. Soil group CH.'],
+['Name one quicker alternative to the Casagrande method in IS 2720 (Part 5).','The cone penetration method: LL is the water content at which an 80 g, 30° cone penetrates 20 mm in 5 s.']];
+$('#vivaBox').innerHTML=V.map(function(q,i){ return '<details><summary>'+(i+1)+'. '+q[0]+'</summary><p>'+q[1]+'</p></details>'; }).join('');
+newData(); simLL(); simPL(); simSL();
+window.addEventListener('resize',function(){ render(); });
+window.__T={calc:calc,D:function(){return D;},soil:function(){return soil;}};
+})();
+</script>
+</body>
+</html>
