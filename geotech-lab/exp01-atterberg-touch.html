@@ -507,17 +507,17 @@ function llFit(){ var L=S.LL; var f=GL.linfit(L.pts.map(function(p){return [Math
   say('Flow curve plotted. Water content at 25 drops: <b>LL = '+LL.toFixed(1)+' % → reported '+Math.round(LL)+' %</b>. Flow index I<sub>f</sub> = '+If.toFixed(1)+' % per log cycle. Next: the plastic limit.','ok'); update(); checkChallenge(); }
 
 /* ================= PLASTIC LIMIT ================= */
-function plCrumbleDia(w){ return 3+0.9*(S.soil.PL+0.7-w); }
+function plCrumbleDia(w){ return w<=S.soil.PL+0.4?3:3+0.9*(S.soil.PL-0.8-w); }
 function plStroke(){ var P=S.PL; if(P.state==='crumbled'||P.state==='early'){ say(P.state==='crumbled'?'The thread has already crumbled. <b>Collect the crumbs</b> for the water content.':'The thread crumbled before reaching 3 mm. Add a little water and knead it into a ball again.','warn'); return; }
   if(P.state==='at3'){ say('The thread is already 3 mm and still holds together. <b>Knead it back into a ball</b> and roll again – kneading dries it a little.','warn'); return; }
-  P.strokes++; P.w-=0.12+0.015*Math.max(0,P.w-S.soil.PL); var nd=Math.max(3,P.dia*0.87); P.dia=nd; P.hist.push([P.strokes,nd]);
-  GL.noise(.12,700,.12,1.2); GL.vibe(10); var dc=plCrumbleDia(P.w);
-  if(nd<=dc+0.0001 && dc>=2.6){ P.crumbleD=nd; GL.crack(.8); GL.vibe([25,20,25,20,70]); S.shake=1;
+  P.strokes++; P.w-=0.06+0.015*Math.max(0,P.w-S.soil.PL); var nd=Math.max(3,P.dia*0.87); P.dia=nd; P.hist.push([P.strokes,nd]);
+  GL.noise(.12,700,.12,1.2); GL.vibe(10); var de=3+0.9*(S.soil.PL-0.8-P.w);
+  if((de>3.5&&nd<=de)||(nd<=3.0001&&P.w<=S.soil.PL+0.4)){ P.crumbleD=nd; GL.crack(.8); GL.vibe([25,20,25,20,70]); S.shake=1;
     if(nd>3.5){ P.state='early'; say('Crumbled at <b>'+nd.toFixed(1)+' mm</b> – before reaching 3 mm. The soil is <b>drier than its plastic limit</b>. Add a little water, knead and roll again.','stop'); }
     else { P.state='crumbled'; say('The thread crumbled at about <b>3 mm</b> – this is the plastic limit state. Collect the crumbs for the water content.','ok'); }
   } else if(nd<=3.0001){ P.state='at3'; GL.tone(520,.12,'sine',.08); say('3 mm thread and <b>no crumbling</b> – still above the plastic limit. Knead into a ball (it dries a little) and roll again.','warn'); }
   update(); }
-function plKnead(add){ var P=S.PL; P.old.push(P.hist); P.hist=[[0,12]]; P.strokes=0; P.dia=12; P.state='ball'; P.kneads++; P.w+= add?1.3:-(0.5+0.3*Math.max(0,P.w-S.soil.PL-1)); GL.squish(.6); GL.vibe(30); update(); }
+function plKnead(add){ var P=S.PL; P.old.push(P.hist); P.hist=[[0,12]]; P.strokes=0; P.dia=12; P.state='ball'; P.kneads++; P.w+= add?1.3:-(0.4+0.3*Math.max(0,P.w-S.soil.PL-1)); GL.squish(.6); GL.vibe(30); update(); }
 function plRecord(){ var P=S.PL; if(P.state!=='crumbled'){ say(P.state==='early'?'Not valid: it crumbled at '+P.crumbleD.toFixed(1)+' mm, above 3 mm, so the soil was too dry. IS 2720-5 uses the water content at which the thread <b>just</b> crumbles at 3 mm.':'The thread has not crumbled yet – keep rolling to 3 mm.','stop'); return; }
   var wm=Math.round((P.w+.18*rn())*100)/100; P.trials.push(wm); GL.ding(); var n=P.trials.length;
   if(n>=3){ var avg=P.trials.reduce(function(a,b){return a+b;},0)/n; S.res.PL=avg; P.state='done'; say('Three determinations: '+P.trials.map(function(x){return x.toFixed(2);}).join(', ')+' %. <b>PL = '+avg.toFixed(1)+' % → reported '+Math.round(avg)+' %</b>.'+(S.res.LL!=null?' Plasticity index I<sub>P</sub> = LL − PL = <b>'+(Math.round(S.res.LL)-Math.round(avg))+' %</b>.':''),'ok'); checkChallenge(); }

@@ -496,12 +496,15 @@ SC.bench=function(c){ var top=Math.min(-200,SC.v.top-10); var w=c.createLinearGr
 SC.soilCol=function(w,soil,dryK){ var k=clamp((w-5)/(soil.LL+10),0,1); var r=Math.round(196-70*k), g=Math.round(140-55*k), b=Math.round(98-45*k); if(dryK){ r=Math.round(r+(222-r)*dryK); g=Math.round(g+(180-g)*dryK); b=Math.round(b+(140-b)*dryK);} return 'rgb('+r+','+g+','+b+')'; };
 SC.topY=function(dy){ return SC.v.top<-60?SC.v.top+dy:dy; };
 /* paste consistency bar: green = 15–35 drops, dark green = 30–35 */
-SC.consistency=function(c,x,y,w,soil,wc,title,band){
-  var lo=soil.PL, hi=soil.LL+soil.If*0.6; function X(v){ return x+clamp((v-lo)/(hi-lo),0,1)*w; }
-  c.fillStyle='rgba(255,255,255,.88)'; rr(c,x-8,y-22,w+16,46,8); c.fill();
-  label(c,x,y-7,title||'Paste consistency'); c.font='11px system-ui'; c.fillStyle='#8a7f73'; c.textAlign='right'; c.fillText('stiff ◀  ▶ soft',x+w,y-7);
-  var g=c.createLinearGradient(x,0,x+w,0); g.addColorStop(0,'#c9a27a'); g.addColorStop(1,'#6e4a2a'); c.fillStyle=g; rr(c,x,y,w,10,5); c.fill();
-  if(band!==false){ var a=X(ATT.wForBlows(soil,35)), b=X(ATT.wForBlows(soil,15)), a2=X(ATT.wForBlows(soil,30)); c.fillStyle='rgba(63,160,80,.55)'; c.fillRect(a,y-2,b-a,14); c.fillStyle='rgba(30,110,50,.75)'; c.fillRect(a,y-2,a2-a,14); }
+SC.consistency=function(c,x,y,w,soil,wc,title,band,opt){
+  /* default (liquid limit): stiff → soft, green = 15–35 drops, dark green = 30–35 ; opt = {lo,hi,band:[a,b],left,right,bandLabel} for other tests */
+  opt=opt||{}; var lo=opt.lo!=null?opt.lo:soil.PL, hi=opt.hi!=null?opt.hi:soil.LL+soil.If*0.6; function X(v){ return x+clamp((v-lo)/(hi-lo),0,1)*w; }
+  c.fillStyle='rgba(255,255,255,.9)'; rr(c,x-10,y-26,w+20,64,8); c.fill();
+  label(c,x,y-9,title||'Paste consistency');
+  var g=c.createLinearGradient(x,0,x+w,0); g.addColorStop(0,'#d9b48c'); g.addColorStop(1,'#6e4a2a'); c.fillStyle=g; rr(c,x,y,w,10,5); c.fill();
+  if(opt.band){ var a1=X(opt.band[0]), b1=X(opt.band[1]); c.fillStyle='rgba(47,140,70,.8)'; c.fillRect(a1,y-2,b1-a1,14); c.font='600 10px system-ui'; c.textAlign='center'; c.fillStyle='#2f7d3a'; c.fillText(opt.bandLabel||'ready',(a1+b1)/2,y+26); }
+  else if(band!==false){ var a=X(ATT.wForBlows(soil,35)), b=X(ATT.wForBlows(soil,15)), a2=X(ATT.wForBlows(soil,30)); c.fillStyle='rgba(63,160,80,.55)'; c.fillRect(a,y-2,b-a,14); c.fillStyle='rgba(30,110,50,.75)'; c.fillRect(a,y-2,a2-a,14); }
+  c.font='11px system-ui'; c.fillStyle='#8a7f73'; c.textAlign='left'; c.fillText('◀ '+(opt.left||'stiff'),x,y+26); c.textAlign='right'; c.fillText((opt.right||'soft')+' ▶',x+w,y+26);
   c.fillStyle='#fff'; c.strokeStyle='#2a241e'; c.lineWidth=2; var px=X(wc); c.beginPath(); c.moveTo(px,y-4); c.lineTo(px-6,y-12); c.lineTo(px+6,y-12); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(px,y-2); c.lineTo(px,y+12); c.stroke(); };
 
 /* ---------- 425 µm sieve over a pan ---------- */
@@ -595,7 +598,7 @@ SC.mix=function(c,o,soil,t){ SC.bench(c);
   /* wash bottle */ c.save(); c.translate(520,250); c.rotate(o.water?-.6:0); c.fillStyle='rgba(220,235,245,.9)'; rr(c,-26,-20,52,90,10); c.fill(); c.strokeStyle='#9fb3bb'; c.stroke(); c.fillStyle='#d6eef1'; c.fillRect(-22,20,44,46); c.strokeStyle='#7b858f'; c.lineWidth=3; c.beginPath(); c.moveTo(0,-20); c.lineTo(0,-40); c.lineTo(-40,-56); c.stroke(); c.restore();
   if(o.water){ c.fillStyle='#2c7a86'; for(var d=0;d<5;d++){ c.beginPath(); c.arc(470-((t*300+d*20)%80),222+((t*300+d*20)%80)*.9,2,0,7); c.fill(); } }
   label(c,520,392,'Distilled water','center');
-  if(o.bar!==false)SC.consistency(c,170,SC.topY(60),300,soil,o.w,o.barTitle,o.band); };
+  if(o.bar!==false)SC.consistency(c,150,SC.topY(60),340,soil,o.w,o.barTitle,o.band,o.opt); };
 
 /* ---------- plastic-limit plate ---------- */
 SC.plate=function(c,P,soil){ SC.bench(c);
@@ -720,28 +723,29 @@ function stepLL(){ var L=X.LL, s=L.step, h='', w=null;
 /* ================= PLASTIC LIMIT ================= */
 var PLsteps=['Mix about 20 g of soil with water','Weigh the empty containers','Roll an 8 g ball into a 3 mm thread','Collect the crumbs and weigh them','Dry the samples in the oven','Weigh the dried samples','Experiment complete'];
 function plGo(s){ X.PL.step=s; X.msg={h:'',k:''}; renderStep(); renderObs(); }
-function plCr(w){ return 3+0.9*(soil.PL+0.7-w); }
+/* thread model: crumbles at 3 mm when w ≤ PL + 0.4; crumbles early (> 3 mm) only when clearly too dry */
+function plEarly(w){ return 3+0.9*(soil.PL-0.8-w); }
 function plStroke(){ var P=X.PL; if(P.step!==2||P.state==='crumbled'||P.state==='early'||P.state==='at3')return;
-  P.strokes++; P.w-=.12+.015*Math.max(0,P.w-soil.PL); P.dia=Math.max(3,P.dia*.87); GL.noise(.12,700,.12,1.2); GL.vibe(10); var dc=plCr(P.w);
-  if(P.dia<=dc+1e-4&&dc>=2.6){ X.msg={h:'',k:''}; P.crumbleD=P.dia; GL.crack(.8); GL.vibe([25,20,25,20,70]); shake=1; P.state=P.dia>3.5?'early':'crumbled'; stopHolds(); renderStep(); }
-  else if(P.dia<=3.0001){ X.msg={h:'',k:''}; P.state='at3'; GL.tone(520,.12,'sine',.08); stopHolds(); renderStep(); }
+  P.strokes++; P.w-=.06+.015*Math.max(0,P.w-soil.PL); P.dia=Math.max(3,P.dia*.87); GL.noise(.12,700,.12,1.2); GL.vibe(10); var de=plEarly(P.w);
+  if(de>3.5&&P.dia<=de){ X.msg={h:'',k:''}; P.crumbleD=P.dia; GL.crack(.8); GL.vibe([25,20,25,20,70]); shake=1; P.state='early'; stopHolds(); renderStep(); }
+  else if(P.dia<=3.0001){ X.msg={h:'',k:''}; if(P.w<=soil.PL+0.4){ P.crumbleD=3; GL.crack(.8); GL.vibe([25,20,25,20,70]); shake=1; P.state='crumbled'; } else { P.state='at3'; GL.tone(520,.12,'sine',.08); } stopHolds(); renderStep(); }
   var d=$('#dia'); if(d)d.textContent=P.dia.toFixed(1); }
 function stepPL(){ var P=X.PL, s=P.step, h='', w=null;
   if(s===0){ h='<p>Take about 20 g of soil passing 425 µm and mix it with distilled water on the glass plate until it is <b>plastic enough to be shaped into a ball</b>.</p><button class="btn main water" id="a1">💧 Hold: add water and mix</button><button class="btn" id="a3">🤲 Hold: knead on the plate (dries it)</button><button class="btn" id="a2">Shape a ball ▶</button>';
-    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){P.mixing=true;P.water=true;}, tick:function(dt){ P.w=Math.min(soil.LL+5,P.w+(P.w<soil.PL?6:1.2)*dt); if(Math.random()<dt*6){GL.squish(.3);GL.vibe(6);} }, end:function(){P.mixing=false;P.water=false;}}));
-      holds.push(GL.hold($('#a3'),{start:function(){P.mixing=true;}, tick:function(dt){ P.w=Math.max(10,P.w-1.5*dt); if(Math.random()<dt*5){GL.squish(.4);GL.vibe(8);} }, end:function(){P.mixing=false;}}));
-      click('a2',function(){ if(P.w<soil.PL+1.2){ say('The soil <b>cracks</b> when you try to shape a ball – too dry. Add a little more water.','stop'); return; } if(P.w>soil.PL+6){ say('Too <b>sticky</b> – it sticks to your fingers and cannot be rolled. Hold <b>knead on the plate</b> to dry it a little, then shape the ball.','stop'); return; } P.paste=P.w; GL.ding(); plGo(1); }); }; }
+    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){P.mixing=true;P.water=true;}, tick:function(dt){ P.w=Math.min(soil.PL+12,P.w+(P.w<soil.PL-2?6:1.2)*dt); if(Math.random()<dt*6){GL.squish(.3);GL.vibe(6);} }, end:function(){P.mixing=false;P.water=false;}}));
+      holds.push(GL.hold($('#a3'),{start:function(){P.mixing=true;}, tick:function(dt){ P.w=Math.max(10,P.w-1.8*dt); if(Math.random()<dt*5){GL.squish(.4);GL.vibe(8);} }, end:function(){P.mixing=false;}}));
+      click('a2',function(){ if(P.w<soil.PL+1.2){ say('The soil <b>cracks</b> when you try to shape a ball – too dry (pointer left of the green band). Hold <b>add water</b> a little longer.','stop'); return; } if(P.w>soil.PL+6){ say('Too <b>sticky</b> – it sticks to your fingers (pointer right of the green band). Hold <b>knead on the plate</b> to dry it back into the band, then shape the ball.','stop'); return; } P.paste=P.w; GL.ding(); plGo(1); }); }; }
   else if(s===1){ var c=P.conts[P.nW]; h='<p>Weigh container <b>'+c.no+'</b> empty → W₁.</p>'+(P.nW===0?readBox('W₁ of '+c.no,'g','r1'):'<button class="btn main" id="a1">Record W₁ of '+c.no+' = '+c.W1.toFixed(2)+' g ▶</button>');
     w=function(){ function next(){ P.nW++; GL.ding(); renderObs(); if(P.nW>=3){ P.w=P.paste+.2*rn(); P.state='ball'; P.dia=12; P.strokes=0; plGo(2); } else renderStep(); } wireRead('r1',function(){return c.W1;},.005,'g',2,'Read the balance to 0.01 g.',function(){ setTimeout(next,500); }); click('a1',next); }; }
   else if(s===2){ var k=P.trials.length; var st=P.state;
     h='<p>Determination '+(k+1)+' of 3. Roll the 8 g ball on the ground-glass plate with your fingers (80–90 strokes a minute) into a thread of uniform diameter.</p><p>Thread diameter: <b id="dia">'+P.dia.toFixed(1)+'</b> mm</p>';
     if(st==='ball')h+='<button class="btn main" id="a1">⇆ Hold: roll the thread</button><p class="small">Or drag back and forth on the plate.</p>';
-    if(st==='at3')h+='<p class="note warn">3 mm and the thread is still whole – the soil is wetter than the plastic limit'+(P.w-soil.PL>2.5?' (it still feels soft and a little sticky)':' (it is getting stiffer – nearly there)')+'. Knead it into a ball (it loses some water) and roll again.</p><button class="btn main" id="a2">🤲 Knead into a ball and roll again</button>';
+    if(st==='at3')h+='<p class="note warn">3 mm and the thread is still whole – the soil is wetter than the plastic limit'+(P.w-soil.PL>2.2?' (it still feels soft and a little sticky)':' (it is getting stiffer – nearly there)')+'. Knead it into a ball (it loses some water) and roll again.</p><button class="btn main" id="a2">🤲 Knead into a ball and roll again</button>';
     if(st==='early')h+='<p class="note stop">It crumbled at <b>'+P.crumbleD.toFixed(1)+' mm</b> – before 3 mm. The soil is drier than its plastic limit. Add a drop of water, knead and roll again.</p><button class="btn main water" id="a3">💧 Add a drop of water and knead</button>';
     if(st==='crumbled')h+='<p class="note ok">The thread just crumbled at about 3 mm – this is the plastic limit state.</p><button class="btn main" id="a4">Collect the crumbs into container '+P.conts[k].no+' ▶</button>';
     if(st==='ball')h+='<button class="btn" id="a5">I think it is ready – collect it</button>';
     w=function(){ holds.push(GL.hold($('#a1')||document.createElement('b'),{tick:function(dt){ P.handX=Math.sin(tNow*9)*60; P._acc=(P._acc||0)+dt; if(P._acc>.34){ P._acc=0; plStroke(); } }, end:function(){ P.handX=0; }}));
-      click('a2',function(){ X.msg={h:'',k:''}; P.dia=12; P.strokes=0; P.w-=.5+.3*Math.max(0,P.w-soil.PL-1); P.state='ball'; GL.squish(.6); renderStep(); }); click('a3',function(){ X.msg={h:'',k:''}; P.dia=12; P.strokes=0; P.w+=1.3; P.state='ball'; GL.squish(.6); renderStep(); });
+      click('a2',function(){ X.msg={h:'',k:''}; P.dia=12; P.strokes=0; P.w-=.4+.3*Math.max(0,P.w-soil.PL-1); P.state='ball'; GL.squish(.6); renderStep(); }); click('a3',function(){ X.msg={h:'',k:''}; P.dia=12; P.strokes=0; P.w+=1.3; P.state='ball'; GL.squish(.6); renderStep(); });
       click('a4',function(){ var c=P.conts[k]; var t={no:c.no,W1:c.W1,w:P.w}; t.m=5+R()*3; t.wm=t.w+.15*rn(); t.W2=r2(t.W1+t.m); t.W3=r2(t.W1+t.m/(1+t.wm/100)); P.trials.push(t); plGo(3); });
       click('a5',function(){ say('Not yet – the thread is '+P.dia.toFixed(1)+' mm and has not crumbled. The plastic limit is the water content at which it <b>just crumbles at 3 mm</b>. Keep rolling.','stop'); }); }; }
   else if(s===3){ var t=P.trials[P.trials.length-1], first=P.trials.length===1; h='<p>Crumbs in container <b>'+t.no+'</b>, lid on. Weigh → W₂.</p>'+(t.rec?(P.trials.length<3?'<button class="btn main" id="a2">Next determination: fresh 8 g ball ▶</button>':'<button class="btn main" id="a3">Put the containers in the oven ▶</button>'):first?readBox('W₂ of '+t.no,'g','r1'):'<button class="btn main" id="a1">Record W₂ of '+t.no+' = '+t.W2.toFixed(2)+' g ▶</button>');
@@ -802,8 +806,8 @@ function drawScene(){ var cv=$('#cv'); if(!cv.offsetParent)return; var c=SC.begi
     else if(s===7){ var tr=L.trials[L.trials.length-1]; SC.balance(c,{item:'wet',no:tr.no,reading:tr.W2,note:'Container with about 10 g of wet soil'}); }
     else if(s===8)SC.oven(c,{on:L.ovenH>0&&L.ovenH<24,hours:L.ovenH,n:L.trials.length},tNow); else if(s===9){ var d=L.trials[Math.min(L.nD,L.trials.length-1)]; SC.balance(c,{item:'dry',no:d.no,reading:d.W3,tray:L.trials.slice(L.nD+1).map(function(q){return q.no;})}); }
     else SC.casagrande(c,{blows:0,filled:false},soil,tNow); }
-  else if(t==='PL'){ var P=X.PL; if(s===0)SC.mix(c,{w:P.w,mixing:P.mixing,water:P.water,band:false,barTitle:'Plastic enough to shape a ball?'},soil,tNow); else if(s===1)SC.balance(c,{item:'can',no:P.conts[Math.min(P.nW,2)].no,reading:P.conts[Math.min(P.nW,2)].W1}); else if(s===2)SC.plate(c,P,soil); else if(s===3){ var tp=P.trials[P.trials.length-1]; SC.balance(c,{item:'wet',no:tp.no,reading:tp.W2,note:'Crumbled thread in the container'}); } else if(s===4)SC.oven(c,{on:P.ovenH>0&&P.ovenH<24,hours:P.ovenH,n:3},tNow); else if(s===5){ var dp=P.trials[Math.min(P.nD,2)]; SC.balance(c,{item:'dry',no:dp.no,reading:dp.W3}); } else SC.plate(c,{dia:3,state:'crumbled',w:soil.PL},soil); }
-  else { var S=X.SL; if(s===0)SC.mix(c,{w:S.w,mixing:S.mixing,water:S.water,band:false,barTitle:'Creamy – a little wetter than LL'},soil,tNow); else if(s===1)SC.balance(c,{item:'dish',reading:S.Wd}); else if(s===2){ if(S.sub<2)SC.dish(c,{mercury:S.hgFill,plate:S.plate},soil); else SC.balance(c,{item:'hg',big:true,reading:S.Mhg1,note:'Mercury that filled the dish'}); }
+  else if(t==='PL'){ var P=X.PL; if(s===0)SC.mix(c,{w:P.w,mixing:P.mixing,water:P.water,barTitle:'Can it be shaped into a ball?',opt:{lo:soil.PL-6,hi:soil.PL+12,band:[soil.PL+1.2,soil.PL+6],left:'crumbly',right:'sticky',bandLabel:'shape a ball here'}},soil,tNow); else if(s===1)SC.balance(c,{item:'can',no:P.conts[Math.min(P.nW,2)].no,reading:P.conts[Math.min(P.nW,2)].W1}); else if(s===2)SC.plate(c,P,soil); else if(s===3){ var tp=P.trials[P.trials.length-1]; SC.balance(c,{item:'wet',no:tp.no,reading:tp.W2,note:'Crumbled thread in the container'}); } else if(s===4)SC.oven(c,{on:P.ovenH>0&&P.ovenH<24,hours:P.ovenH,n:3},tNow); else if(s===5){ var dp=P.trials[Math.min(P.nD,2)]; SC.balance(c,{item:'dry',no:dp.no,reading:dp.W3}); } else SC.plate(c,{dia:3,state:'crumbled',w:soil.PL},soil); }
+  else { var S=X.SL; if(s===0)SC.mix(c,{w:S.w,mixing:S.mixing,water:S.water,barTitle:'Creamy paste – a little wetter than LL',opt:{lo:soil.PL,hi:soil.LL+20,band:[soil.LL+1,soil.LL+15],left:'stiff',right:'runny',bandLabel:'creamy'}},soil,tNow); else if(s===1)SC.balance(c,{item:'dish',reading:S.Wd}); else if(s===2){ if(S.sub<2)SC.dish(c,{mercury:S.hgFill,plate:S.plate},soil); else SC.balance(c,{item:'hg',big:true,reading:S.Mhg1,note:'Mercury that filled the dish'}); }
     else if(s===3)SC.dish(c,{greased:S.greased,layers:S.layers,w:S.w1,bubbles:S.bubbles,vol:S.layers>=3?S.V1:null},soil); else if(s===4)SC.balance(c,{item:'dishwet',reading:S.Wdw}); else if(s===5){ var k=Math.cbrt(slV()/S.V1); SC.dish(c,{greased:true,layers:3,k:k,w:S.w,dryK:clamp((S.w1-S.w)/S.w1,0,1),vol:slV(),sun:true,sunText:S.w>S.w1*.45?'air-drying':'oven 105–110 °C'},soil); }
     else if(s===6)SC.balance(c,{item:'dishdry',reading:S.Wdd}); else if(s===7)SC.displace(c,{press:S.press},soil,tNow); else if(s===8)SC.balance(c,{item:'hg',reading:S.Mhg2,note:'Displaced mercury'}); else SC.displace(c,{press:1},soil,tNow); }
   c.restore(); }
