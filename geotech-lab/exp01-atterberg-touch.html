@@ -507,7 +507,7 @@ function llFit(){ var L=S.LL; var f=GL.linfit(L.pts.map(function(p){return [Math
   say('Flow curve plotted. Water content at 25 drops: <b>LL = '+LL.toFixed(1)+' % → reported '+Math.round(LL)+' %</b>. Flow index I<sub>f</sub> = '+If.toFixed(1)+' % per log cycle. Next: the plastic limit.','ok'); update(); checkChallenge(); }
 
 /* ================= PLASTIC LIMIT ================= */
-function plCrumbleDia(w){ return 3+0.9*(S.soil.PL-w); }
+function plCrumbleDia(w){ return 3+0.9*(S.soil.PL+0.7-w); }
 function plStroke(){ var P=S.PL; if(P.state==='crumbled'||P.state==='early'){ say(P.state==='crumbled'?'The thread has already crumbled. <b>Collect the crumbs</b> for the water content.':'The thread crumbled before reaching 3 mm. Add a little water and knead it into a ball again.','warn'); return; }
   if(P.state==='at3'){ say('The thread is already 3 mm and still holds together. <b>Knead it back into a ball</b> and roll again – kneading dries it a little.','warn'); return; }
   P.strokes++; P.w-=0.12; var nd=Math.max(3,P.dia*0.87); P.dia=nd; P.hist.push([P.strokes,nd]);

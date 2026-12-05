@@ -90,35 +90,68 @@ canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none
 }
 @media print{.topbar,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none}}
 
-.wrap{max-width:1100px;margin:0 auto;padding:12px}
-nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
-nav.toc a{font-size:13px;padding:4px 10px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
-section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:12px 0;scroll-margin-top:52px}
-section.card h2{margin:0 0 8px;font-size:19px;color:var(--clay-d)}
+.wrap{max-width:1320px;margin:0 auto;padding:10px 12px}
+.xhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.xhead h1{margin:0;font-size:21px;color:var(--clay-d)}
+.isb{background:var(--clay-l);border:1px solid #e9c39c;color:var(--clay-d);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.vtabs button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:600;color:var(--muted)}
+.vtabs button.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.vtabs .ck{color:var(--ok);margin-left:4px}
+.vtabs button.on .ck{color:#fff}
+.pane{display:none}.pane.on{display:block}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 12px}
+section.card h2{margin:0 0 8px;font-size:18px;color:var(--clay-d)}
 section.card h3{margin:14px 0 6px;font-size:15px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.app-list{columns:2;font-size:14px}
+.eq{font-family:var(--mono);background:#f3ece0;padding:1px 6px;border-radius:4px}
+.small{font-size:12.5px;color:var(--muted)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.perf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:10px}
+.scene{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px;display:flex;flex-direction:column}
+.scene canvas{width:100%;height:470px;border-radius:8px}
+.stepc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.stepc .bar{display:flex;gap:3px;margin-bottom:6px}
+.stepc .bar span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.stepc .bar span.dn{background:var(--ok)}
+.stepc .bar span.on{background:var(--clay)}
+.stepc .sn{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.6px}
+.stepc h3{margin:4px 0 8px;font-size:18px;color:var(--ink)}
+.stepc p{margin:6px 0;font-size:14px}
+.stepc .btn{margin:3px 0}
+.stepc .btn.main{margin:6px 0}
+.rd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.rd label{font-weight:600;font-size:13.5px}
+.rd input{width:110px;font:inherit;font-family:var(--mono);padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;text-align:center}
+.rd input.ok{border-color:var(--ok);background:var(--ok-l)}
+.rd input.bad{border-color:var(--stop);background:var(--stop-l)}
+.msg{font-size:13.5px;margin-top:4px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--stop)}
 table.obs{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
-table.obs th,table.obs td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.obs th,table.obs td{border:1px solid var(--line);padding:5px 6px;text-align:center}
 table.obs th{background:#f3ece0;font-weight:600;font-size:12.5px}
 table.obs td.calc{background:#f9f5ee;font-family:var(--mono)}
 table.obs td.hi{background:var(--clay-l);font-weight:700}
-table.obs input{width:100%;min-width:56px;border:1px solid transparent;background:#fffef9;font:inherit;font-family:var(--mono);text-align:center;padding:3px;border-radius:4px}
-table.obs input:focus{border-color:var(--clay);outline:none}
+table.obs td.new{animation:flash 1.2s}
+table.obs td.mono{font-family:var(--mono)}
+@keyframes flash{from{background:#ffe2a8}to{background:transparent}}
 .tw{overflow-x:auto}
-.calcbox{background:#faf6ef;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre-wrap}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.q .f{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.q.done{border-color:#bfe3c6;background:#f6fbf6}
+.gwrap{height:300px}.gwrap canvas{width:100%;height:100%}
 .result{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.result .read b{font-size:22px}
-.gwrap{height:320px}
-.gwrap canvas{width:100%;height:100%}
-details{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff}
-details summary{cursor:pointer;font-weight:600}
-.app-list{columns:2;font-size:14px}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.btnrow .btn{flex:0 0 auto}
-.small{font-size:12.5px;color:var(--muted)}
-.eq{font-family:var(--mono);background:#f3ece0;padding:1px 6px;border-radius:4px}
-@media (max-width:760px){ .grid2{grid-template-columns:1fr} .app-list{columns:1} .gwrap{height:260px} section.card{padding:12px} }
-@media print{ nav.toc,.btnrow{display:none} section.card{break-inside:avoid;box-shadow:none} }
+.result .read b{font-size:21px}
+.mcq .opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.mcq .opts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;text-align:left;font-size:13.5px}
+.mcq .opts button.right{background:var(--ok-l);border-color:var(--ok)}
+.mcq .opts button.wrong{background:var(--stop-l);border-color:var(--stop)}
+.mcq .why{font-size:13px;color:#3f5a45;margin:2px 0 10px}
+.mcq .qq{font-weight:600;margin-top:10px}
+.lock{padding:18px;text-align:center;color:var(--muted)}
+@media (max-width:860px){ .perf{grid-template-columns:1fr} .scene{position:sticky;top:0;z-index:20;padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.12)} .scene canvas{height:38vh;min-height:240px} .stepc,.stepc *{scroll-margin-top:calc(38vh + 40px)} .grid2{grid-template-columns:1fr} .app-list{columns:1} }
+@media print{ .vtabs,.subtabs,.topbar,.btnrow{display:none} .pane{display:block!important} section.card{box-shadow:none;break-inside:avoid} }
 </style>
 </head>
 <body>
@@ -128,15 +161,18 @@ details summary{cursor:pointer;font-weight:600}
   <span class="sp"></span>
   <a class="tg" href="exp01-atterberg-touch.html" style="text-decoration:none">✋ Touch lab</a>
   <a class="tg" href="exp01-atterberg-camera.html" style="text-decoration:none">📷 Camera</a>
+  <span id="tgl" class="row"></span>
 </header>
-<nav class="toc">
-  <a href="#aim">Aim</a><a href="#app">Apparatus</a><a href="#theory">Theory</a><a href="#proc">Procedure</a><a href="#obsLL">LL table</a><a href="#obsPL">PL table</a><a href="#obsSL">SL table</a><a href="#res">Result</a><a href="#inf">Inference</a><a href="#viva">Viva</a>
-</nav>
 <div class="wrap">
+  <div class="xhead"><h1>Experiment 1 · Atterberg limits</h1><span class="isb">IS 2720 (Part 5) : 1985 · IS 2720 (Part 6) : 1972</span><span class="sp" style="flex:1"></span><button class="btn sm" id="restartAll" type="button">↺ Restart with a new soil sample</button></div>
+  <div class="vtabs" id="vtabs">
+    <button data-p="aim">Aim &amp; theory</button><button data-p="perf">Perform<span class="ck" id="ck-perf"></span></button><button data-p="calc">Calculations<span class="ck" id="ck-calc"></span></button><button data-p="res">Result &amp; inference</button><button data-p="viva">Viva<span class="ck" id="ck-viva"></span></button>
+  </div>
+
+  <div class="pane" id="p-aim">
 <section class="card" id="aim"><h2>Aim</h2>
 <p>To determine the <b>liquid limit</b>, <b>plastic limit</b> and <b>shrinkage limit</b> of the given soil, and to find its plasticity index, flow index, toughness index and IS soil group.</p>
 <p class="small">References: IS 2720 (Part 5) : 1985 – liquid and plastic limits · IS 2720 (Part 6) : 1972 – shrinkage factors · IS 2720 (Part 2) : 1973 – water content · IS 1498 : 1970 – classification and identification of soils · IS 9259 – liquid limit apparatus.</p>
-<div class="btnrow"><button class="btn main" id="newSoil" style="width:auto" type="button">🔄 Restart with a new soil sample</button><button class="btn" id="printBtn" type="button">🖨 Print / save report</button></div>
 <p class="small" id="soilLine"></p>
 </section>
 
@@ -190,37 +226,25 @@ details summary{cursor:pointer;font-weight:600}
 <li>Work out w₁, w<sub>S</sub>, SR, VS and LS. <i>Safety:</i> mercury is toxic – handle it over a tray, with gloves, and never touch or heat it.</li>
 </ol></section>
 
-<section class="card" id="obsLL"><h2>Observations – Liquid limit</h2>
-<p class="small">Readings come from the simulated test. You may overwrite any white cell with your own lab readings – the calculations update at once.</p>
-<div class="btnrow"><button class="btn" id="perfLL" type="button">🧪 Perform the 4 trials (simulate)</button></div>
-<div class="tw"><table class="obs" id="tLL"></table></div>
-<div class="grid2"><div class="gwrap"><canvas id="gLL"></canvas></div><div class="calcbox" id="cLL"></div></div>
-</section>
 
-<section class="card" id="obsPL"><h2>Observations – Plastic limit</h2>
-<div class="btnrow"><button class="btn" id="perfPL" type="button">🧪 Perform the 3 determinations (simulate)</button></div>
-<div class="tw"><table class="obs" id="tPL"></table></div>
-<div class="calcbox" id="cPL"></div>
-</section>
+  </div>
 
-<section class="card" id="obsSL"><h2>Observations – Shrinkage limit</h2>
-<div class="btnrow"><button class="btn" id="perfSL" type="button">🧪 Perform the test (simulate)</button></div>
-<div class="tw"><table class="obs" id="tSL"></table></div>
-<div class="calcbox" id="cSL"></div>
-</section>
+  <div class="pane" id="p-perf">
+    <div class="subtabs" id="subtabs">
+      <button class="tab" data-t="LL">A · Liquid limit<span class="ck" id="ck-LL"></span></button>
+      <button class="tab" data-t="PL">B · Plastic limit<span class="ck" id="ck-PL"></span></button>
+      <button class="tab" data-t="SL">C · Shrinkage limit<span class="ck" id="ck-SL"></span></button>
+    </div>
+    <div class="perf">
+      <div class="scene"><canvas id="cv" aria-label="Apparatus"></canvas></div>
+      <div class="stepc" id="stepc"></div>
+    </div>
+    <section class="card" style="margin-top:10px"><h2 id="obsTitle">Observation table</h2><div class="tw"><table class="obs" id="obs"></table></div><p class="small">Readings appear here as you record them.</p></section>
+  </div>
 
-<section class="card" id="res"><h2>Result</h2>
-<div class="result" id="resBox"></div>
-<div class="grid2" style="margin-top:10px"><div class="gwrap"><canvas id="gCH"></canvas></div><div id="resText"></div></div>
-</section>
-
-<section class="card" id="inf"><h2>Inference</h2><div id="infText"></div>
-<h3>Typical values for comparison</h3>
-<div class="tw"><table class="obs" id="tTyp"></table></div>
-<p class="small">Sources: IS 1498 : 1970 (plasticity chart, expansive-soil guidance); standard textbook ranges (e.g. Punmia, Arora, Murthy). Values vary with mineralogy and locality.</p>
-</section>
-
-<section class="card" id="viva"><h2>Viva questions</h2><div id="vivaBox"></div></section>
+  <div class="pane" id="p-calc"></div>
+  <div class="pane" id="p-res"></div>
+  <div class="pane" id="p-viva"><section class="card mcq" id="vivaBox"></section></div>
 </div>
 <script>
 /* Civil Simulations – Geotechnical Lab shared helpers (inlined into every page) */
@@ -453,112 +477,442 @@ A.TYPICAL = [
 
 </script>
 <script>
+/* Experiment 1 – apparatus scenes for the Virtual lab (drawn on a 640 × 440 virtual bench) */
 (function(){
 "use strict";
-var $=GL.$, fmt=GL.fmt;
-GL.footer();
-var R, soil, D;
+var SC = window.SC = {};
+var clamp = GL.clamp;
+SC.VW=640; SC.VH=440;
+/* fit the virtual bench into a canvas, bottom aligned; returns ctx already transformed */
+SC.begin=function(cv,shake){ var f=GL.fit(cv), c=f.ctx, s=Math.min(f.w/SC.VW,f.h/SC.VH), oy=f.h-SC.VH*s;
+  var v={s:s,ox:(f.w-SC.VW*s)/2,oy:oy,w:f.w,h:f.h,top:-oy/s}; c.clearRect(0,0,f.w,f.h); c.save(); var sh=shake>0?(Math.random()-.5)*shake*6:0; c.translate(v.ox+sh,v.oy); c.scale(s,s); SC.v=v; return c; };
+SC.toVirt=function(cv,e){ var r=cv.getBoundingClientRect(), v=SC.v; return [(e.clientX-r.left-v.ox)/v.s,(e.clientY-r.top-v.oy)/v.s]; };
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+SC.rr=rr;
+function label(c,x,y,t,al,col){ c.font='600 '+Math.round(12/Math.max(.6,Math.min(1,SC.v.s)))+'px system-ui'; c.textAlign=al||'left'; c.fillStyle=col||'#4a4036'; c.fillText(t,x,y); }
+SC.label=label;
+SC.bench=function(c){ var top=Math.min(-200,SC.v.top-10); var w=c.createLinearGradient(0,top,0,372); w.addColorStop(0,'#f3efe8'); w.addColorStop(1,'#e6ddcf'); c.fillStyle=w; c.fillRect(-400,top,SC.VW+800,372-top);
+  var g=c.createLinearGradient(0,370,0,440); g.addColorStop(0,'#d8c3a0'); g.addColorStop(1,'#bfa47c'); c.fillStyle=g; c.fillRect(-400,372,SC.VW+800,200); c.fillStyle='#a88d66'; c.fillRect(-400,372,SC.VW+800,3); };
+SC.soilCol=function(w,soil,dryK){ var k=clamp((w-5)/(soil.LL+10),0,1); var r=Math.round(196-70*k), g=Math.round(140-55*k), b=Math.round(98-45*k); if(dryK){ r=Math.round(r+(222-r)*dryK); g=Math.round(g+(180-g)*dryK); b=Math.round(b+(140-b)*dryK);} return 'rgb('+r+','+g+','+b+')'; };
+SC.topY=function(dy){ return SC.v.top<-60?SC.v.top+dy:dy; };
+/* paste consistency bar: green = 15–35 drops, dark green = 30–35 */
+SC.consistency=function(c,x,y,w,soil,wc,title,band){
+  var lo=soil.PL, hi=soil.LL+soil.If*0.6; function X(v){ return x+clamp((v-lo)/(hi-lo),0,1)*w; }
+  c.fillStyle='rgba(255,255,255,.88)'; rr(c,x-8,y-22,w+16,46,8); c.fill();
+  label(c,x,y-7,title||'Paste consistency'); c.font='11px system-ui'; c.fillStyle='#8a7f73'; c.textAlign='right'; c.fillText('stiff ◀  ▶ soft',x+w,y-7);
+  var g=c.createLinearGradient(x,0,x+w,0); g.addColorStop(0,'#c9a27a'); g.addColorStop(1,'#6e4a2a'); c.fillStyle=g; rr(c,x,y,w,10,5); c.fill();
+  if(band!==false){ var a=X(ATT.wForBlows(soil,35)), b=X(ATT.wForBlows(soil,15)), a2=X(ATT.wForBlows(soil,30)); c.fillStyle='rgba(63,160,80,.55)'; c.fillRect(a,y-2,b-a,14); c.fillStyle='rgba(30,110,50,.75)'; c.fillRect(a,y-2,a2-a,14); }
+  c.fillStyle='#fff'; c.strokeStyle='#2a241e'; c.lineWidth=2; var px=X(wc); c.beginPath(); c.moveTo(px,y-4); c.lineTo(px-6,y-12); c.lineTo(px+6,y-12); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(px,y-2); c.lineTo(px,y+12); c.stroke(); };
+
+/* ---------- 425 µm sieve over a pan ---------- */
+SC.sieve=function(c,p,t){ SC.bench(c); var sx=Math.sin(t*30)*(p.shaking?6:0);
+  c.save(); c.translate(320+sx,0);
+  c.fillStyle='#9aa3ab'; rr(c,-120,330,240,40,8); c.fill(); label(c,0,392,'Receiver pan','center');
+  var fine=clamp(p.prog,0,1); c.fillStyle='#c79d70'; c.beginPath(); c.ellipse(0,348,100*Math.sqrt(fine)+2,10*Math.sqrt(fine)+1,0,0,7); c.fill();
+  var g=c.createLinearGradient(-130,0,130,0); g.addColorStop(0,'#a7842f'); g.addColorStop(.5,'#e9c46a'); g.addColorStop(1,'#8a6a2a'); c.fillStyle=g; rr(c,-130,250,260,72,10); c.fill();
+  c.fillStyle='#6d5a2b'; c.fillRect(-122,300,244,6); c.strokeStyle='rgba(60,50,30,.5)'; c.lineWidth=1; for(var i=-118;i<120;i+=6){ c.beginPath(); c.moveTo(i,300); c.lineTo(i,306); c.stroke(); }
+  label(c,0,240,'IS sieve 425 µm','center');
+  var lump=1-fine*0.82; c.fillStyle='#b48a5f'; for(var k=0;k<36*lump+6;k++){ c.beginPath(); c.arc(-100+((k*53)%200),296-((k*29)%14),3+(k%4),0,7); c.fill(); }
+  if(p.shaking){ c.fillStyle='#c79d70'; for(var d=0;d<14;d++){ var yy=310+((t*200+d*13)%34); c.fillRect(-100+((d*41)%200),yy,2,2); } }
+  c.restore();
+  c.fillStyle='rgba(255,255,255,.9)'; rr(c,24,SC.topY(24),220,64,10); c.fill(); label(c,36,SC.topY(46),'Passing 425 µm'); c.font='700 22px ui-monospace,monospace'; c.fillStyle='#2a241e'; c.textAlign='left'; c.fillText(Math.round(fine*100)+' %',36,SC.topY(76)); };
+
+/* ---------- height-of-drop check with the gauge on the grooving tool ---------- */
+SC.dropGauge=function(c,h){ SC.bench(c);
+  c.fillStyle='#232323'; c.fillRect(80,300,480,72); c.fillStyle='#3c3c3c'; c.fillRect(80,292,480,10); label(c,90,392,'Hard rubber base');
+  var px=12, lift=h*px; /* 12 px per mm in this enlarged view */
+  c.fillStyle='#7b858f'; c.fillRect(470,120,70,172); label(c,505,312,'Cam','center','#fff');
+  var cy=292-lift; var g=c.createLinearGradient(180,0,460,0); g.addColorStop(0,'#8a6a2a'); g.addColorStop(.5,'#e9c46a'); g.addColorStop(1,'#a7842f'); c.fillStyle=g; c.beginPath(); c.moveTo(180,cy-40); c.quadraticCurveTo(320,cy+38,460,cy-40); c.lineTo(460,cy-50); c.lineTo(180,cy-50); c.closePath(); c.fill(); label(c,190,cy-58,'Brass cup at its highest');
+  c.fillStyle='#cfd6dc'; c.strokeStyle='#5c656e'; c.lineWidth=2; c.fillRect(290,292-10*px,60,10*px); c.strokeRect(290,292-10*px,60,10*px); label(c,355,292-5*px+4,'10 mm gauge block');
+  var gap=lift-10*px; if(Math.abs(gap)>1){ c.strokeStyle=gap>0?'#2c7a86':'#b3261e'; c.setLineDash([4,3]); c.beginPath(); c.moveTo(250,cy); c.lineTo(250,292-10*px); c.stroke(); c.setLineDash([]); }
+  c.strokeStyle='#2a241e'; c.lineWidth=1.5; c.beginPath(); c.moveTo(150,292); c.lineTo(150,cy); c.stroke(); for(var m=0;m<=14;m++){ var yy=292-m*px; c.beginPath(); c.moveTo(150,yy); c.lineTo(m%5?156:162,yy); c.stroke(); if(m%5===0){ label(c,144,yy+4,m+'','right'); } }
+  label(c,130,292-14*px-10,'mm','right');
+  c.fillStyle='rgba(255,255,255,.92)'; rr(c,24,SC.topY(24),230,64,10); c.fill(); label(c,36,SC.topY(46),'Height of drop'); c.font='700 24px ui-monospace,monospace'; c.fillStyle=Math.abs(h-10)<.01?'#2f7d3a':'#b3261e'; c.textAlign='left'; c.fillText(h.toFixed(2)+' mm',36,SC.topY(78));
+  var ok=Math.abs(h-10)<.01, msg=ok?'Gauge just slides under the cup – correct':h>10?'Gap above the gauge – cup lifts too high':'Gauge will not pass – cup lifts too little'; c.fillStyle='rgba(255,255,255,.92)'; rr(c,270,SC.topY(24),346,40,10); c.fill(); label(c,284,SC.topY(49),msg,'left',ok?'#2f7d3a':'#b3261e'); };
+/* ---------- digital balance with a container ---------- */
+SC.balance=function(c,o){ SC.bench(c);
+  c.fillStyle='#2f3740'; rr(c,180,300,280,74,10); c.fill(); c.fillStyle='#3d4752'; c.fillRect(190,296,260,10);
+  c.fillStyle='#c9ced2'; c.beginPath(); c.ellipse(320,292,110,16,0,0,7); c.fill(); c.fillStyle='#aab1b6'; c.fillRect(300,292,40,10);
+  c.fillStyle='#1d2a20'; rr(c,220,320,200,40,6); c.fill(); c.fillStyle='#b9f6ca'; c.font='700 26px ui-monospace,monospace'; c.textAlign='right'; c.fillText(o.reading==null?'0.00 g':o.reading.toFixed(2)+' g',410,349);
+  label(c,320,396,'Electronic balance, 0.01 g','center');
+  if(o.item==='can'||o.item==='wet'||o.item==='dry'){ /* moisture container */ c.fillStyle='#b9c0c6'; rr(c,270,226,100,62,8); c.fill(); c.fillStyle='#d5dade'; c.beginPath(); c.ellipse(320,228,50,9,0,0,7); c.fill(); c.fillStyle='#2a241e'; c.font='700 13px system-ui'; c.textAlign='center'; c.fillText(o.no||'',320,264);
+    if(o.item!=='can'){ c.fillStyle=o.item==='dry'?'#d8b48c':'#8b5a2b'; c.beginPath(); c.ellipse(320,230,38,6,0,0,7); c.fill(); } }
+  if(o.item==='dish'||o.item==='dishwet'||o.item==='dishdry'){ c.fillStyle='#c9ced2'; c.beginPath(); c.ellipse(320,262,70,16,0,0,7); c.fill(); c.fillRect(250,262,140,22); c.beginPath(); c.ellipse(320,284,70,16,0,0,Math.PI); c.fill(); c.fillStyle='#9fa5aa'; c.beginPath(); c.ellipse(320,263,62,12,0,0,7); c.fill();
+    if(o.item!=='dish'){ c.fillStyle=o.item==='dishdry'?'#d8b48c':'#8b5a2b'; c.beginPath(); c.ellipse(320,264,o.item==='dishdry'?46:60,o.item==='dishdry'?8:11,0,0,7); c.fill(); } }
+  if(o.item==='hg'){ c.fillStyle='#f4f2ee'; c.beginPath(); c.ellipse(320,262,80,16,0,0,7); c.fill(); c.beginPath(); c.moveTo(240,262); c.quadraticCurveTo(320,300,400,262); c.fill(); c.fillStyle='#c4ccd4'; c.beginPath(); c.ellipse(320,265,o.big?62:46,o.big?11:8,0,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(300,262,20,3,0,0,7); c.fill(); }
+  if(o.note){ c.fillStyle='rgba(255,255,255,.92)'; rr(c,24,SC.topY(24),360,46,10); c.fill(); label(c,36,SC.topY(52),o.note); }
+  if(o.tray&&o.tray.length){ o.tray.forEach(function(n,i){ var x=40+i*58; c.fillStyle='#b9c0c6'; rr(c,x,330,46,30,5); c.fill(); c.fillStyle='#2a241e'; c.font='600 11px system-ui'; c.textAlign='center'; c.fillText(n,x+23,350); }); label(c,40,396,'Containers waiting'); } };
+
+/* ---------- oven ---------- */
+SC.oven=function(c,o,t){ SC.bench(c);
+  c.fillStyle='#d9dde1'; rr(c,150,90,340,280,12); c.fill(); c.fillStyle='#b9bfc4'; rr(c,170,110,300,220,8); c.fill();
+  c.fillStyle='rgba(255,140,40,'+(o.on?.18+.08*Math.sin(t*4):0)+')'; c.fillRect(170,110,300,220);
+  c.fillStyle='#8a959e'; c.fillRect(180,230,280,4); c.fillRect(180,300,280,4);
+  for(var i=0;i<o.n;i++){ var x=190+(i%5)*54, y=i<5?196:266; c.fillStyle='#b9c0c6'; rr(c,x,y,42,32,5); c.fill(); c.fillStyle=o.hours>=24?'#d8b48c':'#8b5a2b'; c.fillRect(x+4,y+2,34,6); }
+  c.fillStyle='#2f3740'; rr(c,500,110,110,60,8); c.fill(); c.fillStyle='#ffb36b'; c.font='700 20px ui-monospace,monospace'; c.textAlign='center'; c.fillText(o.on?'110 °C':'— °C',555,148);
+  c.fillStyle='rgba(255,255,255,.92)'; rr(c,24,SC.topY(24),230,64,10); c.fill(); label(c,36,SC.topY(46),'Drying time'); c.font='700 24px ui-monospace,monospace'; c.fillStyle='#2a241e'; c.textAlign='left'; c.fillText(Math.min(24,o.hours).toFixed(1)+' h',36,SC.topY(78));
+  label(c,320,392,'Oven, 105–110 °C, until constant mass (about 24 h)','center'); };
+
+/* ---------- Casagrande device (side view) with a top-view inset ---------- */
+SC.CR={x:528,y:262,r:46};
+SC.casagrande=function(c,L,soil,t){ SC.bench(c); var CR=SC.CR, v=SC.v;
+  c.fillStyle='#3c3c3c'; c.beginPath(); c.moveTo(150,330); c.lineTo(470,330); c.lineTo(500,300); c.lineTo(180,300); c.closePath(); c.fill();
+  c.fillStyle='#232323'; c.fillRect(150,330,320,44); c.fillStyle='#2e2e2e'; c.beginPath(); c.moveTo(470,330); c.lineTo(500,300); c.lineTo(500,344); c.lineTo(470,374); c.closePath(); c.fill();
+  label(c,160,396,'Hard rubber base (IS 9259)');
+  c.fillStyle='#7b858f'; c.fillRect(440,215,56,92); c.fillStyle='#5c656e'; c.fillRect(496,205,20,92); c.fillStyle='#9aa4ad'; c.fillRect(440,207,76,10);
+  c.fillStyle='#1d1d1d'; rr(c,446,226,44,22,3); c.fill(); c.fillStyle='#e8e8e8'; c.font='700 15px ui-monospace,monospace'; c.textAlign='center'; c.fillText(String(L.blows||0).padStart(3,'0'),468,243); label(c,468,262,'drops','center');
+  var a=L.crank||0; c.strokeStyle='#4b535b'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(516,CR.y); c.lineTo(CR.x,CR.y); c.stroke();
+  var hx=CR.x+Math.cos(a)*CR.r*.75, hy=CR.y+Math.sin(a)*CR.r*.75; c.strokeStyle='#8c949c'; c.lineWidth=9; c.beginPath(); c.moveTo(CR.x,CR.y); c.lineTo(hx,hy); c.stroke();
+  c.fillStyle='#b5651d'; c.beginPath(); c.arc(hx,hy,11,0,7); c.fill(); c.fillStyle='#4b535b'; c.beginPath(); c.arc(CR.x,CR.y,8,0,7); c.fill();
+  if(L.stage==='crank'){ c.strokeStyle='rgba(181,101,29,.45)'; c.setLineDash([5,6]); c.lineWidth=2; c.beginPath(); c.arc(CR.x,CR.y,CR.r*.75,0,7); c.stroke(); c.setLineDash([]); var pulse=6+3*Math.sin(t*6); c.strokeStyle='rgba(181,101,29,.8)'; c.beginPath(); c.arc(hx,hy,11+pulse,0,7); c.stroke(); }
+  c.fillStyle='rgba(255,255,255,.85)'; rr(c,CR.x-50,CR.y+52,100,20,10); c.fill(); label(c,CR.x,CR.y+66,'Crank 2 rev/s','center');
+  var fr=(((L.crank||0)-(L.crank0||0))/(2*Math.PI))%1; if(fr<0)fr+=1; var lift=(L.stage==='crank'||L.stage==='closed')?(fr<.82?Math.sin(fr/.82*Math.PI/2)*10:10*Math.max(0,1-(fr-.82)*25))*2:0;
+  c.save(); c.translate(430,298); c.rotate(-lift/240); c.translate(-430,-298-lift*.3);
+  var g=c.createLinearGradient(190,0,420,0); g.addColorStop(0,'#8a6a2a'); g.addColorStop(.45,'#e9c46a'); g.addColorStop(1,'#a7842f');
+  c.fillStyle=g; c.beginPath(); c.moveTo(190,262); c.quadraticCurveTo(300,350,410,262); c.closePath(); c.fill();
+  c.fillStyle='#c9a24d'; c.beginPath(); c.ellipse(300,262,110,20,0,0,Math.PI*2); c.fill(); c.fillStyle='#7d6020'; c.beginPath(); c.ellipse(300,263,100,16,0,0,Math.PI*2); c.fill();
+  if(L.filled){ c.fillStyle=SC.soilCol(L.w,soil); c.beginPath(); c.ellipse(292,264,86,13,0,0,Math.PI*2); c.fill(); if(L.groove>0){ c.strokeStyle='#3b2614'; c.lineWidth=Math.max(1.5,4*(1-(L.closure||0)*.85)); c.beginPath(); c.moveTo(292,251); c.lineTo(292,251+26*L.groove); c.stroke(); } }
+  c.fillStyle='#6d6d6d'; c.fillRect(408,258,30,10); c.restore();
+  label(c,280,224,'Brass cup – drop 10 mm','center');
+  var ir=v.top<-60?clamp((200-v.top)/2-40,78,135):78, ix=ir+24, iy=v.top<-60?v.top+ir+36:112, kk=ir/78; L.insetX=ix; L.insetY=iy; L.insetR=ir;
+  c.fillStyle='rgba(255,255,255,.9)'; rr(c,ix-ir-14,iy-ir-28,2*ir+28,2*ir+46,12); c.fill(); label(c,ix,iy-ir-11,'Top view of the cup (enlarged)','center');
+  c.fillStyle='#d8b55a'; c.beginPath(); c.arc(ix,iy,ir,0,7); c.fill(); c.fillStyle='#b38b33'; c.beginPath(); c.arc(ix,iy,ir-7,0,7); c.fill();
+  if(L.filled){ c.fillStyle=SC.soilCol(L.w,soil); c.beginPath(); c.ellipse(ix,iy+6,ir-14*kk,ir-22*kk,0,0,7); c.fill();
+    if(L.groove>0){ var top=iy-ir+20*kk, len=(2*ir-40*kk)*L.groove, gw=9*kk; c.fillStyle='#2b1a0d'; c.fillRect(ix-gw/2,top,gw,len);
+      var cl=46*kk*clamp(L.closure||0,0,1); if(cl>0){ c.fillStyle=SC.soilCol(L.w,soil); c.fillRect(ix-gw/2-1,iy+6-cl/2,gw+2,cl); }
+      var hm=23*kk; c.strokeStyle='#2c7a86'; c.lineWidth=2; c.beginPath(); c.moveTo(ix+16*kk,iy+6-hm); c.lineTo(ix+22*kk,iy+6-hm); c.lineTo(ix+22*kk,iy+6+hm); c.lineTo(ix+16*kk,iy+6+hm); c.stroke(); c.fillStyle='#fff'; rr(c,ix+24*kk,iy-4,48,18,5); c.fill(); c.fillStyle='#2c7a86'; c.font='700 12px system-ui'; c.textAlign='left'; c.fillText('12 mm',ix+24*kk+5,iy+9);
+      if(L.stage==='groove'){ var ty=top+len; c.fillStyle='#9aa3ab'; rr(c,ix-14,ty-30,28,32,4); c.fill(); c.fillStyle='#6b4e2e'; rr(c,ix-5,ty-72,10,44,3); c.fill(); }
+    } else if(L.stage==='groove'){ c.strokeStyle='rgba(43,26,13,.4)'; c.setLineDash([4,5]); c.lineWidth=2; c.beginPath(); c.moveTo(ix,iy-ir+20); c.lineTo(ix,iy+ir-20); c.stroke(); c.setLineDash([]); label(c,ix,iy+ir+8,'drag down to cut ↓','center','#2a241e'); }
+  } else { c.fillStyle='#8f6e28'; c.font='600 13px system-ui'; c.textAlign='center'; c.fillText('empty cup',ix,iy+4); }
+  if(L.stage==='closed'){ c.fillStyle='rgba(47,125,58,.92)'; rr(c,300,140,280,40,10); c.fill(); c.fillStyle='#fff'; c.font='700 16px system-ui'; c.textAlign='center'; c.fillText('Groove closed 12 mm in '+L.blows+' drops',440,166); } };
+
+/* ---------- mixing on the glass plate ---------- */
+SC.mix=function(c,o,soil,t){ SC.bench(c);
+  c.fillStyle='rgba(190,215,220,.85)'; c.beginPath(); c.moveTo(90,360); c.lineTo(550,360); c.lineTo(500,260); c.lineTo(140,260); c.closePath(); c.fill(); c.strokeStyle='#9fbac0'; c.lineWidth=2; c.stroke(); label(c,100,392,'Flat glass plate');
+  c.fillStyle=o.w<soil.PL?'#d9b48c':SC.soilCol(o.w,soil); c.beginPath(); c.ellipse(320,318,120,22,0,0,7); c.fill();
+  if(o.w<soil.PL){ c.fillStyle='rgba(255,255,255,.35)'; for(var i=0;i<40;i++){ c.fillRect(220+((i*37)%200),306+((i*13)%22),2,2);} }
+  var mx=Math.sin(t*14)*(o.mixing?40:0); c.save(); c.translate(320+mx,300); c.rotate(-.6); c.fillStyle='#9aa3ab'; rr(c,-8,-60,16,58,4); c.fill(); c.fillStyle='#6b4e2e'; rr(c,-6,-110,12,50,4); c.fill(); c.restore();
+  /* wash bottle */ c.save(); c.translate(520,250); c.rotate(o.water?-.6:0); c.fillStyle='rgba(220,235,245,.9)'; rr(c,-26,-20,52,90,10); c.fill(); c.strokeStyle='#9fb3bb'; c.stroke(); c.fillStyle='#d6eef1'; c.fillRect(-22,20,44,46); c.strokeStyle='#7b858f'; c.lineWidth=3; c.beginPath(); c.moveTo(0,-20); c.lineTo(0,-40); c.lineTo(-40,-56); c.stroke(); c.restore();
+  if(o.water){ c.fillStyle='#2c7a86'; for(var d=0;d<5;d++){ c.beginPath(); c.arc(470-((t*300+d*20)%80),222+((t*300+d*20)%80)*.9,2,0,7); c.fill(); } }
+  label(c,520,392,'Distilled water','center');
+  if(o.bar!==false)SC.consistency(c,170,SC.topY(60),300,soil,o.w,o.barTitle,o.band); };
+
+/* ---------- plastic-limit plate ---------- */
+SC.plate=function(c,P,soil){ SC.bench(c);
+  c.fillStyle='rgba(190,215,220,.85)'; c.beginPath(); c.moveTo(70,360); c.lineTo(570,360); c.lineTo(520,250); c.lineTo(120,250); c.closePath(); c.fill(); c.strokeStyle='#9fbac0'; c.lineWidth=2; c.stroke();
+  label(c,80,392,'Ground-glass plate 20 × 15 cm'); c.fillStyle='#7b858f'; rr(c,180,266,280,6,3); c.fill(); label(c,470,274,'3 mm rod');
+  var d=P.dia, len=clamp(70*Math.pow(12/d,2)*.25+40,40,420), th=d*5, cx=320, cy=318, col=SC.soilCol(P.w+8,soil,clamp((soil.PL+3-P.w)/6,0,.5));
+  if(P.state==='crumbled'||P.state==='early'){ for(var i=0;i<7;i++){ var sx=cx-len/2+i*len/7+((i*37)%11)-5, sy=cy+((i*17)%9)-4; c.save(); c.translate(sx,sy); c.rotate(((i*53)%20-10)/40); c.fillStyle=col; rr(c,0,-th/2,len/7-8,th,th/2); c.fill(); c.restore(); } }
+  else if(P.state!=='none'){ c.fillStyle=col; rr(c,cx-len/2,cy-th/2,len,th,th/2); c.fill(); var g=c.createLinearGradient(0,cy-th/2,0,cy+th/2); g.addColorStop(0,'rgba(255,255,255,.25)'); g.addColorStop(1,'rgba(0,0,0,.25)'); c.fillStyle=g; rr(c,cx-len/2,cy-th/2,len,th,th/2); c.fill(); }
+  var hx=cx+(P.handX||0); c.fillStyle='rgba(222,177,140,.55)'; c.strokeStyle='rgba(150,100,70,.6)'; c.lineWidth=2; c.beginPath(); c.ellipse(hx,cy-th/2-34,90,32,0,0,7); c.fill(); c.stroke();
+  for(var f=0;f<4;f++){ c.beginPath(); c.ellipse(hx-60+f*38,cy-th/2-62,14,26,0,0,7); c.fill(); c.stroke(); }
+  var gy=SC.topY(24); c.fillStyle='rgba(255,255,255,.92)'; rr(c,24,gy,200,64,10); c.fill(); label(c,36,gy+22,'Thread diameter'); c.font='700 24px ui-monospace,monospace'; c.fillStyle=P.dia<=3.05?'#2f7d3a':'#2a241e'; c.textAlign='left'; c.fillText(P.dia.toFixed(1)+' mm',36,gy+52);
+  if(SC.v.top<-110){ var mR=Math.min(95,(240-(gy+80))/2-12), mx=320, my=gy+80+12+mR, k=mR/12.5; c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.arc(mx,my,mR+8,0,7); c.fill(); c.fillStyle=col; c.beginPath(); c.arc(mx,my,P.dia*k,0,7); c.fill(); c.setLineDash([5,4]); c.strokeStyle='#2f7d3a'; c.lineWidth=2.5; c.beginPath(); c.arc(mx,my,3*k,0,7); c.stroke(); c.setLineDash([]); label(c,mx,my-mR-14,'Thread cross-section vs 3 mm (enlarged)','center'); }
+  label(c,320,cy-th/2-108,P.state==='ball'||P.state==='at3'?'⇆ drag back and forth to roll':'','center'); };
+
+/* ---------- shrinkage dish, mercury ---------- */
+SC.dish=function(c,o,soil){ SC.bench(c);
+  c.fillStyle='#d1d5d8'; c.strokeStyle='#8a959e'; c.lineWidth=2; c.beginPath(); c.ellipse(320,300,150,34,0,0,7); c.fill(); c.stroke(); c.fillStyle='#b9bec2'; c.fillRect(170,300,300,40); c.beginPath(); c.ellipse(320,340,150,34,0,0,Math.PI); c.fill(); c.stroke();
+  c.fillStyle=o.greased?'#b8b18f':'#9fa5aa'; c.beginPath(); c.ellipse(320,302,138,28,0,0,7); c.fill();
+  label(c,170,396,'Shrinkage dish 45 mm Ø × 15 mm (enlarged)');
+  if(o.mercury){ c.fillStyle='#c4ccd4'; c.beginPath(); c.ellipse(320,300,136,27,0,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(280,296,50,6,0,0,7); c.fill(); if(o.plate){ c.fillStyle='rgba(220,235,240,.7)'; c.fillRect(150,282,340,8); label(c,500,280,'Glass plate'); } }
+  if(o.layers>0||o.k){ var k=o.k||1, fk=Math.min(1,(o.layers||3)/3); c.fillStyle=SC.soilCol(o.w,soil,o.dryK||0); c.beginPath(); c.ellipse(320,304-8*fk,134*k,26*k,0,0,7); c.fill();
+    if(o.dryK>0){ c.strokeStyle='rgba(60,40,20,.5)'; c.lineWidth=1.2; for(var q=0;q<Math.round(o.dryK*12);q++){ var a=q*.52+.2; c.beginPath(); c.moveTo(320+Math.cos(a)*25*k,304-8*fk+Math.sin(a)*5*k); c.lineTo(320+Math.cos(a+.15)*100*k,304-8*fk+Math.sin(a+.15)*20*k); c.stroke(); } }
+    (o.bubbles||[]).forEach(function(b){ c.fillStyle='rgba(255,255,255,'+b.a+')'; c.beginPath(); c.arc(320+b.x*120,300+b.y*20,2.5,0,7); c.fill(); }); }
+  if(o.sun){ c.fillStyle='rgba(255,180,60,.9)'; c.beginPath(); c.arc(560,SC.topY(80),22,0,7); c.fill(); label(c,560,SC.topY(130),o.sunText||'','center'); }
+  var vy=SC.topY(24); if(o.vol!=null){ c.fillStyle='rgba(255,255,255,.92)'; rr(c,24,vy,210,64,10); c.fill(); label(c,36,vy+22,'Pat volume'); c.font='700 22px ui-monospace,monospace'; c.fillStyle='#2a241e'; c.textAlign='left'; c.fillText(o.vol.toFixed(2)+' cm³',36,vy+52); } };
+SC.displace=function(c,o,soil,t){ SC.bench(c); var ov=clamp(o.press,0,1);
+  c.fillStyle='#f6f4f0'; c.strokeStyle='#bdb5a9'; c.lineWidth=2; c.beginPath(); c.ellipse(320,360,150,22,0,0,7); c.fill(); c.stroke();
+  if(ov>0){ c.fillStyle='#c4ccd4'; c.beginPath(); c.ellipse(320,360,40+100*ov,8+12*ov,0,0,7); c.fill(); }
+  c.fillStyle='rgba(220,235,240,.7)'; c.strokeStyle='#9fb3bb'; c.beginPath(); c.moveTo(250,250); c.lineTo(390,250); c.lineTo(380,355); c.lineTo(260,355); c.closePath(); c.fill(); c.stroke();
+  var mg=c.createLinearGradient(250,0,390,0); mg.addColorStop(0,'#9aa5ae'); mg.addColorStop(.4,'#eef2f5'); mg.addColorStop(1,'#8a959e'); c.fillStyle=mg; c.fillRect(256,256,128,95);
+  if(ov>0&&ov<1){ for(var d=0;d<3;d++){ var yy=250+((t*120+d*30)%100); c.fillStyle='#c4ccd4'; c.beginPath(); c.arc(388+d*3,yy,3,0,7); c.fill(); } }
+  var py=200+56*ov; c.fillStyle='#d8b48c'; c.beginPath(); c.ellipse(320,py+18,44,10,0,0,7); c.fill(); c.fillRect(276,py+8,88,10);
+  c.fillStyle='#d7dce0'; c.strokeStyle='#8a959e'; c.fillRect(230,py-6,180,8); c.strokeRect(230,py-6,180,8); c.lineWidth=3; for(var p=0;p<3;p++){ c.beginPath(); c.moveTo(290+p*30,py+2); c.lineTo(290+p*30,py+14); c.stroke(); }
+  label(c,420,262,'Glass cup full of mercury'); label(c,430,206,'Prong plate'); label(c,470,380,'Displaced mercury'); };
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var $=GL.$, clamp=GL.clamp, fmt=GL.fmt;
+GL.toggles($('#tgl')); GL.footer();
+var R, soil, X, seedN=0, tNow=0, shake=0;
 var POOL=[ATT.DEMO].concat(ATT.MYSTERY.map(function(s,i){ return Object.assign({},s,{name:['Sample S2 – silty clay','Sample S3 – clay of medium plasticity','Sample S4 – black cotton soil','Sample S5 – silt','Sample S6 – silt of intermediate compressibility','Sample S7 – elastic silt'][i]}); }));
-var pick=0;
 function r2(x){ return Math.round(x*100)/100; }
-function cont(){ return r2(16+R()*10); }
-function newData(){ R=GL.rng(Date.now()%1e6+pick*977); soil=POOL[pick%POOL.length];
-  D={LL:[1,2,3,4].map(function(i){ return {no:'C'+(10+i),W1:'',W2:'',W3:'',N:''}; }),
-     PL:[1,2,3].map(function(i){ return {no:'P'+(20+i),W1:'',W2:'',W3:''}; }),
-     SL:{Wd:'',Wdw:'',Wdd:'',Mhg1:'',Mhg2:''}};
-  $('#soilLine').innerHTML='Soil under test: <b>'+soil.name+'</b>, air-dried and passed through the 425 µm sieve.'; render(); }
-function simLL(){ var targets=[33,27,21,16]; D.LL.forEach(function(row,i){ var N=Math.round(targets[i]+(R()-.5)*2), w=ATT.wForBlows(soil,N)+ATT.randn(R)*.35, W1=cont(), wet=12+R()*8, dry=wet/(1+w/100); row.W1=W1; row.W2=r2(W1+wet); row.W3=r2(W1+dry); row.N=N; }); render(); }
-function simPL(){ D.PL.forEach(function(row){ var w=soil.PL+ATT.randn(R)*.45, W1=cont(), wet=5+R()*3, dry=wet/(1+w/100); row.W1=W1; row.W2=r2(W1+wet); row.W3=r2(W1+dry); }); render(); }
-function simSL(){ var w1=soil.LL+5+R()*4, V1=21.6+R()*.8, Md=V1/(1/soil.Gs+w1/100), V2=Md*(1/soil.Gs+soil.SL/100)*(1+ATT.randn(R)*.004), Wd=r2(28+R()*6);
-  D.SL={Wd:Wd, Wdw:r2(Wd+Md*(1+w1/100)), Wdd:r2(Wd+Md), Mhg1:r2(V1*13.6), Mhg2:r2(V2*13.6)}; render(); }
-function num(v){ var x=parseFloat(v); return isFinite(x)?x:null; }
-function inp(tab,i,k,v){ return '<input inputmode="decimal" data-t="'+tab+'" data-i="'+i+'" data-k="'+k+'" value="'+(v===''?'':v)+'" aria-label="'+k+'">'; }
+function rn(){ return ATT.randn(R); }
+function say(h,k){ X.msg={h:h,k:k||''}; var m=$('#smsg'); if(m){ m.className='note'+(k?' '+k:''); m.innerHTML=h; if(k==='stop'){GL.buzz();GL.vibe([60,40,60]);} } }
 
-function calc(){ var o={};
-  o.LL=D.LL.map(function(r){ var W1=num(r.W1),W2=num(r.W2),W3=num(r.W3),N=num(r.N); var ww=W2!=null&&W3!=null?W2-W3:null, ws=W3!=null&&W1!=null?W3-W1:null; return {ww:ww,ws:ws,w:ww!=null&&ws>0?ww/ws*100:null,N:N}; });
-  var pts=o.LL.filter(function(p){return p.w!=null&&p.N>0;}).map(function(p){return [Math.log10(p.N),p.w];});
-  o.fit=pts.length>=2?GL.linfit(pts):null; if(o.fit){ o.wL=o.fit.b+o.fit.m*Math.log10(25); o.If=-o.fit.m; }
-  o.PL=D.PL.map(function(r){ var W1=num(r.W1),W2=num(r.W2),W3=num(r.W3); var ww=W2!=null&&W3!=null?W2-W3:null, ws=W3!=null&&W1!=null?W3-W1:null; return {ww:ww,ws:ws,w:ww!=null&&ws>0?ww/ws*100:null}; });
-  var pw=o.PL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}); o.wP=pw.length?pw.reduce(function(a,b){return a+b;},0)/pw.length:null;
-  var s=D.SL, Wd=num(s.Wd),Wdw=num(s.Wdw),Wdd=num(s.Wdd),H1=num(s.Mhg1),H2=num(s.Mhg2);
-  if(Wd!=null&&Wdw!=null&&Wdd!=null&&H1!=null&&H2!=null){ o.M1=Wdw-Wd; o.Md=Wdd-Wd; o.V1=H1/13.6; o.V2=H2/13.6; o.w1=(o.M1-o.Md)/o.Md*100; o.wS=o.w1-(o.V1-o.V2)/o.Md*100; o.SR=o.Md/o.V2; o.VS=(o.w1-o.wS)*o.SR; o.LS=100*(1-Math.pow(100/(o.VS+100),1/3)); }
-  if(o.wL!=null)o.LLr=Math.round(o.wL); if(o.wP!=null)o.PLr=Math.round(o.wP); if(o.LLr!=null&&o.PLr!=null){ o.PI=o.LLr-o.PLr; o.cls=ATT.classify(o.LLr,o.PI); if(o.If)o.IT=o.PI/o.If; }
+/* ================= state ================= */
+function newLL(){ var h=[11.25,8.75,11.5,8.5][Math.floor(R()*4)];
+  return {step:0, sieve:0, shaking:false, h:h, conts:['C11','C12','C13','C14','C15'].map(function(n){ return {no:n,W1:r2(16+R()*9)}; }), nW:0, need:4,
+    trials:[], w:12, stage:'mix', filled:false, groove:0, closure:0, blows:0, Nc:0, crank:0, crank0:0, Nread:false, ovenH:0, nD:0, done:false, mixing:false, water:false}; }
+function newPL(){ return {step:0, w:10, paste:null, conts:['P21','P22','P23'].map(function(n){ return {no:n,W1:r2(16+R()*9)}; }), nW:0, trials:[], dia:12, strokes:0, state:'none', handX:0, crumbleD:0, ovenH:0, nD:0, done:false}; }
+function newSL(){ var V1=r2(21.4+R()*.8); return {step:0, w:15, w1:null, sub:0, Wd:r2(28+R()*6), V1:V1, Mhg1:r2(V1*13.6), greased:false, layers:0, bubbles:[], phase:0, press:0, rec:{}, done:false}; }
+function restart(){ seedN++; R=GL.rng(Date.now()%1e6+seedN*977); soil=POOL[(seedN-1)%POOL.length]; X={tab:X?X.tab:'perf', test:'LL', LL:newLL(), PL:newPL(), SL:newSL(), msg:{h:'',k:''}, calc:{}, viva:{}}; renderAll(); }
+
+/* ================= reading checker (like the SOM lab) ================= */
+var tries={};
+function checker(inp,msg,expect,tol,unit,dp,key,hint,onOk){ return function(){ var v=parseFloat(inp.value), e=expect();
+  if(!isFinite(v)){ msg.className='msg bad'; msg.textContent='Enter a number first.'; return; }
+  if(Math.abs(v-e)<=tol+1e-9){ inp.className='ok'; msg.className='msg ok'; msg.textContent='✓ Correct.'; GL.ding(); onOk(v); return; }
+  tries[key]=(tries[key]||0)+1; inp.className='bad'; msg.className='msg bad'; GL.buzz();
+  if(tries[key]===1){ msg.innerHTML='✗ Not quite (attempt 1). '+(hint?hint+' ':'Check your reading or working and ')+'try again.'; }
+  else { msg.innerHTML='✗ Attempt '+tries[key]+' is also wrong. Suggested answer: <b>'+e.toFixed(dp)+' '+unit+'</b> <button class="btn sm" type="button">Use it</button>'; msg.querySelector('button').onclick=function(){ inp.value=e.toFixed(dp); inp.className='ok'; msg.className='msg ok'; msg.textContent='Suggested value filled in – make sure you see how it is obtained.'; onOk(e); }; } }; }
+function readBox(lbl,unit,id){ return '<div class="rd"><label for="'+id+'">'+lbl+'</label><input id="'+id+'" inputmode="decimal" autocomplete="off"><span>'+unit+'</span><button class="btn sm" id="'+id+'-c" type="button">Check</button></div><div class="msg" id="'+id+'-m"></div>'; }
+function wireRead(id,expect,tol,unit,dp,hint,onOk){ var i=$('#'+id); if(!i)return; var f=checker(i,$('#'+id+'-m'),expect,tol,unit,dp,id+X.test+seedN,hint,onOk); $('#'+id+'-c').onclick=f; i.addEventListener('keydown',function(e){ if(e.key==='Enter')f(); }); }
+function holdBtn(id,o){ var b=$('#'+id); if(b)GL.hold(b,o); }
+function click(id,fn){ var b=$('#'+id); if(b)b.onclick=function(){ GL.audio(); fn(); }; }
+
+/* ================= LIQUID LIMIT ================= */
+var LLsteps=['Prepare the soil – sieve through 425 µm','Check the height of drop (10 mm)','Weigh the empty moisture containers','Mix the soil with distilled water','Fill the cup and level it','Cut the groove','Turn the crank – count the drops','Take a sample from the groove and weigh it','Dry the samples in the oven','Weigh the dried samples','Experiment complete'];
+function llGo(s){ var L=X.LL; L.step=s; X.msg={h:'',k:''}; renderStep(); renderObs(); }
+function llSpan(){ var t=X.LL.trials; return t.length>=4&&t.some(function(q){return q.N<25;})&&t.some(function(q){return q.N>25;}); }
+function llBlow(){ var L=X.LL; L.blows++; L.closure=Math.pow(L.blows/L.Nc,2.6); var k=clamp(L.closure,0,1); GL.tick(.25+.6*k); GL.thud(.15+.35*k); GL.vibe(Math.round(12+30*k)); shake=.4+.8*k;
+  if(L.blows>=L.Nc){ L.closure=1; L.stage='closed'; GL.thud(1); GL.vibe([90,40,160]); GL.ding(); shake=1.6; stopHolds(); renderStep(); return; }
+  if(L.blows>35){ stopHolds(); L.stage='mix'; L.filled=false; L.groove=0; L.closure=0; L.blows=0; llGo(3); say('<b>36 drops and the groove is still open.</b> The paste is too stiff – IS 2720-5 uses only 15 to 35 drops. The soil is back on the glass plate: add a little more water and mix again.','stop'); } }
+function llCrank(da){ var L=X.LL; if(L.stage!=='crank')return; var b=Math.floor((L.crank-L.crank0)/(2*Math.PI)); L.crank+=da; var a=Math.floor((L.crank-L.crank0)/(2*Math.PI)); for(var k=b;k<a&&L.stage==='crank';k++)llBlow(); var c=$('#cnt'); if(c)c.textContent=L.blows; }
+function llGroove(d){ var L=X.LL; if(L.step!==5)return; L.groove=clamp(L.groove+d,0,1); if(Math.random()<.4)GL.noise(.05,2200,.06,3); GL.vibe(5); if(L.groove>=1){ stopHolds(); L.stage='crank'; L.Nc=Math.max(3,Math.round(ATT.blows(soil,L.w)*(1+.035*rn()))); L.blows=0; L.closure=0; L.crank0=L.crank; GL.tone(660,.1,'sine',.1); llGo(6); } }
+var holds=[]; function stopHolds(){ holds.forEach(function(h){ h.stop(); }); }
+function stepLL(){ var L=X.LL, s=L.step, h='', w=null;
+  if(s===0){ h='<p>Take about 150 g of air-dried soil and sieve it through the <b>425 µm IS sieve</b>. Only the fine fraction governs plasticity.</p><button class="btn main" id="a1">⇅ Hold: shake the sieve</button>'+(L.sieve>=1?'<button class="btn" id="a2">Take 120 g of soil passing 425 µm ▶</button>':'');
+    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){L.shaking=true;}, tick:function(dt){ L.sieve=Math.min(1,L.sieve+dt*.3); if(Math.random()<dt*10){ GL.noise(.06,2500,.08,2); GL.vibe(12);} if(L.sieve>=1&&!$('#a2')){ stopHolds(); renderStep(); } }, end:function(){ L.shaking=false; }})); click('a2',function(){ llGo(1); say('120 g of soil passing 425 µm taken in the evaporating dish.','ok'); }); }; }
+  else if(s===1){ h='<p>Turn the crank until the cup is at its highest. The 10 mm gauge on the handle of the grooving tool should <b>just slide</b> between the cup and the base. Adjust the screw until it does, then lock it.</p><div class="row"><button class="btn" id="a1">▲ Screw: raise 0.25 mm</button><button class="btn" id="a2">▼ Screw: lower 0.25 mm</button></div><button class="btn main" id="a3">🔒 Lock the adjustment</button>';
+    w=function(){ click('a1',function(){ L.h=r2(L.h+.25); GL.tick(.3); renderStep(); }); click('a2',function(){ L.h=r2(L.h-.25); GL.tick(.3); renderStep(); }); click('a3',function(){ if(Math.abs(L.h-10)>.01){ say('Not yet – the height of drop is <b>'+L.h.toFixed(2)+' mm</b>. IS 2720-5 needs <b>10 mm</b>; a higher drop gives fewer drops (lower LL), a lower drop more drops.','stop'); return; } GL.ding(); llGo(2); say('Height of drop set to 10 mm and locked.','ok'); }); }; }
+  else if(s===2){ var c=L.conts[L.nW]; h='<p>Clean, dry moisture containers are weighed first. Place container <b>'+c.no+'</b> on the balance and record its mass W₁.</p>'+(L.nW===0?readBox('W₁ of '+c.no,'g','r1'):'<button class="btn main" id="a1">Record W₁ of '+c.no+' = '+c.W1.toFixed(2)+' g ▶</button><p class="small">To save time the reading is recorded for you; you read the first one yourself.</p>');
+    w=function(){ function next(){ L.nW++; GL.ding(); renderObs(); if(L.nW>=4){ llGo(3); say('Four containers weighed (one spare kept aside). Now mix the soil with water.','ok'); } else renderStep(); }
+      wireRead('r1',function(){return c.W1;},.005,'g',2,'Read all digits on the display, to 0.01 g.',function(){ setTimeout(next,500); }); click('a1',next); }; }
+  else if(s===3){ var k=L.trials.length; h='<p>'+(k===0?'Add distilled water a little at a time and mix thoroughly with the spatula to a uniform paste. IS 2720-5: the first trial should need <b>30–35 drops</b> (dark-green band).':'Trial '+(k+1)+': the rest of the paste is back on the plate. Add a <b>little more water</b> so this trial needs fewer drops than the last ('+L.trials[k-1].N+').')+'</p><button class="btn main water" id="a1">💧 Hold: add water and mix</button><button class="btn" id="a2">🤲 Hold: knead on the glass plate (dries it)</button><button class="btn" id="a3">Paste is ready ▶</button>';
+    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){L.mixing=true;L.water=true;}, tick:function(dt){ var rate=L.w<soil.PL?6:L.w<soil.LL-5?4:1; L.w=Math.min(soil.LL+soil.If*1.2,L.w+rate*dt); if(Math.random()<dt*6){GL.squish(.3);GL.vibe(6);} }, end:function(){L.mixing=false;L.water=false;}}));
+      holds.push(GL.hold($('#a2'),{start:function(){L.mixing=true;}, tick:function(dt){ L.w=Math.max(10,L.w-.8*dt); if(Math.random()<dt*5){GL.squish(.4);GL.vibe(8);} }, end:function(){L.mixing=false;}}));
+      click('a3',function(){ var Np=ATT.blows(soil,L.w), k=L.trials.length;
+        if(L.w<soil.PL){ say('Still crumbly – it is not a paste yet. Keep adding water.','stop'); return; }
+        if(k===0&&Np>40){ say('<b>Too stiff.</b> The pointer is left of the green band; this would need well over 35 drops. Add a little more water.','stop'); return; }
+        if(k===0&&Np<24){ say('<b>Too wet for the first trial.</b> IS 2720-5 starts dry (30–35 drops) and goes wetter. Knead it on the glass plate to dry it – never add dry soil.','stop'); return; }
+        if(k>0&&Np>=L.trials[k-1].N-.5){ say('This paste is not wetter than the last trial ('+L.trials[k-1].N+' drops). Add a little more water so the points spread along the flow curve.','stop'); return; }
+        if(Np<13){ say('<b>Too wet</b> – the groove would close in under 15 drops. Knead the paste to dry it a little.','stop'); return; }
+        GL.ding(); llGo(4); }); }; }
+  else if(s===4){ h='<p>Place a portion of the paste in the cup with the spatula, spread it and <b>level it to a maximum depth of 12 mm</b>, without trapping air bubbles.</p><button class="btn main" id="a1">🥄 Fill the cup and level</button>';
+    w=function(){ click('a1',function(){ L.filled=true; L.stage='groove'; L.groove=0; GL.squish(.8); GL.vibe(25); llGo(5); }); }; }
+  else if(s===5){ h='<p>Hold the grooving tool <b>normal to the cup</b> and draw it through the pat along the centre line in one smooth stroke: a groove 11 mm wide at the top, 2 mm at the bottom, 8 mm deep.</p><button class="btn main" id="a1">🔪 Hold: draw the grooving tool</button><p class="small">Or drag down on the top view of the cup.</p>';
+    w=function(){ holds.push(GL.hold($('#a1'),{tick:function(dt){ llGroove(dt*1.5); }})); }; }
+  else if(s===6){ var k2=L.trials.length; if(L.stage==='closed'){ h='<p class="note ok" style="margin:4px 0">The two halves have met along 12 mm.</p><p>Read the <b>drop counter</b> on the device and enter the number of drops.</p>'+readBox('Number of drops N','','r1'); w=function(){ wireRead('r1',function(){return L.blows;},0,'',0,'Read the counter on the cam housing.',function(v){ if(L.blows<15){ say('Closed in only <b>'+L.blows+' drops</b> – fewer than 15. Not a valid point (IS 2720-5). The soil goes back to the plate: knead it drier and repeat.','stop'); L.stage='mix'; L.filled=false; L.groove=0; L.closure=0; L.blows=0; setTimeout(function(){ llGo(3); say('Knead the paste to dry it a little (fewer than 15 drops last time).','warn'); },1600); return; } L.trials.push({no:L.conts[k2].no,W1:L.conts[k2].W1,N:L.blows,w:L.w}); renderObs(); setTimeout(function(){ llGo(7); },600); }); }; }
+    else { h='<p>Turn the crank at <b>2 revolutions per second</b>: the cup lifts 10 mm and drops on the rubber base. Count the drops until the groove closes along 12 mm.</p><button class="btn main" id="a1">⟳ Hold: turn the crank (2 rev/s)</button><p class="small">Or drag the crank handle round. Drops so far: <b id="cnt">'+L.blows+'</b></p>';
+      w=function(){ holds.push(GL.hold($('#a1'),{tick:function(dt){ llCrank(dt*2*2*Math.PI); }})); }; } }
+  else if(s===7){ var t=L.trials[L.trials.length-1]; if(!t.W2){ t.m=10+R()*4; t.wm=t.w+.2*rn(); t.W2=r2(t.W1+t.m); t.W3=r2(t.W1+t.m/(1+t.wm/100)); }
+    var first=L.trials.length===1; h='<p>With the spatula take about 10 g of soil from the closed part of the groove into container <b>'+t.no+'</b> (lid on) and weigh it → W₂.</p>'+(t.rec?'':first?readBox('W₂ of '+t.no,'g','r1'):'<button class="btn main" id="a1">Record W₂ of '+t.no+' = '+t.W2.toFixed(2)+' g ▶</button>');
+    if(t.rec){ var more=!llSpan(); if(L.trials.length>=5&&more){ h+='<p class="note warn">Five points and still none on one side of 25 drops – check your mixing; using these points.</p>'; more=false; }
+      h+=more?'<p>'+(L.trials.length<4?'You have <b>'+L.trials.length+'</b> of at least 4 points.':'You need points on <b>both sides of 25 drops</b>.')+' Return the rest of the soil to the plate, clean the cup and do the next trial a little wetter.</p><button class="btn main" id="a2">Next trial ▶</button>':'<p class="note ok">'+L.trials.length+' points between 15 and 35 drops, on both sides of 25. All containers go into the oven together.</p><button class="btn main" id="a3">Put the containers in the oven ▶</button>'; }
+    w=function(){ function rec(){ t.rec=true; GL.ding(); renderObs(); renderStep(); }
+      wireRead('r1',function(){return t.W2;},.005,'g',2,'Read the balance display to 0.01 g.',function(){ setTimeout(rec,500); }); click('a1',rec);
+      click('a2',function(){ L.stage='mix'; L.filled=false; L.groove=0; L.closure=0; L.blows=0; if(L.trials.length>=4&&L.nW<5){ L.nW=5; } llGo(3); });
+      click('a3',function(){ llGo(8); }); }; }
+  else if(s===8){ h='<p>Dry the containers in the oven at <b>105–110 °C</b> until the mass is constant (about 24 h). Then cool them in a desiccator before weighing.</p>'+(L.ovenH<24?'<button class="btn main" id="a1">⏩ Hold: fast-forward the oven</button>':'<button class="btn main" id="a2">Cool in the desiccator and take them out ▶</button>');
+    w=function(){ holds.push(GL.hold($('#a1')||document.createElement('b'),{tick:function(dt){ L.ovenH+=dt*7; if(Math.random()<dt*2)GL.noise(.3,300,.04,1); if(L.ovenH>=24){ stopHolds(); GL.ding(); renderStep(); } }})); click('a2',function(){ llGo(9); }); }; }
+  else if(s===9){ var tt=L.trials[L.nD]; h='<p>Weigh each container with the oven-dry soil → W₃. Container <b>'+tt.no+'</b>:</p>'+(L.nD===0?readBox('W₃ of '+tt.no,'g','r1'):'<button class="btn main" id="a1">Record W₃ of '+tt.no+' = '+tt.W3.toFixed(2)+' g ▶</button>');
+    w=function(){ function next(){ tt.dry=true; L.nD++; GL.ding(); renderObs(); if(L.nD>=L.trials.length){ L.done=true; llGo(10); } else renderStep(); }
+      wireRead('r1',function(){return tt.W3;},.005,'g',2,'Read the balance display to 0.01 g.',function(){ setTimeout(next,500); }); click('a1',next); }; }
+  else { h='<p class="note ok">Liquid-limit test complete: '+L.trials.length+' trials recorded.</p><p>Work out the water contents and read the liquid limit from the flow curve in <b>Calculations</b>.</p><button class="btn main" id="a1">Next: B · Plastic limit ▶</button><button class="btn" id="a2">Go to Calculations ▶</button>';
+    w=function(){ click('a1',function(){ setTest('PL'); }); click('a2',function(){ setTab('calc'); }); }; }
+  return {h:h,w:w,steps:LLsteps}; }
+
+/* ================= PLASTIC LIMIT ================= */
+var PLsteps=['Mix about 20 g of soil with water','Weigh the empty containers','Roll an 8 g ball into a 3 mm thread','Collect the crumbs and weigh them','Dry the samples in the oven','Weigh the dried samples','Experiment complete'];
+function plGo(s){ X.PL.step=s; X.msg={h:'',k:''}; renderStep(); renderObs(); }
+function plCr(w){ return 3+0.9*(soil.PL+0.7-w); }
+function plStroke(){ var P=X.PL; if(P.step!==2||P.state==='crumbled'||P.state==='early'||P.state==='at3')return;
+  P.strokes++; P.w-=.12; P.dia=Math.max(3,P.dia*.87); GL.noise(.12,700,.12,1.2); GL.vibe(10); var dc=plCr(P.w);
+  if(P.dia<=dc+1e-4&&dc>=2.6){ P.crumbleD=P.dia; GL.crack(.8); GL.vibe([25,20,25,20,70]); shake=1; P.state=P.dia>3.5?'early':'crumbled'; stopHolds(); renderStep(); }
+  else if(P.dia<=3.0001){ P.state='at3'; GL.tone(520,.12,'sine',.08); stopHolds(); renderStep(); }
+  var d=$('#dia'); if(d)d.textContent=P.dia.toFixed(1); }
+function stepPL(){ var P=X.PL, s=P.step, h='', w=null;
+  if(s===0){ h='<p>Take about 20 g of soil passing 425 µm and mix it with distilled water on the glass plate until it is <b>plastic enough to be shaped into a ball</b>.</p><button class="btn main water" id="a1">💧 Hold: add water and mix</button><button class="btn" id="a2">Shape a ball ▶</button>';
+    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){P.mixing=true;P.water=true;}, tick:function(dt){ P.w=Math.min(soil.LL+5,P.w+(P.w<soil.PL?6:1.2)*dt); if(Math.random()<dt*6){GL.squish(.3);GL.vibe(6);} }, end:function(){P.mixing=false;P.water=false;}}));
+      click('a2',function(){ if(P.w<soil.PL+1.2){ say('The soil <b>cracks</b> when you try to shape a ball – too dry. Add a little more water.','stop'); return; } if(P.w>soil.PL+(soil.LL-soil.PL)*.5){ say('Too <b>sticky</b> – it sticks to your fingers. It would take many rolls to dry. Knead in some time or, for this trial, use it as it is.','warn'); } P.paste=P.w; GL.ding(); plGo(1); }); }; }
+  else if(s===1){ var c=P.conts[P.nW]; h='<p>Weigh container <b>'+c.no+'</b> empty → W₁.</p>'+(P.nW===0?readBox('W₁ of '+c.no,'g','r1'):'<button class="btn main" id="a1">Record W₁ of '+c.no+' = '+c.W1.toFixed(2)+' g ▶</button>');
+    w=function(){ function next(){ P.nW++; GL.ding(); renderObs(); if(P.nW>=3){ P.w=P.paste+.2*rn(); P.state='ball'; P.dia=12; P.strokes=0; plGo(2); } else renderStep(); } wireRead('r1',function(){return c.W1;},.005,'g',2,'Read the balance to 0.01 g.',function(){ setTimeout(next,500); }); click('a1',next); }; }
+  else if(s===2){ var k=P.trials.length; var st=P.state;
+    h='<p>Determination '+(k+1)+' of 3. Roll the 8 g ball on the ground-glass plate with your fingers (80–90 strokes a minute) into a thread of uniform diameter.</p><p>Thread diameter: <b id="dia">'+P.dia.toFixed(1)+'</b> mm</p>';
+    if(st==='ball')h+='<button class="btn main" id="a1">⇆ Hold: roll the thread</button><p class="small">Or drag back and forth on the plate.</p>';
+    if(st==='at3')h+='<p class="note warn">3 mm and the thread is still whole – the soil is wetter than the plastic limit. Knead it into a ball (it loses a little water) and roll again.</p><button class="btn main" id="a2">🤲 Knead into a ball and roll again</button>';
+    if(st==='early')h+='<p class="note stop">It crumbled at <b>'+P.crumbleD.toFixed(1)+' mm</b> – before 3 mm. The soil is drier than its plastic limit. Add a drop of water, knead and roll again.</p><button class="btn main water" id="a3">💧 Add a drop of water and knead</button>';
+    if(st==='crumbled')h+='<p class="note ok">The thread just crumbled at about 3 mm – this is the plastic limit state.</p><button class="btn main" id="a4">Collect the crumbs into container '+P.conts[k].no+' ▶</button>';
+    if(st==='ball')h+='<button class="btn" id="a5">I think it is ready – collect it</button>';
+    w=function(){ holds.push(GL.hold($('#a1')||document.createElement('b'),{tick:function(dt){ P.handX=Math.sin(tNow*9)*60; P._acc=(P._acc||0)+dt; if(P._acc>.34){ P._acc=0; plStroke(); } }, end:function(){ P.handX=0; }}));
+      click('a2',function(){ P.dia=12; P.strokes=0; P.w-=.5; P.state='ball'; GL.squish(.6); renderStep(); }); click('a3',function(){ P.dia=12; P.strokes=0; P.w+=1.3; P.state='ball'; GL.squish(.6); renderStep(); });
+      click('a4',function(){ var c=P.conts[k]; var t={no:c.no,W1:c.W1,w:P.w}; t.m=5+R()*3; t.wm=t.w+.15*rn(); t.W2=r2(t.W1+t.m); t.W3=r2(t.W1+t.m/(1+t.wm/100)); P.trials.push(t); plGo(3); });
+      click('a5',function(){ say('Not yet – the thread is '+P.dia.toFixed(1)+' mm and has not crumbled. The plastic limit is the water content at which it <b>just crumbles at 3 mm</b>. Keep rolling.','stop'); }); }; }
+  else if(s===3){ var t=P.trials[P.trials.length-1], first=P.trials.length===1; h='<p>Crumbs in container <b>'+t.no+'</b>, lid on. Weigh → W₂.</p>'+(t.rec?(P.trials.length<3?'<button class="btn main" id="a2">Next determination: fresh 8 g ball ▶</button>':'<button class="btn main" id="a3">Put the containers in the oven ▶</button>'):first?readBox('W₂ of '+t.no,'g','r1'):'<button class="btn main" id="a1">Record W₂ of '+t.no+' = '+t.W2.toFixed(2)+' g ▶</button>');
+    w=function(){ function rec(){ t.rec=true; GL.ding(); renderObs(); renderStep(); } wireRead('r1',function(){return t.W2;},.005,'g',2,'Read the balance to 0.01 g.',function(){ setTimeout(rec,500); }); click('a1',rec);
+      click('a2',function(){ P.w=P.paste+.2*rn(); P.dia=12; P.strokes=0; P.state='ball'; plGo(2); }); click('a3',function(){ plGo(4); }); }; }
+  else if(s===4){ h='<p>Oven-dry at 105–110 °C to constant mass, then cool in the desiccator.</p>'+(P.ovenH<24?'<button class="btn main" id="a1">⏩ Hold: fast-forward the oven</button>':'<button class="btn main" id="a2">Take them out ▶</button>');
+    w=function(){ holds.push(GL.hold($('#a1')||document.createElement('b'),{tick:function(dt){ P.ovenH+=dt*7; if(P.ovenH>=24){ stopHolds(); GL.ding(); renderStep(); } }})); click('a2',function(){ plGo(5); }); }; }
+  else if(s===5){ var tt=P.trials[P.nD]; h='<p>Weigh container <b>'+tt.no+'</b> with the dry soil → W₃.</p>'+(P.nD===0?readBox('W₃ of '+tt.no,'g','r1'):'<button class="btn main" id="a1">Record W₃ of '+tt.no+' = '+tt.W3.toFixed(2)+' g ▶</button>');
+    w=function(){ function next(){ tt.dry=true; P.nD++; GL.ding(); renderObs(); if(P.nD>=3){ P.done=true; plGo(6); } else renderStep(); } wireRead('r1',function(){return tt.W3;},.005,'g',2,'Read the balance to 0.01 g.',function(){ setTimeout(next,500); }); click('a1',next); }; }
+  else { h='<p class="note ok">Plastic-limit test complete: 3 determinations.</p><button class="btn main" id="a1">Next: C · Shrinkage limit ▶</button><button class="btn" id="a2">Go to Calculations ▶</button>'; w=function(){ click('a1',function(){ setTest('SL'); }); click('a2',function(){ setTab('calc'); }); }; }
+  return {h:h,w:w,steps:PLsteps}; }
+
+/* ================= SHRINKAGE LIMIT ================= */
+var SLsteps=['Mix about 30 g of soil to a creamy paste','Weigh the empty shrinkage dish','Find the volume of the dish with mercury','Grease the dish and fill it in three layers','Weigh the dish with the wet pat','Dry the pat – first in air, then in the oven','Weigh the dish with the dry pat','Find the dry volume by mercury displacement','Weigh the displaced mercury','Experiment complete'];
+function slGo(s){ X.SL.step=s; X.SL.sub=0; X.msg={h:'',k:''}; renderStep(); renderObs(); }
+function slV(){ var S=X.SL; return ATT.volume(soil,S.Md,S.w); }
+function stepSL(){ var S=X.SL, s=S.step, h='', w=null;
+  if(s===0){ h='<p>Mix about 30 g of soil passing 425 µm with distilled water to a <b>creamy paste</b>, a little wetter than the liquid limit, that will fill the dish without air bubbles.</p><button class="btn main water" id="a1">💧 Hold: add water and mix</button><button class="btn" id="a2">Paste is creamy ▶</button>';
+    w=function(){ holds.push(GL.hold($('#a1'),{start:function(){S.mixing=true;S.water=true;}, tick:function(dt){ S.w=Math.min(soil.LL+18,S.w+(S.w<soil.PL?7:S.w<soil.LL-4?4:1.5)*dt); if(Math.random()<dt*6){GL.squish(.3);GL.vibe(6);} }, end:function(){S.mixing=false;S.water=false;}}));
+      click('a2',function(){ if(S.w<soil.LL+1){ say('Too stiff – below the liquid limit air will be trapped in the dish. Keep adding water until it is <b>creamy</b>.','stop'); return; } if(S.w>soil.LL+15){ say('Too runny – it will shrink and crack a lot. Use a slightly stiffer paste.','stop'); return; }
+        S.w1=S.w; S.Md=S.V1/(1/soil.Gs+S.w1/100); S.M1=S.Md*(1+S.w1/100); S.V2=ATT.volume(soil,S.Md,0)*(1+.004*rn()); S.Mhg2=r2(S.V2*13.6); S.Wdw=r2(S.Wd+S.M1); S.Wdd=r2(S.Wd+S.Md); GL.ding(); slGo(1); }); }; }
+  else if(s===1){ h='<p>Weigh the clean, dry shrinkage dish → W<sub>d</sub>.</p>'+readBox('Mass of empty dish','g','r1'); w=function(){ wireRead('r1',function(){return S.Wd;},.005,'g',2,'Read the balance to 0.01 g.',function(){ S.rec.Wd=S.Wd; renderObs(); setTimeout(function(){ slGo(2); },500); }); }; }
+  else if(s===2){ if(S.sub===0){ h='<p>Place the dish in an evaporating dish and fill it to overflowing with mercury.</p><button class="btn main" id="a1">Fill the dish with mercury</button><p class="small">Safety: mercury is toxic – work over a tray, wear gloves, never touch or heat it.</p>'; w=function(){ click('a1',function(){ S.hgFill=true; GL.noise(.4,3000,.05,4); S.sub=1; renderStep(); }); }; }
+    else if(S.sub===1){ h='<p>Press a flat glass plate firmly on top of the dish to remove the excess mercury.</p><button class="btn main" id="a1">Press the glass plate</button>'; w=function(){ click('a1',function(){ S.plate=true; GL.thud(.3); S.sub=2; renderStep(); }); }; }
+    else { h='<p>Transfer the mercury in the dish to a weighed (tared) beaker and weigh it.</p>'+readBox('Mass of mercury filling the dish','g','r1')+'<p class="small">Volume of the dish V₁ = mass of mercury ÷ 13.6</p>'; w=function(){ wireRead('r1',function(){return S.Mhg1;},.005,'g',2,'Read the balance to 0.01 g.',function(){ S.rec.Mhg1=S.Mhg1; S.hgFill=false; S.plate=false; renderObs(); setTimeout(function(){ slGo(3); },500); }); }; } }
+  else if(s===3){ h='<p>Coat the inside of the dish with a thin layer of grease (silicone or petroleum jelly) so the pat does not stick. Then fill it in <b>three layers</b>, tapping the dish on a firm base after each to drive out air. Strike off level.</p><button class="btn" id="a1">'+(S.greased?'✓ Greased':'Coat the dish with grease')+'</button><button class="btn main" id="a2">Place layer '+Math.min(3,S.layers+1)+' of 3 and tap</button>';
+    w=function(){ click('a1',function(){ S.greased=true; GL.squish(.2); renderStep(); }); click('a2',function(){ if(!S.greased){ say('Grease the dish first – otherwise the pat sticks to the dish, cracks as it shrinks and the dry volume is wrong.','stop'); return; } S.layers++; GL.thud(.7); GL.vibe(60); shake=.8; for(var i=0;i<4;i++)S.bubbles.push({x:R()*1.6-.8,y:R()-.5,a:.9}); setTimeout(function(){ S.bubbles=[]; },700); if(S.layers>=3){ say('Filled in three layers and struck off level.','ok'); setTimeout(function(){ slGo(4); },700); } else renderStep(); }); }; }
+  else if(s===4){ h='<p>Weigh the dish with the wet soil pat.</p>'+readBox('Mass of dish + wet pat','g','r1'); w=function(){ wireRead('r1',function(){return S.Wdw;},.005,'g',2,'Read the balance to 0.01 g.',function(){ S.rec.Wdw=S.Wdw; renderObs(); setTimeout(function(){ slGo(5); },500); }); }; }
+  else if(s===5){ var airDone=S.w<=S.w1*.45; h='<p>Let the pat dry <b>slowly in air</b> until its colour turns lighter, then dry it in the oven at 105–110 °C to constant mass. Watch the volume.</p>'+(airDone?'':'<button class="btn main" id="a1">☀ Hold: air-dry (time-lapse)</button>')+'<button class="btn'+(airDone?' main':'')+'" id="a2">🔥 Hold: oven-dry 105–110 °C</button><p>Pat volume: <b id="pv">'+slV().toFixed(2)+'</b> cm³</p>';
+    w=function(){ function tick(rate){ return function(dt){ var b=S.w; S.w=Math.max(0,S.w-rate*dt); if(b>soil.SL&&S.w<=soil.SL){ GL.tone(440,.3,'triangle',.12); GL.vibe([60,40,60]); say('<b>The pat has stopped shrinking.</b> Below this water content air enters the pores – this is the shrinkage limit.','ok'); } var p=$('#pv'); if(p)p.textContent=slV().toFixed(2); if(S.w<=S.w1*.45&&rate<6&&$('#a1')){ stopHolds(); renderStep(); } if(S.w<=0){ stopHolds(); GL.ding(); slGo(6); } }; }
+      holds.push(GL.hold($('#a1')||document.createElement('b'),{tick:tick(4)}));
+      holds.push(GL.hold($('#a2'),{canStart:function(){ if(S.w>S.w1*.45){ say('<b>Not straight into the oven.</b> A wet pat dried fast cracks and curls. IS 2720-6: dry in air until the colour lightens, then oven-dry.','stop'); return false; } return true; }, tick:tick(8)})); }; }
+  else if(s===6){ h='<p>Cool in the desiccator and weigh the dish with the dry pat.</p>'+readBox('Mass of dish + dry pat','g','r1'); w=function(){ wireRead('r1',function(){return S.Wdd;},.005,'g',2,'Read the balance to 0.01 g.',function(){ S.rec.Wdd=S.Wdd; renderObs(); setTimeout(function(){ slGo(7); },500); }); }; }
+  else if(s===7){ h='<p>Fill the glass cup with mercury and remove the excess by pressing the prong plate on it. Stand it in a clean evaporating dish. Place the dry pat on the mercury and press it under with the prong plate – the mercury it displaces overflows.</p><button class="btn main" id="a1">⤓ Hold: press the pat under the mercury</button>';
+    w=function(){ holds.push(GL.hold($('#a1'),{tick:function(dt){ S.press=Math.min(1,S.press+dt*.45); if(Math.random()<dt*8){ GL.noise(.05,3500,.05,5); GL.vibe(8);} if(S.press>=1){ stopHolds(); GL.thud(.4); slGo(8); } }})); }; }
+  else if(s===8){ h='<p>Weigh the displaced mercury.</p>'+readBox('Mass of displaced mercury','g','r1')+'<p class="small">Volume of the dry pat V₂ = mass ÷ 13.6</p>'; w=function(){ wireRead('r1',function(){return S.Mhg2;},.005,'g',2,'Read the balance to 0.01 g.',function(){ S.rec.Mhg2=S.Mhg2; S.done=true; renderObs(); setTimeout(function(){ slGo(9); },500); }); }; }
+  else { h='<p class="note ok">Shrinkage-limit test complete.</p><button class="btn main" id="a1">Go to Calculations ▶</button>'; w=function(){ click('a1',function(){ setTab('calc'); }); }; }
+  return {h:h,w:w,steps:SLsteps}; }
+
+/* ================= step card, observation table, scene ================= */
+function renderStep(){ stopHolds(); holds=[]; var t=X.test, r=t==='LL'?stepLL():t==='PL'?stepPL():stepSL(), st=X[t].step, n=r.steps.length;
+  $('#stepc').innerHTML='<div class="bar">'+r.steps.map(function(x,i){ return '<span class="'+(i<st?'dn':i===st?'on':'')+'"></span>'; }).join('')+'</div><span class="sn">STEP '+(st+1)+' OF '+n+'</span><h3>'+r.steps[st]+'</h3>'+r.h+'<div id="smsg" class="note'+(X.msg.k?' '+X.msg.k:'')+'">'+X.msg.h+'</div>';
+  if(r.w)r.w(); marks(); }
+function cell(v,isNew){ return '<td class="mono'+(isNew?' new':'')+'">'+(v==null?'':(typeof v==='number'?v.toFixed(2):v))+'</td>'; }
+function renderObs(){ var t=X.test, h='';
+  if(t==='LL'){ var L=X.LL; $('#obsTitle').textContent='Observation table – Liquid limit (IS 2720 Part 5)';
+    h='<tr><th>Trial</th><th>Container no.</th><th>Empty container W₁ (g)</th><th>Container + wet soil W₂ (g)</th><th>Container + dry soil W₃ (g)</th><th>No. of drops N</th></tr>';
+    for(var i=0;i<Math.max(4,L.trials.length);i++){ var tr=L.trials[i], c=L.conts[i]; h+='<tr><td>'+(i+1)+'</td><td>'+(c?c.no:'')+'</td>'+cell(i<L.nW||tr?c.W1:null)+cell(tr&&tr.rec?tr.W2:null)+cell(tr&&tr.dry?tr.W3:null)+'<td class="mono">'+(tr?tr.N:'')+'</td></tr>'; } }
+  else if(t==='PL'){ var P=X.PL; $('#obsTitle').textContent='Observation table – Plastic limit (IS 2720 Part 5)';
+    h='<tr><th>Determination</th><th>Container no.</th><th>W₁ (g)</th><th>W₂ (g)</th><th>W₃ (g)</th></tr>';
+    for(var j=0;j<3;j++){ var tp=P.trials[j], cp=P.conts[j]; h+='<tr><td>'+(j+1)+'</td><td>'+cp.no+'</td>'+cell(j<P.nW?cp.W1:null)+cell(tp&&tp.rec?tp.W2:null)+cell(tp&&tp.dry?tp.W3:null)+'</tr>'; } }
+  else { var S=X.SL, rr=S.rec; $('#obsTitle').textContent='Observation table – Shrinkage limit (IS 2720 Part 6)';
+    h='<tr><th style="text-align:left">Observation</th><th>Value</th></tr>'+[['Mass of empty shrinkage dish W_d (g)',rr.Wd],['Mass of mercury filling the dish (g)',rr.Mhg1],['Mass of dish + wet soil pat (g)',rr.Wdw],['Mass of dish + dry soil pat (g)',rr.Wdd],['Mass of mercury displaced by the dry pat (g)',rr.Mhg2]].map(function(q){ return '<tr><td style="text-align:left">'+q[0]+'</td>'+cell(q[1])+'</tr>'; }).join(''); }
+  $('#obs').innerHTML=h; }
+function drawScene(){ var cv=$('#cv'); if(!cv.offsetParent)return; var c=SC.begin(cv,shake), t=X.test, s=X[t].step;
+  if(t==='LL'){ var L=X.LL; if(s===0)SC.sieve(c,{prog:L.sieve,shaking:L.shaking},tNow); else if(s===1)SC.dropGauge(c,L.h); else if(s===2)SC.balance(c,{item:'can',no:L.conts[Math.min(L.nW,4)].no,reading:L.conts[Math.min(L.nW,4)].W1,note:'Weigh each empty container (lid on)'});
+    else if(s===3)SC.mix(c,{w:L.w,mixing:L.mixing,water:L.water},soil,tNow); else if(s<=6)SC.casagrande(c,L,soil,tNow);
+    else if(s===7){ var tr=L.trials[L.trials.length-1]; SC.balance(c,{item:'wet',no:tr.no,reading:tr.W2,note:'Container with about 10 g of wet soil'}); }
+    else if(s===8)SC.oven(c,{on:L.ovenH>0&&L.ovenH<24,hours:L.ovenH,n:L.trials.length},tNow); else if(s===9){ var d=L.trials[Math.min(L.nD,L.trials.length-1)]; SC.balance(c,{item:'dry',no:d.no,reading:d.W3,tray:L.trials.slice(L.nD+1).map(function(q){return q.no;})}); }
+    else SC.casagrande(c,{blows:0,filled:false},soil,tNow); }
+  else if(t==='PL'){ var P=X.PL; if(s===0)SC.mix(c,{w:P.w,mixing:P.mixing,water:P.water,band:false,barTitle:'Plastic enough to shape a ball?'},soil,tNow); else if(s===1)SC.balance(c,{item:'can',no:P.conts[Math.min(P.nW,2)].no,reading:P.conts[Math.min(P.nW,2)].W1}); else if(s===2)SC.plate(c,P,soil); else if(s===3){ var tp=P.trials[P.trials.length-1]; SC.balance(c,{item:'wet',no:tp.no,reading:tp.W2,note:'Crumbled thread in the container'}); } else if(s===4)SC.oven(c,{on:P.ovenH>0&&P.ovenH<24,hours:P.ovenH,n:3},tNow); else if(s===5){ var dp=P.trials[Math.min(P.nD,2)]; SC.balance(c,{item:'dry',no:dp.no,reading:dp.W3}); } else SC.plate(c,{dia:3,state:'crumbled',w:soil.PL},soil); }
+  else { var S=X.SL; if(s===0)SC.mix(c,{w:S.w,mixing:S.mixing,water:S.water,band:false,barTitle:'Creamy – a little wetter than LL'},soil,tNow); else if(s===1)SC.balance(c,{item:'dish',reading:S.Wd}); else if(s===2){ if(S.sub<2)SC.dish(c,{mercury:S.hgFill,plate:S.plate},soil); else SC.balance(c,{item:'hg',big:true,reading:S.Mhg1,note:'Mercury that filled the dish'}); }
+    else if(s===3)SC.dish(c,{greased:S.greased,layers:S.layers,w:S.w1,bubbles:S.bubbles,vol:S.layers>=3?S.V1:null},soil); else if(s===4)SC.balance(c,{item:'dishwet',reading:S.Wdw}); else if(s===5){ var k=Math.cbrt(slV()/S.V1); SC.dish(c,{greased:true,layers:3,k:k,w:S.w,dryK:clamp((S.w1-S.w)/S.w1,0,1),vol:slV(),sun:true,sunText:S.w>S.w1*.45?'air-drying':'oven 105–110 °C'},soil); }
+    else if(s===6)SC.balance(c,{item:'dishdry',reading:S.Wdd}); else if(s===7)SC.displace(c,{press:S.press},soil,tNow); else if(s===8)SC.balance(c,{item:'hg',reading:S.Mhg2,note:'Displaced mercury'}); else SC.displace(c,{press:1},soil,tNow); }
+  c.restore(); }
+/* pointer on the scene: crank, groove, rolling */
+var drag=null, cvEl=$('#cv');
+cvEl.addEventListener('pointerdown',function(e){ GL.audio(); var p=SC.toVirt(cvEl,e), t=X.test; cvEl.setPointerCapture(e.pointerId);
+  if(t==='LL'){ var L=X.LL; if(L.step===6&&L.stage==='crank'&&Math.hypot(p[0]-SC.CR.x,p[1]-SC.CR.y)<SC.CR.r+30){ drag={k:'crank',a:Math.atan2(p[1]-SC.CR.y,p[0]-SC.CR.x)}; return; } if(L.step===5&&Math.hypot(p[0]-(L.insetX||150),p[1]-(L.insetY||112))<(L.insetR||78)+4){ drag={k:'groove',y:p[1]}; return; } }
+  if(t==='PL'&&X.PL.step===2&&X.PL.state==='ball'){ drag={k:'roll',last:p[0],dir:0,trav:0}; } });
+cvEl.addEventListener('pointermove',function(e){ if(!drag)return; var p=SC.toVirt(cvEl,e);
+  if(drag.k==='crank'){ var a=Math.atan2(p[1]-SC.CR.y,p[0]-SC.CR.x), da=a-drag.a; if(da>Math.PI)da-=2*Math.PI; if(da<-Math.PI)da+=2*Math.PI; drag.a=a; if(da>0)llCrank(da); }
+  else if(drag.k==='groove'){ var d=(p[1]-drag.y)/120; if(d>0)llGroove(d); drag.y=p[1]; }
+  else if(drag.k==='roll'){ var P=X.PL, dx=p[0]-drag.last; drag.last=p[0]; P.handX=clamp((P.handX||0)+dx,-150,150); var dir=dx>0?1:dx<0?-1:0; if(dir){ if(dir!==drag.dir&&drag.trav>40){ plStroke(); drag.trav=0; } if(dir!==drag.dir)drag.trav=0; drag.dir=dir; drag.trav+=Math.abs(dx); } } });
+function endDrag(){ if(drag&&drag.k==='roll')X.PL.handX=0; drag=null; } cvEl.addEventListener('pointerup',endDrag); cvEl.addEventListener('pointercancel',endDrag);
+
+/* ================= calculations (student works them out; checked) ================= */
+function calcData(){ var o={}, L=X.LL, P=X.PL, S=X.SL;
+  if(L.done){ o.LL=L.trials.map(function(t){ return {no:t.no,W1:t.W1,W2:t.W2,W3:t.W3,N:t.N,w:(t.W2-t.W3)/(t.W3-t.W1)*100}; }); var f=GL.linfit(o.LL.map(function(q){ return [Math.log10(q.N),q.w]; })); o.fit=f; o.wL=f.b+f.m*Math.log10(25); o.If=-f.m; o.LLr=Math.round(o.wL); }
+  if(P.done){ o.PL=P.trials.map(function(t){ return {no:t.no,W1:t.W1,W2:t.W2,W3:t.W3,w:(t.W2-t.W3)/(t.W3-t.W1)*100}; }); o.wP=o.PL.reduce(function(a,q){return a+q.w;},0)/3; o.PLr=Math.round(o.wP); }
+  if(o.LLr!=null&&o.PLr!=null){ o.PI=o.LLr-o.PLr; o.cls=ATT.classify(o.LLr,o.PI); o.IT=o.PI/o.If; }
+  if(S.done){ var r=S.rec; o.M1=r.Wdw-r.Wd; o.Md=r.Wdd-r.Wd; o.V1=r.Mhg1/13.6; o.V2=r.Mhg2/13.6; o.w1=(o.M1-o.Md)/o.Md*100; o.wS=o.w1-(o.V1-o.V2)/o.Md*100; o.SR=o.Md/o.V2; o.VS=(o.w1-o.wS)*o.SR; o.LS=100*(1-Math.pow(100/(o.VS+100),1/3)); }
   return o; }
+function qBox(id,title,formula,unit,ok){ var done=X.calc[id]!=null; return '<div class="q'+(done?' done':'')+'"><b>'+title+'</b><div class="f">'+formula+'</div>'+(done?'<div class="msg ok">✓ '+X.calc[id]+' '+unit+'</div>':readBox('Your answer',unit,'q-'+id))+'</div>'; }
+function wireQ(id,exp,tol,unit,dp,hint){ wireRead('q-'+id,function(){return exp;},tol,unit,dp,hint,function(v){ X.calc[id]=(+v).toFixed(dp); setTimeout(renderCalc,700); }); }
+function renderCalc(){ var o=calcData(), L=X.LL, h='';
+  /* --- LL --- */
+  h+='<section class="card"><h2>A · Liquid limit</h2>';
+  if(!o.LL)h+='<p class="lock">🔒 Complete <b>Perform → A · Liquid limit</b> first – your own readings appear here.</p>';
+  else { var s1=X.calc.w1!=null; h+='<div class="tw"><table class="obs"><tr><th>Trial</th><th>Container</th><th>W₁ (g)</th><th>W₂ (g)</th><th>W₃ (g)</th><th>Water W₂−W₃ (g)</th><th>Dry soil W₃−W₁ (g)</th><th>w (%)</th><th>N</th></tr>'+o.LL.map(function(q,i){ var show=s1; return '<tr><td>'+(i+1)+'</td><td>'+q.no+'</td><td class="mono">'+q.W1.toFixed(2)+'</td><td class="mono">'+q.W2.toFixed(2)+'</td><td class="mono">'+q.W3.toFixed(2)+'</td><td class="calc">'+(show?(q.W2-q.W3).toFixed(2):'')+'</td><td class="calc">'+(show?(q.W3-q.W1).toFixed(2):'')+'</td><td class="calc hi">'+(show?q.w.toFixed(2):i===0?'?':'')+'</td><td class="mono">'+q.N+'</td></tr>'; }).join('')+'</table></div>';
+    h+=qBox('w1','1. Water content of trial 1','w = (W₂ − W₃) / (W₃ − W₁) × 100','%');
+    if(s1){ h+='<p class="small">The other trials are worked out the same way and filled in above.</p><div class="grid2"><div class="gwrap"><canvas id="gFlow"></canvas></div><div>'+qBox('LL','2. Read the liquid limit from the flow curve','water content where the flow curve crosses N = 25','%')+(X.calc.LL!=null?qBox('If','3. Flow index I_f','I_f = (w₁ − w₂) / log₁₀(N₂/N₁) = fall in w over one log cycle of N','')+'<p>Liquid limit reported to the nearest whole number: <b>w<sub>L</sub> = '+o.LLr+' %</b></p>':'')+'</div></div>'; } }
+  h+='</section>';
+  /* --- PL --- */
+  h+='<section class="card"><h2>B · Plastic limit and plasticity index</h2>';
+  if(!o.PL)h+='<p class="lock">🔒 Complete <b>Perform → B · Plastic limit</b> first.</p>';
+  else { var p1=X.calc.p1!=null; h+='<div class="tw"><table class="obs"><tr><th>Det.</th><th>Container</th><th>W₁ (g)</th><th>W₂ (g)</th><th>W₃ (g)</th><th>w (%)</th></tr>'+o.PL.map(function(q,i){ return '<tr><td>'+(i+1)+'</td><td>'+q.no+'</td><td class="mono">'+q.W1.toFixed(2)+'</td><td class="mono">'+q.W2.toFixed(2)+'</td><td class="mono">'+q.W3.toFixed(2)+'</td><td class="calc hi">'+(p1?q.w.toFixed(2):i===0?'?':'')+'</td></tr>'; }).join('')+'</table></div>';
+    h+=qBox('p1','4. Water content of determination 1','w = (W₂ − W₃) / (W₃ − W₁) × 100','%');
+    if(p1)h+=qBox('PL','5. Plastic limit = average of the three determinations','w_P = (w₁ + w₂ + w₃) / 3','%');
+    if(X.calc.PL!=null){ h+='<p>Plastic limit reported to the nearest whole number: <b>w<sub>P</sub> = '+o.PLr+' %</b></p>'; if(o.LLr!=null&&X.calc.LL!=null)h+=qBox('PI','6. Plasticity index','I_P = w_L − w_P (reported values)','%'); else h+='<p class="small">Finish the liquid-limit calculations to work out the plasticity index.</p>'; } }
+  h+='</section>';
+  /* --- SL --- */
+  h+='<section class="card"><h2>C · Shrinkage limit</h2>';
+  if(o.wS==null)h+='<p class="lock">🔒 Complete <b>Perform → C · Shrinkage limit</b> first.</p>';
+  else { var r=X.SL.rec; h+='<div class="tw"><table class="obs"><tr><th style="text-align:left">Observation</th><th>Value</th></tr><tr><td style="text-align:left">Empty dish W_d</td><td class="mono">'+r.Wd.toFixed(2)+' g</td></tr><tr><td style="text-align:left">Mercury filling the dish</td><td class="mono">'+r.Mhg1.toFixed(2)+' g</td></tr><tr><td style="text-align:left">Dish + wet pat</td><td class="mono">'+r.Wdw.toFixed(2)+' g</td></tr><tr><td style="text-align:left">Dish + dry pat</td><td class="mono">'+r.Wdd.toFixed(2)+' g</td></tr><tr><td style="text-align:left">Displaced mercury</td><td class="mono">'+r.Mhg2.toFixed(2)+' g</td></tr></table></div>';
+    var seq=[['M1','7. Mass of wet pat M₁','M₁ = (dish + wet pat) − W_d','g'],['Md','8. Mass of dry pat M_d','M_d = (dish + dry pat) − W_d','g'],['V1','9. Volume of wet pat V₁','V₁ = mass of mercury filling the dish / 13.6','cm³'],['V2','10. Volume of dry pat V₂','V₂ = mass of displaced mercury / 13.6','cm³'],['ws1','11. Water content of the wet pat w₁','w₁ = (M₁ − M_d) / M_d × 100','%'],['SL','12. Shrinkage limit w_S','w_S = w₁ − (V₁ − V₂)·ρ_w / M_d × 100','%'],['SR','13. Shrinkage ratio SR','SR = M_d / (V₂·ρ_w)','']];
+    for(var i=0;i<seq.length;i++){ h+=qBox(seq[i][0],seq[i][1],seq[i][2],seq[i][3]); if(X.calc[seq[i][0]]==null)break; } }
+  h+='</section>';
+  /* --- classification --- */
+  if(X.calc.PI!=null){ h+='<section class="card"><h2>D · Classify the soil (IS 1498)</h2><p>w<sub>L</sub> = '+o.LLr+' %, I<sub>P</sub> = '+o.PI+' %. A-line at this w<sub>L</sub>: I<sub>P</sub> = 0.73('+o.LLr+' − 20) = '+ATT.aLine(o.LLr).toFixed(1)+'.</p>'+(X.calc.cls?'<p class="msg ok">✓ '+o.cls.name+'</p>':'<div class="row" id="clsBtns">'+['CL','CI','CH','ML','MI','MH','CL-ML'].map(function(g){ return '<button class="btn sm" data-g="'+g+'" type="button">'+g+'</button>'; }).join('')+'</div><div class="msg" id="clsMsg"></div>')+'</section>'; }
+  $('#p-calc').innerHTML=h;
+  /* wire */
+  if(o.LL){ var q0=o.LL[0]; wireQ('w1',q0.w,.05,'%',2,'Water = W₂ − W₃; dry soil = W₃ − W₁; divide and × 100.');
+    if(X.calc.w1!=null){ drawFlow(o); wireQ('LL',o.wL,.5,'%',1,'Go up from N = 25 to the line, then across to the w axis.'); wireQ('If',o.If,.5,'',1,'Take w at N = 10 and at N = 100 on the line; the difference is I_f.'); } }
+  if(o.PL){ wireQ('p1',o.PL[0].w,.05,'%',2,'Water = W₂ − W₃; dry soil = W₃ − W₁.'); wireQ('PL',o.wP,.05,'%',2,'Add the three water contents and divide by 3.'); if(o.PI!=null)wireQ('PI',o.PI,.01,'%',0,'Use the reported (whole-number) LL and PL.'); }
+  if(o.wS!=null){ wireQ('M1',o.M1,.01,'g',2); wireQ('Md',o.Md,.01,'g',2); wireQ('V1',o.V1,.01,'cm³',2,'Density of mercury 13.6 g/cm³.'); wireQ('V2',o.V2,.01,'cm³',2,'Density of mercury 13.6 g/cm³.'); wireQ('ws1',o.w1,.1,'%',2); wireQ('SL',o.wS,.15,'%',2,'ρ_w = 1 g/cm³; (V₁ − V₂)/M_d × 100 is the water lost while the pat shrank.'); wireQ('SR',o.SR,.01,'',2); }
+  GL.$$('#clsBtns button').forEach(function(b){ b.onclick=function(){ var g=b.dataset.g; if(g===o.cls.code){ X.calc.cls=g; GL.ding(); renderCalc(); } else { GL.buzz(); $('#clsMsg').className='msg bad'; $('#clsMsg').innerHTML='✗ Not '+g+'. Compare I<sub>P</sub> with the A-line value for clay/silt, and w<sub>L</sub> with 35 and 50 for L / I / H.'; } }; });
+  marks(); }
+function drawFlow(o){ var cv=$('#gFlow'); if(!cv)return; var ws=o.LL.map(function(q){return q.w;}); var g=new GL.Graph(cv,{xLog:true,xMin:10,xMax:100,xTicks:[10,15,20,25,30,40,50,100],yMin:Math.floor(Math.min.apply(null,ws)-4),yMax:Math.ceil(Math.max.apply(null,ws)+4),xLabel:'Number of drops N (log scale)',yLabel:'Water content w (%)',title:'Flow curve'});
+  g.lines.push({x:25,color:'#b5651d',dash:[5,4],label:'N = 25',dx:3}); g.series.push({pts:o.LL.map(function(q){return [q.N,q.w];}),color:'#2c7a86',line:false,dots:true});
+  g.lines.push({pts:[[10,o.fit.b+o.fit.m],[100,o.fit.b+o.fit.m*2]],color:'#2c7a86',w:2,label:'flow curve (best-fit line)',lpos:[40,o.fit.b+o.fit.m*Math.log10(40)],dy:-8});
+  if(X.calc.LL!=null){ g.lines.push({y:o.wL,color:'#b5651d',dash:[3,3]}); g.marks.push({x:25,y:o.wL,label:'w_L = '+o.wL.toFixed(1)+' %'}); }
+  g.draw(); }
 
-function render(){ var o=calc();
-  /* LL table */
-  var h='<tr><th>Trial</th><th>Container no.</th><th>Container W₁ (g)</th><th>Container + wet soil W₂ (g)</th><th>Container + dry soil W₃ (g)</th><th>Water W₂−W₃ (g)</th><th>Dry soil W₃−W₁ (g)</th><th>Water content w (%)</th><th>No. of drops N</th></tr>';
-  D.LL.forEach(function(r,i){ var c=o.LL[i]; h+='<tr><td>'+(i+1)+'</td><td>'+r.no+'</td><td>'+inp('LL',i,'W1',r.W1)+'</td><td>'+inp('LL',i,'W2',r.W2)+'</td><td>'+inp('LL',i,'W3',r.W3)+'</td><td class="calc">'+fmt(c.ww)+'</td><td class="calc">'+fmt(c.ws)+'</td><td class="calc hi">'+fmt(c.w)+'</td><td>'+inp('LL',i,'N',r.N)+'</td></tr>'; });
-  $('#tLL').innerHTML=h;
-  var t='';
-  if(o.LL[0].w!=null){ var c0=o.LL[0], r0=D.LL[0]; t+='Trial 1: w = (W₂ − W₃)/(W₃ − W₁) × 100\n       = ('+r0.W2+' − '+r0.W3+') / ('+r0.W3+' − '+r0.W1+') × 100 = '+fmt(c0.w)+' %\n'; }
-  if(o.fit){ var bad=o.LL.filter(function(p){ return p.N!=null&&(p.N<15||p.N>35); }).length; t+='\nFlow curve (least squares, w vs log₁₀N):\n  w = '+fmt(o.fit.b)+' '+(o.fit.m<0?'−':'+')+' '+fmt(Math.abs(o.fit.m))+' log₁₀N\nLiquid limit (N = 25): w_L = '+fmt(o.wL)+' %  →  reported '+o.LLr+' %\nFlow index I_f = slope per log cycle = '+fmt(o.If)+' %'+(bad?'\n⚠ '+bad+' trial(s) outside 15–35 drops – IS 2720-5 prefers 15–35.':''); }
-  else t+='Enter at least two complete trials (or press “Perform”) to draw the flow curve.';
-  $('#cLL').textContent=t;
-  var g=new GL.Graph($('#gLL'),{xLog:true,xMin:10,xMax:50,xTicks:[10,15,20,25,30,40,50],yMin:o.fit?Math.floor(Math.min.apply(null,o.LL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}))-3):30,yMax:o.fit?Math.ceil(Math.max.apply(null,o.LL.filter(function(p){return p.w!=null;}).map(function(p){return p.w;}))+3):60,xLabel:'Number of drops N (log scale)',yLabel:'Water content w (%)',title:'Flow curve'});
-  g.lines.push({x:25,color:'#b5651d',dash:[5,4]});
-  g.series.push({pts:o.LL.filter(function(p){return p.w!=null&&p.N>0;}).map(function(p){return [p.N,p.w];}),color:'#2c7a86',line:false,dots:true});
-  if(o.fit){ g.lines.push({pts:[[10,o.fit.b+o.fit.m],[50,o.fit.b+o.fit.m*Math.log10(50)]],color:'#2c7a86',w:2}); g.lines.push({y:o.wL,color:'#b5651d',dash:[3,3]}); g.marks.push({x:25,y:o.wL,label:'w_L = '+fmt(o.wL,1)+' %'}); }
-  g.draw();
-  /* PL table */
-  h='<tr><th>Trial</th><th>Container no.</th><th>W₁ (g)</th><th>W₂ (g)</th><th>W₃ (g)</th><th>Water (g)</th><th>Dry soil (g)</th><th>Water content (%)</th></tr>';
-  D.PL.forEach(function(r,i){ var c=o.PL[i]; h+='<tr><td>'+(i+1)+'</td><td>'+r.no+'</td><td>'+inp('PL',i,'W1',r.W1)+'</td><td>'+inp('PL',i,'W2',r.W2)+'</td><td>'+inp('PL',i,'W3',r.W3)+'</td><td class="calc">'+fmt(c.ww)+'</td><td class="calc">'+fmt(c.ws)+'</td><td class="calc hi">'+fmt(c.w)+'</td></tr>'; });
-  $('#tPL').innerHTML=h;
-  $('#cPL').textContent=o.wP!=null?'Plastic limit w_P = average of the determinations\n  = ('+o.PL.filter(function(p){return p.w!=null;}).map(function(p){return fmt(p.w);}).join(' + ')+') / '+o.PL.filter(function(p){return p.w!=null;}).length+' = '+fmt(o.wP)+' %  →  reported '+o.PLr+' %'+(o.LLr!=null?'\nPlasticity index I_P = w_L − w_P = '+o.LLr+' − '+o.PLr+' = '+o.PI+' %':''):'Perform the test or enter readings.';
-  /* SL table */
-  var s=D.SL; h='<tr><th style="text-align:left">Observation</th><th>Value</th></tr>'+
-   '<tr><td style="text-align:left">Mass of shrinkage dish, empty (g)</td><td>'+inp('SL',0,'Wd',s.Wd)+'</td></tr>'+
-   '<tr><td style="text-align:left">Mass of dish + wet soil pat (g)</td><td>'+inp('SL',0,'Wdw',s.Wdw)+'</td></tr>'+
-   '<tr><td style="text-align:left">Mass of dish + dry soil pat (g)</td><td>'+inp('SL',0,'Wdd',s.Wdd)+'</td></tr>'+
-   '<tr><td style="text-align:left">Mass of mercury filling the dish (g)</td><td>'+inp('SL',0,'Mhg1',s.Mhg1)+'</td></tr>'+
-   '<tr><td style="text-align:left">Mass of mercury displaced by the dry pat (g)</td><td>'+inp('SL',0,'Mhg2',s.Mhg2)+'</td></tr>'+
-   '<tr><td style="text-align:left">Mass of wet soil M₁ (g)</td><td class="calc">'+fmt(o.M1)+'</td></tr><tr><td style="text-align:left">Mass of dry soil M_d (g)</td><td class="calc">'+fmt(o.Md)+'</td></tr><tr><td style="text-align:left">Volume of wet pat V₁ (cm³)</td><td class="calc">'+fmt(o.V1)+'</td></tr><tr><td style="text-align:left">Volume of dry pat V₂ (cm³)</td><td class="calc">'+fmt(o.V2)+'</td></tr><tr><td style="text-align:left"><b>Shrinkage limit w_S (%)</b></td><td class="calc hi">'+fmt(o.wS)+'</td></tr>';
-  $('#tSL').innerHTML=h;
-  $('#cSL').textContent=o.wS!=null?'M₁ = '+fmt(o.M1)+' g ;  M_d = '+fmt(o.Md)+' g\nV₁ = '+s.Mhg1+' / 13.6 = '+fmt(o.V1)+' cm³ ;  V₂ = '+s.Mhg2+' / 13.6 = '+fmt(o.V2)+' cm³\nw₁ = (M₁ − M_d)/M_d × 100 = '+fmt(o.w1)+' %\nw_S = w₁ − (V₁ − V₂)ρ_w/M_d × 100 = '+fmt(o.w1)+' − ('+fmt(o.V1)+' − '+fmt(o.V2)+')/'+fmt(o.Md)+' × 100 = '+fmt(o.wS)+' %\nShrinkage ratio SR = M_d/(V₂ρ_w) = '+fmt(o.SR)+'\nVolumetric shrinkage VS = (w₁ − w_S)·SR = '+fmt(o.VS,1)+' %\nLinear shrinkage LS = 100[1 − (100/(VS+100))^(1/3)] = '+fmt(o.LS,1)+' %':'Perform the test or enter readings.';
-  /* result */
-  function rd(l,v,u,hi){ return '<div class="read'+(hi?' hi':'')+'"><span>'+l+'</span><b>'+(v==null?'–':v)+(v==null?'':u||'')+'</b></div>'; }
-  $('#resBox').innerHTML=rd('Liquid limit w_L',o.LLr,' %',1)+rd('Plastic limit w_P',o.PLr,' %',1)+rd('Plasticity index I_P',o.PI,' %',1)+rd('Shrinkage limit w_S',o.wS!=null?fmt(o.wS,1):null,' %',1)+rd('Flow index I_f',o.If!=null?fmt(o.If,1):null,'')+rd('Toughness index I_T',o.IT!=null?fmt(o.IT,2):null,'')+rd('Shrinkage ratio SR',o.SR!=null?fmt(o.SR,2):null,'')+rd('IS 1498 group',o.cls?o.cls.code:null,'',1);
-  $('#resText').innerHTML=o.cls?'<p><b>Result.</b> For the given soil, <b>w<sub>L</sub> = '+o.LLr+' %</b>, <b>w<sub>P</sub> = '+o.PLr+' %</b>, <b>I<sub>P</sub> = '+o.PI+' %</b>'+(o.wS!=null?', <b>w<sub>S</sub> = '+fmt(o.wS,1)+' %</b>':'')+', determined as per <b>IS 2720 (Part 5) : 1985</b>'+(o.wS!=null?' and <b>IS 2720 (Part 6) : 1972</b>':'')+'.</p><p>Classification (IS 1498 : 1970): <b>'+o.cls.name+'</b>.</p><p class="small">'+o.cls.why+'</p>':'<p class="small">Complete the LL and PL tables to see the result.</p>';
+/* ================= result & inference ================= */
+function renderRes(){ var o=calcData();
+  if(o.PI==null){ $('#p-res').innerHTML='<section class="card"><p class="lock">🔒 Complete the liquid-limit and plastic-limit tests in <b>Perform</b> to see the result.</p></section>'; return; }
+  function rd(l,v,u,hi){ return '<div class="read'+(hi?' hi':'')+'"><span>'+l+'</span><b>'+(v==null?'–':v+(u||''))+'</b></div>'; }
+  var h='<section class="card"><h2>Result</h2><div class="result">'+rd('Liquid limit w_L',o.LLr,' %',1)+rd('Plastic limit w_P',o.PLr,' %',1)+rd('Plasticity index I_P',o.PI,' %',1)+rd('Shrinkage limit w_S',o.wS!=null?o.wS.toFixed(1):null,' %',1)+rd('Flow index I_f',o.If.toFixed(1),'')+rd('Toughness index I_T',o.IT.toFixed(2),'')+rd('Shrinkage ratio SR',o.SR!=null?o.SR.toFixed(2):null,'')+rd('IS 1498 group',o.cls.code,'',1)+'</div>';
+  h+='<div class="grid2" style="margin-top:10px"><div class="gwrap"><canvas id="gCH"></canvas></div><div><p><b>Result.</b> For '+soil.name.replace('Sample ','sample ')+': <b>w<sub>L</sub> = '+o.LLr+' %</b>, <b>w<sub>P</sub> = '+o.PLr+' %</b>, <b>I<sub>P</sub> = '+o.PI+' %</b>'+(o.wS!=null?', <b>w<sub>S</sub> = '+o.wS.toFixed(1)+' %</b>':'')+', determined as per <b>IS 2720 (Part 5) : 1985</b>'+(o.wS!=null?' and <b>IS 2720 (Part 6) : 1972</b>':'')+'.</p><p>Classification (IS 1498 : 1970): <b>'+o.cls.name+'</b>.</p><p class="small">'+o.cls.why+'</p>'+(o.VS!=null?'<p class="small">Volumetric shrinkage VS = '+o.VS.toFixed(1)+' %, linear shrinkage LS = '+o.LS.toFixed(1)+' %.</p>':'')+'</div></div></section>';
+  var inf='<p><b>1. Liquid limit.</b> w<sub>L</sub> = '+o.LLr+' % – '+(o.LLr<35?'below 35 %: low compressibility.':o.LLr<=50?'between 35 and 50 %: intermediate compressibility, typical of lean / red clayey soils.':'above 50 %: high compressibility, typical of fat clays such as black cotton soil.')+'</p>';
+  inf+='<p><b>2. Plasticity.</b> I<sub>P</sub> = '+o.PI+' % → <b>'+ATT.plasticity(o.PI)+'</b> (non-plastic 0, low &lt; 7, medium 7–17, high &gt; 17). The point lies <b>'+(o.PI>=ATT.aLine(o.LLr)?'above':'below')+'</b> the A-line (I<sub>P</sub> = 0.73(w<sub>L</sub> − 20) = '+ATT.aLine(o.LLr).toFixed(1)+'), so the soil is <b>'+o.cls.code+'</b>.</p>';
+  inf+='<p><b>3. Toughness.</b> I<sub>T</sub> = I<sub>P</sub>/I<sub>f</sub> = '+o.IT.toFixed(2)+' – '+(o.IT<1?'less than 1: friable (crumbles easily) at the plastic limit.':o.IT<=3?'between 1 and 3, the usual range for clays.':'above 3: unusually tough at the plastic limit.')+'</p>';
+  if(o.wS!=null){ var exp=o.LLr>=70||o.PI>32||o.wS<10?'very high':o.LLr>=50||o.PI>23||o.wS<12?'high':o.LLr>=35||o.PI>=12||o.wS<=16?'medium':'low';
+    inf+='<p><b>4. Shrinkage.</b> w<sub>S</sub> = '+o.wS.toFixed(1)+' %, below w<sub>P</sub> as expected. Drying from w<sub>P</sub> to w<sub>S</sub> still shrinks the soil; below w<sub>S</sub> it only loses water. SR = '+o.SR.toFixed(2)+' is the dry density (g/cm³) at the shrinkage limit.</p>';
+    inf+='<p><b>5. Swell–shrink potential.</b> With the IS 1498 guidance (w<sub>L</sub>: 20–35 low, 35–50 medium, 50–70 high, 70–90 very high; I<sub>P</sub>: &lt; 12, 12–23, 23–32, &gt; 32; w<sub>S</sub>: &gt; 15, 10–16, 7–12, &lt; 10) the degree of expansiveness is about <b>'+exp+'</b>. '+(exp==='high'||exp==='very high'?'Foundations need special care (under-reamed piles, CNS layer, moisture control); confirm with the free-swell test (Exp 10).':'Not a problem soil for swelling; confirm with the free-swell test (Exp 10).')+'</p>'; }
+  inf+='<p><b>6. Use.</b> '+(o.cls.code.charAt(0)==='C'&&o.LLr>50?'Fat clay – poor as subgrade or embankment fill; large settlement and swelling.':o.cls.code.charAt(0)==='C'?'Clay of '+(o.LLr<35?'low':'intermediate')+' plasticity – fair as an impervious core or compacted fill, with moisture control.':'Silty soil – sensitive to water, erodible; needs good drainage.')+'</p>';
+  h+='<section class="card"><h2>Inference</h2>'+inf+'<h3>Typical values for comparison</h3><div class="tw"><table class="obs"><tr><th>Soil</th><th>w_L (%)</th><th>w_P (%)</th><th>I_P (%)</th></tr>'+ATT.TYPICAL.map(function(r){ return '<tr><td style="text-align:left">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'; }).join('')+'<tr><td style="text-align:left"><b>This soil</b></td><td class="hi">'+o.LLr+'</td><td class="hi">'+o.PLr+'</td><td class="hi">'+o.PI+'</td></tr></table></div><p class="small">Ranges from IS 1498 : 1970 and standard texts (Punmia, Arora, Murthy); values vary with mineralogy and locality.</p><div class="row no-print"><button class="btn" id="printBtn" type="button">🖨 Print / save the record</button></div></section>';
+  $('#p-res').innerHTML=h; $('#printBtn').onclick=function(){ window.print(); };
   var gc=new GL.Graph($('#gCH'),{xMin:0,xMax:100,yMin:0,yMax:60,xLabel:'Liquid limit w_L (%)',yLabel:'Plasticity index I_P (%)',title:'Plasticity chart (IS 1498)',xTicks:[0,20,35,50,70,100]});
-  gc.zones=[{pts:[[10,4],[25.48,4],[29.59,7],[10,7]],color:'rgba(181,101,29,.22)'}];
-  gc.lines=[{pts:[[20,0],[100,58.4]],color:'#b3261e',w:2,label:'A-line',lpos:[90,51],dx:-40,dy:4},{x:35,color:'#8a7f73',dash:[4,4]},{x:50,color:'#8a7f73',dash:[4,4]}];
-  if(o.PI!=null)gc.marks.push({x:o.LLr,y:Math.max(0,o.PI),label:'('+o.LLr+', '+o.PI+')'});
-  gc.draw(); var cc=$('#gCH').getContext('2d'); cc.font='700 12px system-ui'; cc.fillStyle='rgba(42,36,30,.5)'; cc.textAlign='center'; [['CL',28,11],['CI',43,23],['CH',68,44],['ML',29,2],['MI',43,8],['MH',75,20]].forEach(function(l){ cc.fillText(l[0],gc.X(l[1]),gc.Y(l[2])); });
-  /* inference */
-  var inf='';
-  if(o.cls){ var tl=soil;
-    inf+='<p><b>1. Liquid limit.</b> w<sub>L</sub> = '+o.LLr+' % – '+(o.LLr<35?'low (< 35 %): low compressibility.':o.LLr<=50?'between 35 and 50 %: intermediate compressibility, typical of lean / red clayey soils.':'above 50 %: high compressibility, typical of fat clays such as black cotton soil.')+'</p>';
-    inf+='<p><b>2. Plasticity.</b> I<sub>P</sub> = '+o.PI+' % → <b>'+ATT.plasticity(o.PI)+'</b> (non-plastic 0, low < 7, medium 7–17, high > 17). On the plasticity chart the point lies <b>'+(o.PI>=ATT.aLine(o.LLr)?'above':'below')+'</b> the A-line (I<sub>P</sub> = 0.73(w<sub>L</sub> − 20) = '+fmt(ATT.aLine(o.LLr),1)+'), so the soil is <b>'+o.cls.code+'</b>.</p>';
-    if(o.IT!=null)inf+='<p><b>3. Toughness.</b> I<sub>T</sub> = I<sub>P</sub>/I<sub>f</sub> = '+fmt(o.IT,2)+' – '+(o.IT<1?'less than 1: the soil is friable (crumbles easily) at the plastic limit.':o.IT<=3?'between 1 and 3, the usual range for clays: the soil has reasonable strength at the plastic limit.':'above 3: unusually tough at the plastic limit.')+'</p>';
-    if(o.wS!=null){ var exp=o.LLr>=70||o.PI>32||o.wS<10?'very high':o.LLr>=50||o.PI>23||o.wS<12?'high':o.LLr>=35||o.PI>=12||o.wS<=16?'medium':'low';
-      inf+='<p><b>4. Shrinkage.</b> w<sub>S</sub> = '+fmt(o.wS,1)+' % lies below w<sub>P</sub> as expected. Drying from w<sub>P</sub> to w<sub>S</sub> still shrinks the soil; below w<sub>S</sub> it only loses water. SR = '+fmt(o.SR,2)+' is the dry density in g/cm³ at the shrinkage limit.</p>';
-      inf+='<p><b>5. Swell–shrink potential.</b> Using the IS 1498 guidance (w<sub>L</sub>: 20–35 low, 35–50 medium, 50–70 high, 70–90 very high; I<sub>P</sub>: < 12, 12–23, 23–32, > 32; w<sub>S</sub>: > 15, 10–16, 7–12, < 10), the degree of expansiveness is about <b>'+exp+'</b>. '+(exp==='high'||exp==='very high'?'Foundations on this soil need special treatment (under-reamed piles, CNS layer, moisture control); confirm with the free-swell test (Exp 10).':'It is not a problem soil for swelling; confirm with the free-swell test (Exp 10).')+'</p>'; }
-    inf+='<p><b>6. Use.</b> '+(o.cls.code.charAt(0)==='C'&&o.LLr>50?'Fat clay – poor as a subgrade or embankment fill; high settlement and swelling.':o.cls.code.charAt(0)==='C'?'Clay of '+(o.LLr<35?'low':'intermediate')+' plasticity – fair as an impervious core or a compacted fill, with moisture control.':'Silty soil – sensitive to water, poor frost and erosion resistance; good drainage needed.')+'</p>';
-  } else inf='<p class="small">Complete the tables to see the inference.</p>';
-  $('#infText').innerHTML=inf;
-  $('#tTyp').innerHTML='<tr><th>Soil</th><th>w_L (%)</th><th>w_P (%)</th><th>I_P (%)</th></tr>'+ATT.TYPICAL.map(function(r){ return '<tr><td style="text-align:left">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'; }).join('')+(o.cls?'<tr><td style="text-align:left"><b>This soil</b></td><td class="hi">'+o.LLr+'</td><td class="hi">'+o.PLr+'</td><td class="hi">'+o.PI+'</td></tr>':'');
-}
-document.addEventListener('input',function(e){ var t=e.target; if(!t.dataset||!t.dataset.t)return; var tab=t.dataset.t,i=+t.dataset.i,k=t.dataset.k; if(tab==='SL')D.SL[k]=t.value; else D[tab][i][k]=t.value;
-  var pos=t.selectionStart, id=[tab,i,k].join('|'); render(); var n=document.querySelector('input[data-t="'+tab+'"][data-i="'+i+'"][data-k="'+k+'"]'); if(n){ n.focus(); try{n.setSelectionRange(pos,pos);}catch(_){} } });
-$('#perfLL').onclick=simLL; $('#perfPL').onclick=simPL; $('#perfSL').onclick=simSL;
-$('#newSoil').onclick=function(){ pick++; newData(); simLL(); simPL(); simSL(); window.scrollTo({top:0,behavior:'smooth'}); };
-$('#printBtn').onclick=function(){ window.print(); };
-var V=[['Define the liquid limit as per IS 2720 (Part 5).','The water content at which a groove of standard dimensions in the soil pat closes for 12 mm under 25 drops of the cup from 10 mm, at 2 drops per second.'],
-['Why is soil passing the 425 µm sieve used?','Consistency is governed by the fine fraction (silt and clay); coarser particles do not take part in the plastic behaviour and would disturb the groove.'],
-['Why is the flow curve plotted on a semi-log scale?','Water content varies nearly linearly with the logarithm of the number of drops, so a straight line fits the points and LL can be read at N = 25.'],
-['Why is the base of the device made of hard rubber of a specified hardness?','The energy given to the soil at each drop depends on the base. A softer base gives more drops (lower apparent LL); a harder one fewer.'],
-['What is the flow index and what does it show?','The slope of the flow curve per log cycle. A steep flow curve (high I_f) means the strength of the soil changes rapidly with water content.'],
-['Why should the paste be dried only by kneading, not by adding dry soil?','Added dry soil is not wetted uniformly and has not had time to absorb water, so the water content would not be uniform.'],
-['What is the significance of the 3 mm thread?','It is an arbitrary but standard size. At the plastic limit the soil just cannot be rolled thinner without crumbling – it changes from plastic to semi-solid.'],
-['Why is the shrinkage limit lower than the plastic limit?','Between w_P and w_S the soil is semi-solid but still shrinks as it loses water; shrinkage stops only when particles are in contact at w_S.'],
-['Why is mercury used to find the volume of the dry pat?','Mercury does not wet the soil or enter its pores, so the volume it displaces is the true outer volume of the pat.'],
-['What does the A-line separate on the plasticity chart?','Inorganic clays (above) from silts and organic soils (below). Its equation is I_P = 0.73(w_L − 20).'],
-['A soil has w_L = 60 % and w_P = 25 %. Classify it.','I_P = 35 %; A-line value = 0.73 × 40 = 29.2, point above → C; w_L > 50 → H. Soil group CH.'],
-['Name one quicker alternative to the Casagrande method in IS 2720 (Part 5).','The cone penetration method: LL is the water content at which an 80 g, 30° cone penetrates 20 mm in 5 s.']];
-$('#vivaBox').innerHTML=V.map(function(q,i){ return '<details><summary>'+(i+1)+'. '+q[0]+'</summary><p>'+q[1]+'</p></details>'; }).join('');
-newData(); simLL(); simPL(); simSL();
-window.addEventListener('resize',function(){ render(); });
-window.__T={calc:calc,D:function(){return D;},soil:function(){return soil;}};
+  gc.zones=[{pts:[[10,4],[25.48,4],[29.59,7],[10,7]],color:'rgba(181,101,29,.22)'}]; gc.lines=[{pts:[[20,0],[100,58.4]],color:'#b3261e',w:2,label:'A-line',lpos:[90,51],dx:-40,dy:4},{x:35,color:'#8a7f73',dash:[4,4]},{x:50,color:'#8a7f73',dash:[4,4]}];
+  gc.marks.push({x:o.LLr,y:Math.max(0,o.PI),label:'('+o.LLr+', '+o.PI+')'}); gc.draw(); var cc=$('#gCH').getContext('2d'); cc.font='700 12px system-ui'; cc.fillStyle='rgba(42,36,30,.5)'; cc.textAlign='center'; [['CL',28,11],['CI',43,23],['CH',68,44],['ML',29,2],['MI',43,8],['MH',75,20]].forEach(function(l){ cc.fillText(l[0],gc.X(l[1]),gc.Y(l[2])); }); }
+
+/* ================= viva (multiple choice) ================= */
+var V=[['The liquid limit by the Casagrande method is the water content at which the groove closes 12 mm in',['10 drops','25 drops','35 drops','50 drops'],1,'IS 2720-5 defines LL at 25 drops of 10 mm at 2 drops per second.'],
+['The height of drop of the cup is',['5 mm','8 mm','10 mm','12 mm'],2,'It is checked with the 10 mm gauge on the grooving tool before the test.'],
+['The flow curve is a plot of',['w vs N','w vs log N','log w vs N','N vs log w'],1,'w varies almost linearly with log N, so a straight line can be fitted.'],
+['Soil for the Atterberg limits must pass the',['4.75 mm sieve','2 mm sieve','425 µm sieve','75 µm sieve'],2,'Plasticity is governed by the fines; coarser particles disturb the groove.'],
+['The plastic limit is the water content at which the soil thread just crumbles at a diameter of',['1 mm','3 mm','5 mm','6 mm'],1,'3 mm is the standard size (compare with the 3 mm rod).'],
+['If the thread crumbles at 5 mm, the soil is',['wetter than PL','at PL','drier than PL','non-plastic'],2,'It is too dry; add a little water and roll again.'],
+['When the paste is too wet during the LL test you should',['add dry soil','knead it on the glass plate','put it in the oven','start a new sample'],1,'IS 2720-5: dry only by kneading; added dry soil is not wetted uniformly.'],
+['The shrinkage limit is the water content below which',['the soil becomes liquid','volume stops decreasing','the soil starts to crumble','the soil swells'],1,'Below w_S the pat loses water but keeps its volume; air enters the pores.'],
+['Mercury is used to measure the dry pat volume because it',['is heavy','does not wet the soil or enter its pores','reacts with clay','is cheap'],1,'So the displaced volume equals the outer volume of the pat.'],
+['A soil with w_L = 60 % and I_P = 35 % is classified as',['MH','CI','CH','ML'],2,'A-line I_P = 0.73 × 40 = 29.2; 35 is above → C; w_L > 50 → H.'],
+['The toughness index is',['I_P / I_f','I_f / I_P','w_L / w_P','(w − w_P)/I_P'],0,'I_T = I_P / I_f; most clays lie between 1 and 3.'],
+['Plasticity index is',['w_L + w_P','w_L − w_P','w_P − w_S','w_L − w_S'],1,'The range of water content over which the soil is plastic.']];
+function renderViva(){ var b=$('#vivaBox'), sc=0, n=0; b.innerHTML='<h2>Viva – test yourself</h2>'+V.map(function(q,i){ var a=X.viva[i]; if(a!=null){ n++; if(a===q[2])sc++; } return '<div class="qq">'+(i+1)+'. '+q[0]+'</div><div class="opts">'+q[1].map(function(o,j){ var cls=a==null?'':j===q[2]?'right':j===a?'wrong':''; return '<button type="button" data-q="'+i+'" data-o="'+j+'" class="'+cls+'"'+(a!=null?' disabled':'')+'>'+o+'</button>'; }).join('')+'</div>'+(a!=null?'<div class="why">'+(a===q[2]?'✓ ':'✗ ')+q[3]+'</div>':''); }).join('')+'<p class="note">Score: <b>'+sc+' / '+V.length+'</b>'+(n<V.length?' ('+(V.length-n)+' unanswered)':'')+'</p><button class="btn sm" id="vivaReset" type="button">↺ Try again</button>';
+  GL.$$('#vivaBox .opts button').forEach(function(x){ x.onclick=function(){ var i=+x.dataset.q, j=+x.dataset.o; X.viva[i]=j; if(j===V[i][2])GL.ding(); else GL.buzz(); renderViva(); marks(); }; }); $('#vivaReset').onclick=function(){ X.viva={}; renderViva(); marks(); }; }
+
+/* ================= tabs, ticks ================= */
+function marks(){ ['LL','PL','SL'].forEach(function(t){ $('#ck-'+t).textContent=X[t].done?' ✓':''; }); $('#ck-perf').textContent=X.LL.done&&X.PL.done&&X.SL.done?' ✓':''; var need=['w1','LL','If','p1','PL','PI','M1','Md','V1','V2','w1s','SL','SR']; $('#ck-calc').textContent=X.calc.cls&&X.calc.SR!=null?' ✓':''; $('#ck-viva').textContent=Object.keys(X.viva).length===V.length?' ✓':''; }
+function setTab(p){ X.tab=p; GL.$$('#vtabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.p===p); }); GL.$$('.pane').forEach(function(x){ x.classList.toggle('on',x.id==='p-'+p); }); if(p==='calc')renderCalc(); if(p==='res')renderRes(); if(p==='viva')renderViva(); if(p==='perf'){ renderStep(); renderObs(); } window.scrollTo({top:0}); }
+function setTest(t){ stopHolds(); X.test=t; X.msg={h:'',k:''}; GL.$$('#subtabs .tab').forEach(function(b){ b.setAttribute('aria-selected',b.dataset.t===t); }); renderStep(); renderObs(); }
+GL.$$('#vtabs button').forEach(function(b){ b.onclick=function(){ GL.audio(); setTab(b.dataset.p); }; });
+GL.$$('#subtabs .tab').forEach(function(b){ b.onclick=function(){ GL.audio(); setTest(b.dataset.t); }; });
+$('#restartAll').onclick=function(){ if(!confirmRestart())return; tries={}; restart(); };
+function confirmRestart(){ return true; }
+function renderAll(){ setTab(X.tab); setTest(X.test); var sl=$('#soilLine'); if(sl)sl.innerHTML='Soil under test: <b>'+soil.name+'</b>, air-dried.'; marks(); }
+var last=performance.now(); function frame(now){ var dt=Math.min(.05,(now-last)/1000); last=now; tNow+=dt; shake=Math.max(0,shake-dt*4); if(X.tab==='perf')drawScene(); requestAnimationFrame(frame); }
+window.addEventListener('resize',function(){ if(X.tab==='calc'){ var o=calcData(); if(o.LL&&X.calc.w1!=null)drawFlow(o); } if(X.tab==='res')renderRes(); });
+X=null; restart(); setTab('perf'); requestAnimationFrame(frame);
+window.__T={X:function(){return X;},soil:function(){return soil;},calcData:calcData,setTab:setTab,setTest:setTest};
 })();
 </script>
 </body>
