@@ -2,7 +2,11 @@ Fluid Mechanics & Hydraulic Machines Laboratory (CE351PC, MR-25) – Civil Simul
 © 2026 S.Jayaprakash Narayana, Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
-Pilot (8 Dec 2026) – Exp 1 Verification of Bernoulli's equation in three versions, and the lab home page with all 14 syllabus cards.
+Batch 1 (8 Dec 2026) – Exp 1 Bernoulli's equation (pilot, approved), Exp 2 Cd, Cv and Cc of a small orifice,
+Exp 3 calibration of venturimeter and orifice meter – each in three versions – and the lab home page with all 14 syllabus cards.
+  exp01-bernoulli   Exp 1  Verification of Bernoulli's equation
+  exp02-orifice     Exp 2  Cd, Cv and Cc of a small orifice (constant head)
+  exp03-venturi     Exp 3  Calibration of venturimeter and orifice meter
   *-touch.html   Touch Lab (desk and phone, apparatus worked with the fingers)
   *-camera.html  camera view (3-D over the phone camera, same steps as the Touch Lab)
   *-lab.html     Virtual lab (aim & theory, perform, calculations, result & inference, viva)
