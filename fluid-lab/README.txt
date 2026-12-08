@@ -2,9 +2,9 @@ Fluid Mechanics & Hydraulic Machines Laboratory (CE351PC, MR-25) – Civil Simul
 © 2026 S.Jayaprakash Narayana, Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
-Exps 1–7 (8 Dec 2026) – Exp 1 Bernoulli's equation (pilot, approved), Exp 2 Cd, Cv and Cc of a small orifice,
+Exps 1–9 (8 Dec 2026) – Exp 1 Bernoulli's equation (pilot, approved), Exp 2 Cd, Cv and Cc of a small orifice,
 Exp 3 calibration of venturimeter and orifice meter, Exp 4 calibration of notches (rectangular / triangular / trapezoidal,
-the student picks the plate), Exp 5 minor losses (five fittings on one pipeline), Exp 6 friction factor of a pipeline, Exp 7 energy loss in a hydraulic jump – each in three versions – and the lab home page with all 14 syllabus cards.
+the student picks the plate), Exp 5 minor losses (five fittings on one pipeline), Exp 6 friction factor of a pipeline, Exp 7 energy loss in a hydraulic jump, Exp 8 Manning's and Chezy's constants (tilting flume, 3 slopes × 2 discharges), Exp 9 impact of jet on vanes (the student picks the vane) – each in three versions – and the lab home page with all 14 syllabus cards.
   exp01-bernoulli   Exp 1  Verification of Bernoulli's equation
   exp02-orifice     Exp 2  Cd, Cv and Cc of a small orifice (constant head)
   exp03-venturi     Exp 3  Calibration of venturimeter and orifice meter
@@ -12,6 +12,8 @@ the student picks the plate), Exp 5 minor losses (five fittings on one pipeline)
   exp05-minorloss   Exp 5  Minor losses in pipe flow (enlargement, contraction, bend, elbow, valve)
   exp06-friction    Exp 6  Friction factor of a pipeline
   exp07-jump        Exp 7  Energy loss in a hydraulic jump
+  exp08-manning     Exp 8  Manning's and Chezy's constants (tilting flume)
+  exp09-jet         Exp 9  Impact of jet on vanes (flat plate, hemispherical cup, 45° plate)
   *-touch.html   Touch Lab (desk and phone, apparatus worked with the fingers)
   *-camera.html  camera view (3-D over the phone camera, same steps as the Touch Lab)
   *-lab.html     Virtual lab (aim & theory, perform, calculations, result & inference, viva)
