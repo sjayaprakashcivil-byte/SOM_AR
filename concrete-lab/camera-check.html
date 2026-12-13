@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera check · Civil Simulations</title>
+<style>
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#e3f1f5;color:#14262d}
+header{background:#0a6a82;color:#fff;padding:12px 16px;font-weight:700}
+main{padding:14px 16px;max-width:640px;margin:auto}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;margin:4px 6px 4px 0;background:#0a6a82;color:#fff}
+button.sec{background:#fff;color:#0a6a82;border:2px solid #0a6a82}
+video{width:100%;max-height:45vh;background:#222;border-radius:10px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:10px;overflow:hidden}
+td{padding:6px 8px;border-bottom:1px solid #d6e5ea;vertical-align:top;word-break:break-word}
+td:first-child{font-weight:600;width:38%}
+.ok{color:#2e7d4f;font-weight:700}.bad{color:#b3261e;font-weight:700}
+#msg{margin-top:10px;font-weight:700}
+footer{font-size:12px;color:#3d5560;text-align:center;padding:16px}
+</style></head><body>
+<header>Camera check – Concrete Materials Testing Laboratory</header>
+<main>
+<p>Tap <b>Test camera</b>. If the phone asks, <b>allow</b> the camera. Then take a screenshot of this page and send it.</p>
+<button id="go">📷 Test camera</button><button id="stop" class="sec">Stop</button>
+<div id="msg"></div>
+<video id="v" playsinline autoplay muted></video>
+<table id="t"></table>
+</main>
+<footer>© 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad</footer>
+<script>
+(function(){
+var t=document.getElementById('t'), v=document.getElementById('v'), msg=document.getElementById('msg'), rows={};
+function row(k,val,cls){ if(!rows[k]){ var tr=document.createElement('tr'); tr.innerHTML='<td></td><td></td>'; tr.firstChild.textContent=k; t.appendChild(tr); rows[k]=tr.lastChild; } rows[k].textContent=val; rows[k].className=cls||''; }
+var ua=navigator.userAgent||'', inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)|GSA\//.test(ua);
+row('Address',location.protocol+'//'+location.host+location.pathname);
+row('Secure page (https)',window.isSecureContext?'yes':'NO',window.isSecureContext?'ok':'bad');
+row('Camera API present',navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'yes':'NO',navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'ok':'bad');
+row('Browser',ua);
+row('In-app browser',inApp?'YES – open this page in Chrome or Safari':'no',inApp?'bad':'ok');
+if(navigator.permissions&&navigator.permissions.query){ navigator.permissions.query({name:'camera'}).then(function(p){ row('Camera permission',p.state,p.state==='denied'?'bad':p.state==='granted'?'ok':''); p.onchange=function(){ row('Camera permission',p.state,p.state==='denied'?'bad':p.state==='granted'?'ok':''); }; }).catch(function(){ row('Camera permission','cannot be read here'); }); } else row('Camera permission','cannot be read here');
+function devices(){ if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return; navigator.mediaDevices.enumerateDevices().then(function(d){ var c=d.filter(function(x){ return x.kind==='videoinput'; }); row('Cameras found',c.length+(c.length?' ('+c.map(function(x){ return x.label||'unnamed'; }).join(', ')+')':''),c.length?'ok':'bad'); }).catch(function(e){ row('Cameras found','error '+e.name); }); }
+devices();
+function stop(){ var s=v.srcObject; if(s)s.getTracks().forEach(function(x){ x.stop(); }); v.srcObject=null; }
+document.getElementById('stop').onclick=function(){ stop(); msg.textContent='Camera stopped.'; msg.className=''; };
+document.getElementById('go').onclick=function(){
+  msg.textContent='Asking for the camera…'; msg.className=''; stop();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='This browser has no camera access here.'; msg.className='bad'; return; }
+  function get(c){ return navigator.mediaDevices.getUserMedia({video:c,audio:false}); }
+  var t0=Date.now();
+  get({facingMode:{ideal:'environment'}}).catch(function(e){ row('Back camera try',e.name+': '+e.message,'bad'); if(e.name==='NotAllowedError'||e.name==='SecurityError')throw e; return get(true); })
+  .then(function(s){ v.srcObject=s; var tr=s.getVideoTracks()[0], st=tr&&tr.getSettings?tr.getSettings():{}; row('Camera opened','yes, in '+(Date.now()-t0)+' ms · '+(tr?tr.label:'')+' · '+(st.width||'?')+'×'+(st.height||'?'),'ok');
+      var p=v.play(); if(p&&p.then)p.then(function(){ row('Video playing','yes','ok'); }).catch(function(e){ row('Video playing','blocked: '+e.name+' – tap the video','bad'); v.onclick=function(){ v.play(); }; });
+      msg.textContent='✓ The camera works on this phone. Take a screenshot and send it.'; msg.className='ok'; devices(); })
+  .catch(function(e){ row('Camera opened','NO – '+e.name+': '+e.message,'bad'); msg.textContent='✗ The camera did not open: '+e.name+'. Take a screenshot and send it.'; msg.className='bad'; });
+};
+})();
+</script>
+</body></html>
