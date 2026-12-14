@@ -7,5 +7,9 @@ the home page shows all CE451PC cards (Exps 1–9), Exp 10 microscope, +1 clinom
 
 Open index.html. Pages:
   exp1-properties   Exp 1 Physical properties of minerals (colour, streak, lustre, form, hardness, cleavage, G, special properties)   touch · camera · lab
+  exp5-igneous      Exp 5 Igneous rocks (six roll-number rocks: lamp, hand lens, confirming test, name and kind)        touch · camera · lab
+  exp6-sedimentary  Exp 6 Sedimentary rocks (six roll-number rocks, one of each family)                               touch · camera · lab
+  exp7-metamorphic  Exp 7 Metamorphic rocks (six roll-number rocks, one of each family)                               touch · camera · lab
   exp4-minerals     Exp 4 Identification of minerals (six roll-number unknowns A–F: description sheet, name and group)      touch · camera · lab
   exp2-groups       Exp 2 Groups of minerals (sorting board: silicate structures and non-silicate groups)                 touch · camera · lab
+  exp3-crystals     Exp 3 Crystals and crystal systems (seven models: axes, symmetry count, goniometer angle)           touch · camera · lab
