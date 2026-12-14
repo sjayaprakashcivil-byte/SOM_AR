@@ -7,3 +7,4 @@ the home page shows all CE451PC cards (Exps 1–9), Exp 10 microscope, +1 clinom
 
 Open index.html. Pages:
   exp1-properties   Exp 1 Physical properties of minerals (colour, streak, lustre, form, hardness, cleavage, G, special properties)   touch · camera · lab
+  exp4-minerals     Exp 4 Identification of minerals (six roll-number unknowns A–F: description sheet, name and group)      touch · camera · lab
