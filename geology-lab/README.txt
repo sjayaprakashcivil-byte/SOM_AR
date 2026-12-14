@@ -1,0 +1,9 @@
+Civil Simulations – Engineering Geology Laboratory (CE451PC, MR-25)
+© 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad
+Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
+
+Pilot – 14 Dec 2026: Exp 1 Physical properties of minerals (Touch Lab, camera view with AR beta, Virtual lab);
+the home page shows all CE451PC cards (Exps 1–9), Exp 10 microscope, +1 clinometer compass, +2 rock-core logging and the lab exam practice.
+
+Open index.html. Pages:
+  exp1-properties   Exp 1 Physical properties of minerals (colour, streak, lustre, form, hardness, cleavage, G, special properties)   touch · camera · lab
