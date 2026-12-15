@@ -2,9 +2,20 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
+Version 0.4 – 15 Dec 2026: Topic 3 Air quality monitoring and standards, Topic 4 Noise measurement and control + ISO 14000.
+  aq-monitor-touch.html     Touch Lab – respirable dust sampler (PM10, three 8-h filters, 24-h average), SO2 and NO2 by impinger
+                            sampling and spectrophotometry, city CAAQMS and the Indian AQI (three days)
+  aq-monitor-camera.html    Camera view of the same three tabs
+  aq-monitor-lab.html       Virtual lab – Learn · Explore · Calculate · Result · Quiz (includes the CPCB-data homework)
+  aqi-calculator.html       AQI and NAAQS calculator (eight pollutants, CPCB 2014 breakpoints)
+  noise-touch.html          Touch Lab – traffic noise survey (Leq, L10, L90, TNI), DG set and distance (enclosure IL, adding levels),
+                            noise barrier (Maekawa)
+  noise-camera.html         Camera view of the same three tabs
+  noise-lab.html            Virtual lab – Learn · Explore · Calculate · Result · Quiz (with ISO 14001 clause table)
+  site-cases.html           adds "The board turned orange" (AQI action plan) and "The audit at the DG yard" (ISO 14001 audit)
 Version 0.3 – 15 Dec 2026: "Results and discussion" after every experiment (own results, interpretation, comparison with standard and typical values, sources of error, conclusion).
 Version 0.2 – 15 Dec 2026: Topic 1 Particulate control devices, Topic 2 Gaseous emission control.
-  index.html                Unit I home page – four topics (1–2 ready, 3–4 coming), roll number, site cases
+  index.html                Unit I home page – four topics, roll number, site cases
   pm-control-touch.html     Touch Lab – pilot rig with five devices as tabs: settling chamber, cyclone, bag filter, ESP, venturi scrubber
   pm-control-camera.html    Camera view (3-D over the phone camera, same procedure; AR beta on ARCore phones)
   pm-control-lab.html       Virtual lab – Learn · Explore · Calculate · Result · Quiz
@@ -18,3 +29,7 @@ Standards used: Environment (Protection) Rules 1986, Schedule VI (general PM 150
 MoEF&CC notification S.O. 3305(E) of 7 Dec 2015 for thermal power plants (PM 100 / 50 / 30 mg/Nm³; SO2 600 / 200 / 100 mg/Nm³);
 CPCB stack height H = 14 Q^0.3 (Q = SO2 kg/h, minimum 30 m); NAAQS 2009 (SO2 80 µg/m³ 24 h, 50 µg/m³ annual);
 CPCB emission norms for common hazardous-waste incinerators 2008 (TOC 20 mg/Nm³, used as a VOC benchmark).
+NAAQS 2009 (PM10 100, PM2.5 60, SO2 80, NO2 80 µg/m³ 24 h); CPCB National Air Quality Index 2014; CPCB guidelines for
+manual sampling (Improved West and Gaeke SO2, modified Jacobs and Hochheiser NO2, RDS ≥ 1.1 m³/min);
+Noise Pollution (Regulation and Control) Rules 2000 (industrial 75/70, commercial 65/55, residential 55/45, silence 50/40 dB(A) Leq);
+EP Rules Schedule I – DG sets up to 1000 kVA: 75 dB(A) at 1 m from the enclosure, insertion loss ≥ 25 dB(A); ISO 14001:2015.
