@@ -2,11 +2,18 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
-Version 0.1 (pilot) – 15 Dec 2026: Topic 1 Particulate control devices.
-  index.html               Unit I home page – four topics (1 ready, 2–4 coming), roll number, site case
-  pm-control-touch.html    Touch Lab – pilot rig with five devices as tabs: settling chamber, cyclone, bag filter, ESP, venturi scrubber
-  pm-control-camera.html   Camera view (3-D over the phone camera, same procedure; AR beta on ARCore phones)
-  pm-control-lab.html      Virtual lab – Learn · Explore · Calculate · Result · Quiz
-  site-cases.html          Site case (scenario-based learning): "The stack that failed the test" (ESP)
+Version 0.2 – 15 Dec 2026: Topic 1 Particulate control devices, Topic 2 Gaseous emission control.
+  index.html                Unit I home page – four topics (1–2 ready, 3–4 coming), roll number, site cases
+  pm-control-touch.html     Touch Lab – pilot rig with five devices as tabs: settling chamber, cyclone, bag filter, ESP, venturi scrubber
+  pm-control-camera.html    Camera view (3-D over the phone camera, same procedure; AR beta on ARCore phones)
+  pm-control-lab.html       Virtual lab – Learn · Explore · Calculate · Result · Quiz
+  gas-control-touch.html    Touch Lab – packed-tower absorber (SO2/NaOH), activated-carbon adsorber (toluene, breakthrough),
+                            thermal oxidiser (toluene, 650/700/750 °C), stack height and Gaussian plume (30/45/60 m, four AAQ stations)
+  gas-control-camera.html   Camera view of the same four tabs
+  gas-control-lab.html      Virtual lab – Learn · Explore · Calculate · Result · Quiz
+  site-cases.html           Site cases (scenario-based learning): "The stack that failed the test" (ESP),
+                            "The kiln and the village" (SO2 – stack height and absorption)
 Standards used: Environment (Protection) Rules 1986, Schedule VI (general PM 150 mg/Nm³);
-MoEF&CC notification S.O. 3305(E) of 7 Dec 2015 for thermal power plants (PM 100 / 50 / 30 mg/Nm³).
+MoEF&CC notification S.O. 3305(E) of 7 Dec 2015 for thermal power plants (PM 100 / 50 / 30 mg/Nm³; SO2 600 / 200 / 100 mg/Nm³);
+CPCB stack height H = 14 Q^0.3 (Q = SO2 kg/h, minimum 30 m); NAAQS 2009 (SO2 80 µg/m³ 24 h, 50 µg/m³ annual);
+CPCB emission norms for common hazardous-waste incinerators 2008 (TOC 20 mg/Nm³, used as a VOC benchmark).
