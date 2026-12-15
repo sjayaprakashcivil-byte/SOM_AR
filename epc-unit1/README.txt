@@ -2,6 +2,7 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
+Version 0.4.1 – 15 Dec 2026: Topic 4 street – shops moved to the far side of the road (they hid the meter); barrier site seen from the side; Topic 4 has no camera view (a road site gains nothing from AR) – noise-camera.html removed.
 Version 0.4 – 15 Dec 2026: Topic 3 Air quality monitoring and standards, Topic 4 Noise measurement and control + ISO 14000.
   aq-monitor-touch.html     Touch Lab – respirable dust sampler (PM10, three 8-h filters, 24-h average), SO2 and NO2 by impinger
                             sampling and spectrophotometry, city CAAQMS and the Indian AQI (three days)
@@ -10,7 +11,6 @@ Version 0.4 – 15 Dec 2026: Topic 3 Air quality monitoring and standards, Topic
   aqi-calculator.html       AQI and NAAQS calculator (eight pollutants, CPCB 2014 breakpoints)
   noise-touch.html          Touch Lab – traffic noise survey (Leq, L10, L90, TNI), DG set and distance (enclosure IL, adding levels),
                             noise barrier (Maekawa)
-  noise-camera.html         Camera view of the same three tabs
   noise-lab.html            Virtual lab – Learn · Explore · Calculate · Result · Quiz (with ISO 14001 clause table)
   site-cases.html           adds "The board turned orange" (AQI action plan) and "The audit at the DG yard" (ISO 14001 audit)
 Version 0.3 – 15 Dec 2026: "Results and discussion" after every experiment (own results, interpretation, comparison with standard and typical values, sources of error, conclusion).
