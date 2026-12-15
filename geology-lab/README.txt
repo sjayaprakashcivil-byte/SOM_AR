@@ -10,6 +10,8 @@ Open index.html. Pages:
   exp5-igneous      Exp 5 Igneous rocks (six roll-number rocks: lamp, hand lens, confirming test, name and kind)        touch · camera · lab
   exp6-sedimentary  Exp 6 Sedimentary rocks (six roll-number rocks, one of each family)                               touch · camera · lab
   exp7-metamorphic  Exp 7 Metamorphic rocks (six roll-number rocks, one of each family)                               touch · camera · lab
+  exp8-maps         Exp 8 Geological maps (contours, symbols, outcrop patterns, strike and dip, section X–Y, 3-D block)   touch · camera · lab
+  exp9-structures   Exp 9 Structural geology problems (three-point, apparent dip, thickness, borehole, fault, fold, unconformity)   touch · lab
   exp4-minerals     Exp 4 Identification of minerals (six roll-number unknowns A–F: description sheet, name and group)      touch · camera · lab
   exp2-groups       Exp 2 Groups of minerals (sorting board: silicate structures and non-silicate groups)                 touch · camera · lab
   exp3-crystals     Exp 3 Crystals and crystal systems (seven models: axes, symmetry count, goniometer angle)           touch · camera · lab
