@@ -2,6 +2,15 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
+Version 0.5 – 15 Dec 2026: theory-first design (pilot = Topic 1) and help for first-time users.
+  pm-control-lesson.html    Lesson – Topic 1 particulate control devices: particulate matter, collection mechanisms, efficiency and
+                            Stokes' law, the five devices (definition, moving diagram with tappable numbered parts, principle, working,
+                            design equations, factors, advantages/disadvantages, applications, See it working, quick check), comparison,
+                            selection path, Indian PM standards, Exam corner (18 short answers, 8 long-answer outlines, 6 solved problems,
+                            5 practice problems) and a printable revision card.
+  manual.html               User manual (printable): every page, button, switch and gesture, abbreviations, problems and fixes.
+  All pages: ❓ Guide (guided tour on the first visit of each kind of page), 🔤 ABC (abbreviations list), 📄 Manual; abbreviations
+  with a dotted underline can be tapped for their full form. Home page: each topic starts with its Lesson (Topics 2–4: coming).
 Version 0.4.1 – 15 Dec 2026: Topic 4 street – shops moved to the far side of the road (they hid the meter); barrier site seen from the side; Topic 4 has no camera view (a road site gains nothing from AR) – noise-camera.html removed.
 Version 0.4 – 15 Dec 2026: Topic 3 Air quality monitoring and standards, Topic 4 Noise measurement and control + ISO 14000.
   aq-monitor-touch.html     Touch Lab – respirable dust sampler (PM10, three 8-h filters, 24-h average), SO2 and NO2 by impinger
