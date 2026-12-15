@@ -1,7 +1,8 @@
 Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-III) – Civil Simulations
-© 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
-Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
+© 2026 S.Jayaprakash Narayana and Dr.D.Tarangini · Department of Civil Engineering, MGIT, Hyderabad.
+Free for educational use. Copying, modifying or redistributing these pages without the authors' written permission is not permitted.
 
+Version 0.6.1 – 15 Dec 2026: joint credit S.Jayaprakash Narayana and Dr.D.Tarangini on every page; home page "About, references and acknowledgements" (authors, official sources of all standards, methods, further reading, trademarks); generic fabric names in the Topic 1 lesson (meta-aramid, PPS).
 Version 0.6 – 15 Dec 2026: lessons for Topics 2, 3 and 4 (same pattern as Topic 1).
   gas-control-lesson.html   Lesson – Topic 2 control of gaseous emissions: pollutants and units (ppm ↔ mg/Nm³), methods overview,
                             absorption (packed tower, HOG × NOG, FGD), adsorption (isotherms, breakthrough, bed life), combustion (3 Ts,
