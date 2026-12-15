@@ -2,6 +2,7 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
+Version 0.3 – 15 Dec 2026: "Results and discussion" after every experiment (own results, interpretation, comparison with standard and typical values, sources of error, conclusion).
 Version 0.2 – 15 Dec 2026: Topic 1 Particulate control devices, Topic 2 Gaseous emission control.
   index.html                Unit I home page – four topics (1–2 ready, 3–4 coming), roll number, site cases
   pm-control-touch.html     Touch Lab – pilot rig with five devices as tabs: settling chamber, cyclone, bag filter, ESP, venturi scrubber
