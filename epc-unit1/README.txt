@@ -2,6 +2,18 @@ Environmental Pollution and Control – Unit I (CE822OE, MR-22, Open Elective-II
 © 2026 S.Jayaprakash Narayana · Department of Civil Engineering, MGIT, Hyderabad.
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
+Version 0.6 – 15 Dec 2026: lessons for Topics 2, 3 and 4 (same pattern as Topic 1).
+  gas-control-lesson.html   Lesson – Topic 2 control of gaseous emissions: pollutants and units (ppm ↔ mg/Nm³), methods overview,
+                            absorption (packed tower, HOG × NOG, FGD), adsorption (isotherms, breakthrough, bed life), combustion (3 Ts,
+                            thermal/catalytic, Arrhenius), condensation, biofiltration, SO₂/NOₓ/CO control (FGD, SCR, SNCR), CPCB stack
+                            height, Gaussian plume, lapse rate and plume shapes, comparison, TPP 2015 standards; exam corner; revision card.
+  aq-monitor-lesson.html    Lesson – Topic 3 air quality standards and monitoring: ambient vs emission standards, NAAQS 2009 (12
+                            pollutants, methods), NAMP and CAAQMS, siting, RDS and gravimetry, impinger train, West–Gaeke and
+                            Jacobs–Hochheiser, Beer–Lambert, continuous analysers, CPCB AQI with breakpoints; exam corner; revision card.
+  noise-lesson.html         Lesson – Topic 4 noise and ISO 14000: decibel, adding levels, weighting, effects, Noise Rules 2000,
+                            DG and cracker norms, occupational exposure and dose, SLM and surveys, Leq/L10/L90/TNI/Lnp, propagation,
+                            control (source–path–receiver, barriers, enclosures), residential and industrial noise, ISO 14000 family,
+                            ISO 14001:2015 PDCA and certification; exam corner; revision card.
 Version 0.5 – 15 Dec 2026: theory-first design (pilot = Topic 1) and help for first-time users.
   pm-control-lesson.html    Lesson – Topic 1 particulate control devices: particulate matter, collection mechanisms, efficiency and
                             Stokes' law, the five devices (definition, moving diagram with tappable numbered parts, principle, working,
