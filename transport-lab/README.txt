@@ -1,9 +1,9 @@
-Highway Materials & Traffic Laboratory – Civil Simulations (v1.3 neutral)
+Highway Materials & Traffic Laboratory – Civil Simulations (v1.4 neutral)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
-Aggregate tests – crushing value, impact value, Los Angeles abrasion, shape (flakiness and elongation).
-Bitumen tests – penetration and softening point, ductility and elastic recovery, absolute viscosity at 60 °C, flash and fire point.
+Aggregate tests – representative sample (coning and quartering, riffle box), crushing value, impact value, Los Angeles abrasion, shape (flakiness and elongation); specific gravity and water absorption link to the concrete lab.
+Bitumen tests – penetration and softening point, ductility and elastic recovery, specific gravity, absolute viscosity at 60 °C, flash and fire point.
 Bituminous mix (Marshall) – specimen preparation, stability and flow.
 Traffic studies – mid-block volume, intersection volume, spot speed, moving car method, parking.
 Road safety – road safety audit.
