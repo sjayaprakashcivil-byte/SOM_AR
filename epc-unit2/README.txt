@@ -2,6 +2,7 @@ Environmental Pollution and Control – Unit II – Civil Simulations
 © 2026 S.Jayaprakash Narayana and Dr.D.Tarangini.
 Free for educational use. Copying, modifying or redistributing these pages without the authors' written permission is not permitted.
 
+Version 0.2 – 17 Dec 2026: Touch Lab and Virtual lab show the whole apparatus in every step (part in use ringed, zoom panel above on desktop and phone); corrections after an independent expert review (metal precipitation pH 8.5–10, limestone beds and weak H₂SO₄, flow-paced dosing vs proportioning, CETP standards 2016, N4 7.65 m³/h, dolomitic limestone, "Unit II" title) and added exam content (reactions, mg/L as CaCO₃, N5, batch vs continuous, metal pH table, plating pre-treatment).
 Version 0.1 – 17 Dec 2026: pilot – Topic 2 Neutralization, built fully; Topics 1, 3 and 4 shown as "coming".
   index.html                     Unit II home: four topic cards, roll-number box, decision-games bar, "What Unit II covers", About.
   neutralization-lesson.html     Lesson – Topic 2 Neutralization: why neutralize, acidity and the neutralization curve, methods,
