@@ -1,0 +1,19 @@
+Environmental Pollution and Control – Unit II – Civil Simulations
+© 2026 S.Jayaprakash Narayana and Dr.D.Tarangini.
+Free for educational use. Copying, modifying or redistributing these pages without the authors' written permission is not permitted.
+
+Version 0.1 – 17 Dec 2026: pilot – Topic 2 Neutralization, built fully; Topics 1, 3 and 4 shown as "coming".
+  index.html                     Unit II home: four topic cards, roll-number box, decision-games bar, "What Unit II covers", About.
+  neutralization-lesson.html     Lesson – Topic 2 Neutralization: why neutralize, acidity and the neutralization curve, methods,
+                                 mixing acid and alkaline wastes, neutralization tank and pH control, limestone beds, reagent quantities,
+                                 effluent standard (pH 5.5–9.0). Hands-on: 3 tappable diagrams, 4 slider boxes, 3 predict-then-check
+                                 questions, 2 drag-and-drop exercises, quick checks; exam corner (10 short, 4 long, 4 solved, 3 practice);
+                                 revision card.
+  neutralization-touch.html      Touch Lab – two tabs: dosing tank (titrate the waste, run the stirred tank at 3.0 and 4.5 L/min with
+                                 a fixed dose, then on AUTO pH control) and limestone bed (HCl at 1.0 and 3.0 L/min, then H₂SO₄ for
+                                 48 h – armouring).
+  neutralization-camera.html     Camera view of the same two tabs.
+  neutralization-lab.html        Virtual lab – Learn · Explore · Calculate · Result · Quiz.
+  site-cases.html                Decision games (scenario-based learning): "The plating unit's acid rinse".
+  manual.html                    User manual (printable).
+The pages run only from https://sjayaprakashcivil-byte.github.io/ and civilsimulations.com (localhost for testing).
