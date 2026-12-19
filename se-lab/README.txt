@@ -1,4 +1,4 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.3 – pilot, 19 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.4 – pilot, 19 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
