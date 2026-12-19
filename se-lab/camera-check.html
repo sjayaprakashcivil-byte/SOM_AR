@@ -1,20 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- © 2026 S.Jayaprakash Narayana. Free for educational use. Copying, modifying or redistributing without the author's written permission is not permitted. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camera check · Civil Simulations</title>
-<style>
-body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#e3f1f5;color:#14262d}
-header{background:#0a6a82;color:#fff;padding:12px 16px;font-weight:700}
-main{padding:14px 16px;max-width:640px;margin:auto}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;margin:4px 6px 4px 0;background:#0a6a82;color:#fff}
-button.sec{background:#fff;color:#0a6a82;border:2px solid #0a6a82}
-video{width:100%;max-height:45vh;background:#222;border-radius:10px;margin-top:10px}
-table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:10px;overflow:hidden}
-td{padding:6px 8px;border-bottom:1px solid #d6e5ea;vertical-align:top;word-break:break-word}
-td:first-child{font-weight:600;width:38%}
-.ok{color:#2e7d4f;font-weight:700}.bad{color:#b3261e;font-weight:700}
-#msg{margin-top:10px;font-weight:700}
-footer{font-size:12px;color:#3d5560;text-align:center;padding:16px}
-</style></head><body>
+<style>body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#e3f1f5;color:#14262d}header{background:#0a6a82;color:#fff;padding:12px 16px;font-weight:700}main{padding:14px 16px;max-width:640px;margin:auto}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;margin:4px 6px 4px 0;background:#0a6a82;color:#fff}button.sec{background:#fff;color:#0a6a82;border:2px solid #0a6a82}video{width:100%;max-height:45vh;background:#222;border-radius:10px;margin-top:10px}table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:10px;overflow:hidden}td{padding:6px 8px;border-bottom:1px solid #d6e5ea;vertical-align:top;word-break:break-word}td:first-child{font-weight:600;width:38%}.ok{color:#2e7d4f;font-weight:700}.bad{color:#b3261e;font-weight:700}#msg{margin-top:10px;font-weight:700}footer{font-size:12px;color:#3d5560;text-align:center;padding:16px}</style></head><body>
 <header>Camera check – Structural Engineering Laboratory</header>
 <main>
 <p>Tap <b>Test camera</b>. If the phone asks, <b>allow</b> the camera. Then take a screenshot of this page and send it.</p>
@@ -24,32 +12,5 @@ footer{font-size:12px;color:#3d5560;text-align:center;padding:16px}
 <table id="t"></table>
 </main>
 <footer>© 2026 S.Jayaprakash Narayana</footer>
-<script>
-(function(){
-var t=document.getElementById('t'), v=document.getElementById('v'), msg=document.getElementById('msg'), rows={};
-function row(k,val,cls){ if(!rows[k]){ var tr=document.createElement('tr'); tr.innerHTML='<td></td><td></td>'; tr.firstChild.textContent=k; t.appendChild(tr); rows[k]=tr.lastChild; } rows[k].textContent=val; rows[k].className=cls||''; }
-var ua=navigator.userAgent||'', inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)|GSA\//.test(ua);
-row('Address',location.protocol+'//'+location.host+location.pathname);
-row('Secure page (https)',window.isSecureContext?'yes':'NO',window.isSecureContext?'ok':'bad');
-row('Camera API present',navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'yes':'NO',navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'ok':'bad');
-row('Browser',ua);
-row('In-app browser',inApp?'YES – open this page in Chrome or Safari':'no',inApp?'bad':'ok');
-if(navigator.permissions&&navigator.permissions.query){ navigator.permissions.query({name:'camera'}).then(function(p){ row('Camera permission',p.state,p.state==='denied'?'bad':p.state==='granted'?'ok':''); p.onchange=function(){ row('Camera permission',p.state,p.state==='denied'?'bad':p.state==='granted'?'ok':''); }; }).catch(function(){ row('Camera permission','cannot be read here'); }); } else row('Camera permission','cannot be read here');
-function devices(){ if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return; navigator.mediaDevices.enumerateDevices().then(function(d){ var c=d.filter(function(x){ return x.kind==='videoinput'; }); row('Cameras found',c.length+(c.length?' ('+c.map(function(x){ return x.label||'unnamed'; }).join(', ')+')':''),c.length?'ok':'bad'); }).catch(function(e){ row('Cameras found','error '+e.name); }); }
-devices();
-function stop(){ var s=v.srcObject; if(s)s.getTracks().forEach(function(x){ x.stop(); }); v.srcObject=null; }
-document.getElementById('stop').onclick=function(){ stop(); msg.textContent='Camera stopped.'; msg.className=''; };
-document.getElementById('go').onclick=function(){
-  msg.textContent='Asking for the camera…'; msg.className=''; stop();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg.textContent='This browser has no camera access here.'; msg.className='bad'; return; }
-  function get(c){ return navigator.mediaDevices.getUserMedia({video:c,audio:false}); }
-  var t0=Date.now();
-  get({facingMode:{ideal:'environment'}}).catch(function(e){ row('Back camera try',e.name+': '+e.message,'bad'); if(e.name==='NotAllowedError'||e.name==='SecurityError')throw e; return get(true); })
-  .then(function(s){ v.srcObject=s; var tr=s.getVideoTracks()[0], st=tr&&tr.getSettings?tr.getSettings():{}; row('Camera opened','yes, in '+(Date.now()-t0)+' ms · '+(tr?tr.label:'')+' · '+(st.width||'?')+'×'+(st.height||'?'),'ok');
-      var p=v.play(); if(p&&p.then)p.then(function(){ row('Video playing','yes','ok'); }).catch(function(e){ row('Video playing','blocked: '+e.name+' – tap the video','bad'); v.onclick=function(){ v.play(); }; });
-      msg.textContent='✓ The camera works on this phone. Take a screenshot and send it.'; msg.className='ok'; devices(); })
-  .catch(function(e){ row('Camera opened','NO – '+e.name+': '+e.message,'bad'); msg.textContent='✗ The camera did not open: '+e.name+'. Take a screenshot and send it.'; msg.className='bad'; });
-};
-})();
-</script>
+<script>(function(s,k){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^((k+i*7)&255);(0,eval)(new TextDecoder().decode(u));})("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",90);</script>
 </body></html>
