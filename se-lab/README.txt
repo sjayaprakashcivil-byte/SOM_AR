@@ -1,4 +1,4 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.13, 20 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.14, 20 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
@@ -13,5 +13,6 @@ Open index.html. Each experiment has a Touch Lab (-touch.html), a camera view (-
   rcpt  Rapid chloride permeability test, ASTM C1202 – vacuum saturation, three cells, 60 V for 6 h (M30 × 3 / three mixes as tabs)
   carbonation  Carbonation – accelerated (IS 516 Part 2/Sec 4: 3 % CO2, 27 °C, 65 % RH, 70 days) and natural (1 year in lab air), phenolphthalein (two tabs)
   sorptivity  Sorptivity – rate of water absorption, ASTM C1585 (M30 / HSC / SCC as tabs)
+  half-cell  Half-cell potential survey, IS 516 (Part 5/Sec 2), Cu/CuSO4, 300 mm grid, equipotential map (roof slab / parking deck as tabs)
 
 The other experiments on the home page are coming soon.
