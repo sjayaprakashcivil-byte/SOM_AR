@@ -1,4 +1,4 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.9.2, 20 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.10, 20 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
@@ -9,5 +9,6 @@ Open index.html. Each experiment has a Touch Lab (-touch.html), a camera view (-
   rc-shear      RC beams with and without shear reinforcement (full-length stirrups / half-span stirrups as tabs)
   scc-workability  Workability of self-compacting concrete – slump flow + T500, J-ring, V-funnel, L-box, U-box (five tabs)
   sfrc-toughness  Steel-fibre reinforced concrete – flexural toughness, ASTM C1609 (plain / 0.5 % / 1.0 % fibres as tabs)
+  water-permeability  Water permeability – depth of penetration under 500 kPa for 72 h, IS 516 (Part 2/Sec 1) and DIN 1048 (Part 5), three-cell apparatus (M30 × 3 / three mixes as tabs)
 
 The other experiments on the home page are coming soon.
