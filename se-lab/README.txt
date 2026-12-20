@@ -1,4 +1,4 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.15, 20 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.16, 20 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
@@ -15,5 +15,6 @@ Open index.html. Each experiment has a Touch Lab (-touch.html), a camera view (-
   sorptivity  Sorptivity – rate of water absorption, ASTM C1585 (M30 / HSC / SCC as tabs)
   half-cell  Half-cell potential survey, IS 516 (Part 5/Sec 2), Cu/CuSO4, 300 mm grid, equipotential map (roof slab / parking deck as tabs)
   ndt-survey Rebound hammer and UPV survey of an existing frame, IS 516 (Part 5/Secs 4 and 1), combined use (columns / beams as tabs)
+  mix-design-hsc-scc  Mix design of high-strength (silica fume) and self-compacting (fly ash) concrete, IS 10262 : 2019 Sections 3 and 4, trial batch (tabs)
 
 The other experiments on the home page are coming soon.
