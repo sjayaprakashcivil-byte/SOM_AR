@@ -1,4 +1,4 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.11.1, 20 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.12, 20 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
@@ -11,5 +11,6 @@ Open index.html. Each experiment has a Touch Lab (-touch.html), a camera view (-
   sfrc-toughness  Steel-fibre reinforced concrete – flexural toughness, ASTM C1609 (plain / 0.5 % / 1.0 % fibres as tabs)
   water-permeability  Water permeability – depth of penetration under 500 kPa for 72 h, IS 516 (Part 2/Sec 1) and DIN 1048 (Part 5), three-cell apparatus (M30 × 3 / three mixes as tabs)
   rcpt  Rapid chloride permeability test, ASTM C1202 – vacuum saturation, three cells, 60 V for 6 h (M30 × 3 / three mixes as tabs)
+  carbonation  Carbonation – accelerated (IS 516 Part 2/Sec 4: 3 % CO2, 27 °C, 65 % RH, 70 days) and natural (1 year in lab air), phenolphthalein (two tabs)
 
 The other experiments on the home page are coming soon.
