@@ -1,10 +1,11 @@
-Civil Simulations – Structural Engineering Laboratory (version 0.6.1, 20 Dec 2026)
+Civil Simulations – Structural Engineering Laboratory (version 0.7, 20 Dec 2026)
 © 2026 S.Jayaprakash Narayana
 Free for educational use. Copying, modifying or redistributing these pages without the author's written permission is not permitted.
 
 Open index.html. Each experiment has a Touch Lab (-touch.html), a camera view (-camera.html) and a Virtual lab (-lab.html).
 
   rc-flexure    Flexure of RC beams – under-reinforced, balanced and over-reinforced (three beams as tabs)
+  hsc-compression  High-strength concrete – cubes and cylinders (stress–strain with a compressometer)
   rc-shear      RC beams with and without shear reinforcement (full-length stirrups / half-span stirrups as tabs)
 
 The other experiments on the home page are coming soon.
